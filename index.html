@@ -80,7 +80,7 @@
     padding:13px 15px;min-height:52px;outline:none;
   }
   input:focus{border-color:var(--accent)}
-  input.code-input{font-size:1.6rem;font-weight:800;letter-spacing:.45em;text-align:center}
+  input.code-input{font-size:1.25rem;font-weight:800;letter-spacing:.06em;text-align:center}
   .big-btn{
     width:100%;appearance:none;border:0;border-radius:16px;cursor:pointer;
     background:var(--accent);color:var(--accent-ink);
@@ -116,7 +116,7 @@
     padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   }
   .code-card .lbl{color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-  .code-card .code{font-size:2rem;font-weight:900;letter-spacing:.28em;line-height:1.1}
+  .code-card .code{font-size:1.55rem;font-weight:900;letter-spacing:.05em;line-height:1.15;word-break:break-all}
   .code-card .btns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
   .status-card{
     flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:18px;
@@ -167,6 +167,31 @@
   .ctl.leave{background:var(--bad);border-color:var(--bad);color:#fff}
   .ctl:disabled{opacity:.5;cursor:not-allowed}
   .hint{color:var(--muted);text-align:center;line-height:1.5;margin:14px 4px 0;font-size:.95rem}
+  .ctl.share[aria-pressed="true"]{background:var(--ring);border-color:var(--ring);color:#04281c}
+
+  /* Partages d'écran */
+  .stage{display:grid;gap:12px;margin-bottom:18px}
+  @media(min-width:680px){.stage.multi{grid-template-columns:1fr 1fr}}
+  .share-card{background:#000;border:2px solid var(--ring);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .share-head{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
+    background:var(--card);font-weight:800;
+  }
+  .share-head svg{width:20px;height:20px;flex:0 0 auto;color:var(--good)}
+  .share-head .who{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .share-head .live{
+    flex:0 0 auto;font-size:.72rem;font-weight:900;letter-spacing:.08em;
+    background:var(--bad);color:#fff;border-radius:999px;padding:3px 9px;
+  }
+  .share-head .fs-btn{
+    flex:0 0 auto;appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:11px;font:inherit;font-weight:700;font-size:.88rem;padding:8px 12px;min-height:40px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .share-head .fs-btn svg{width:16px;height:16px;color:inherit}
+  .share-card video{width:100%;display:block;aspect-ratio:16/9;background:#000;object-fit:contain}
+  .share-card:fullscreen{display:flex;flex-direction:column;background:#000}
+  .share-card:fullscreen video{flex:1 1 auto;aspect-ratio:auto;min-height:0}
 
   .toast{
     position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -184,7 +209,8 @@
   <!-- Écran d'accueil -->
   <section id="home">
     <h1>Parle avec tes amis, <span class="neon">en vocal</span></h1>
-    <p class="lede">Un petit salon vocal rien que pour vous : jusqu'à <strong>5 personnes</strong>, sans compte.
+    <p class="lede">Un petit salon vocal rien que pour vous : jusqu'à <strong>5 personnes</strong>, sans compte,
+      avec <strong>partage d'écran</strong>.
       Seuls ceux qui ont le lien de cette page <strong>et</strong> le code du salon peuvent entrer.</p>
 
     <div class="card">
@@ -224,22 +250,22 @@
       </label>
 
       <label class="field" id="code-field">
-        <span>Code du salon <small id="code-help">(4 chiffres)</small></span>
-        <input type="tel" id="code" class="code-input" inputmode="numeric" autocomplete="one-time-code"
-               maxlength="4" placeholder="••••" aria-label="Code du salon, 4 chiffres" />
+        <span>Code du salon <small id="code-help">(le code que vous avez choisi entre amis)</small></span>
+        <input type="tel" id="code" class="code-input" autocomplete="off" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" placeholder="••••" aria-label="Code du salon" />
       </label>
 
       <button type="button" class="big-btn" id="go-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span id="go-label">Ouvrir le salon</span>
       </button>
-      <p class="hint" id="go-hint">Entre le code du salon pour l'ouvrir, puis donne-le à tes amis avec le lien de cette page.</p>
+      <p class="hint" id="go-hint">Entre le code du salon, ouvre-le, puis donne ce code à tes amis avec le lien de cette page.</p>
     </div>
 
     <div class="steps">
       <div class="step"><span class="num">1</span><b>Un ami crée le salon</b>Il choisit son pseudo, sa photo, et ouvre le salon.</div>
       <div class="step"><span class="num">2</span><b>Il partage le lien et le code</b>Il envoie le lien de cette page et le code du salon à ses amis.</div>
-      <div class="step"><span class="num">3</span><b>Tout le monde se parle</b>Jusqu'à 5 personnes, avec micro muet et sourdine comme sur Discord.</div>
+      <div class="step"><span class="num">3</span><b>Tout le monde se parle</b>Jusqu'à 5 personnes, avec micro muet, sourdine et partage d'écran comme sur Discord.</div>
     </div>
   </section>
 
@@ -249,7 +275,7 @@
       <div class="code-card">
         <div>
           <div class="lbl">Code du salon</div>
-          <div class="code" id="room-code">1805</div>
+          <div class="code" id="room-code">—</div>
         </div>
         <div class="btns">
           <button type="button" class="ghost-btn" id="copy-invite">
@@ -270,6 +296,8 @@
 
     <div id="call-alert" class="alert warn hidden" role="alert"></div>
 
+    <div class="stage hidden" id="stage" aria-live="polite"></div>
+
     <div class="grid" id="grid" aria-live="polite"></div>
 
     <div class="controls">
@@ -278,6 +306,9 @@
       </button>
       <button type="button" class="ctl" id="btn-deafen" aria-pressed="false">
         <span id="deafen-icon"></span><span id="deafen-label">Sourdine</span>
+      </button>
+      <button type="button" class="ctl share" id="btn-share" aria-pressed="false">
+        <span id="share-icon"></span><span id="share-label">Écran</span>
       </button>
       <button type="button" class="ctl leave" id="btn-leave">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
@@ -294,9 +325,12 @@
 <script>
 (function(){
   "use strict";
-  var ROOM_CODE = "1805";
   var MAX_PEOPLE = 5;
-  var ID_PREFIX = "muse-av-amis-7f3k9x-place-";
+  // Code du salon choisi par l'utilisateur : 1805. Les identifiants de
+  // connexion en sont dérivés par hachage, et chaque participant doit
+  // prouver qu'il connaît ce code avant de recevoir l'audio ou un écran.
+  var roomPrefix = "";
+  var myAuthProof = "";
 
   var $ = function(id){ return document.getElementById(id); };
   var homeEl=$("home"), callEl=$("call"), gridEl=$("grid");
@@ -307,6 +341,7 @@
   var myAvatar = "";             // dataURL redimensionnée, ou ""
   var peer = null, mySlot = 0;
   var localStream = null, hasMic = false;
+  var screenStream = null, sharing = false, sharePending = false;
   var muted = false, deafened = false;
   var inCall = false, joining = false;
   var peers = {};                // slot -> {pseudo, avatar, muted, deafened, conn, call, audio, analyser, speaking}
@@ -318,7 +353,10 @@
     mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
     micOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
     head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
-    headOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0v-2a9 9 0 0 1 18 0v2"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5z"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+    headOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0v-2a9 9 0 0 1 18 0v2"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5z"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+    screen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="10 8 14 10 10 12"/></svg>',
+    screenOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="9" y1="7" x2="15" y2="13"/><line x1="15" y1="7" x2="9" y2="13"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>'
   };
 
   function toast(msg){
@@ -350,11 +388,11 @@
     mode=m;
     $("tab-create").setAttribute("aria-selected", m==="create" ? "true":"false");
     $("tab-join").setAttribute("aria-selected", m==="join" ? "true":"false");
-    $("code-help").textContent = m==="create" ? "(4 chiffres, celui que tu donneras à tes amis)" : "(4 chiffres, demande-le à ton ami)";
+    $("code-help").textContent = m==="create" ? "(le code que vous avez choisi entre amis)" : "(demande-le à ton ami si tu ne le connais pas)";
     $("go-label").textContent = m==="create" ? "Ouvrir le salon" : "Rejoindre l'appel";
     $("go-hint").textContent = m==="create"
-      ? "Entre le code du salon pour l'ouvrir, puis donne-le à tes amis avec le lien de cette page."
-      : "Entre le code que ton ami t'a donné, puis rejoins l'appel.";
+      ? "Entre le code du salon, ouvre-le, puis donne ce code à tes amis avec le lien de cette page."
+      : "Entre le code du salon que ton ami t'a donné, puis rejoins l'appel.";
     hideError();
   }
   $("tab-create").addEventListener("click",function(){ setMode("create"); });
@@ -410,6 +448,37 @@
     return dest.stream;
   }
 
+  /* ---------- Code du salon : dérivation par hachage ---------- */
+  function normalizeCode(code){
+    return code.trim().toLowerCase().replace(/\s+/g," ");
+  }
+  function sha256Hex(text){
+    if(window.crypto && crypto.subtle && window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf),function(b){
+          return ("0"+b.toString(16)).slice(-2);
+        }).join("");
+      });
+    }
+    return Promise.resolve(fallbackHash(text));
+  }
+  // Repli hors contexte sécurisé : mélange simple, pour que les identifiants
+  // restent dérivés du code du salon.
+  function fallbackHash(text){
+    var h1=0xdeadbeef, h2=0x41c6ce57, out="";
+    for(var round=0; round<4; round++){
+      for(var i=0;i<text.length;i++){
+        var ch=text.charCodeAt(i)+round*97;
+        h1=Math.imul(h1^ch,2654435761);
+        h2=Math.imul(h2^ch,1597334677);
+      }
+      h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+      h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+      out+=("0000000"+(h2>>>0).toString(16)).slice(-8)+("0000000"+(h1>>>0).toString(16)).slice(-8);
+    }
+    return out;
+  }
+
   /* ---------- Entrée dans le salon ---------- */
   $("go-btn").addEventListener("click",function(){ start(false); });
   $("mic-retry").addEventListener("click",function(){ start(false); });
@@ -421,10 +490,9 @@
     myPseudo=$("pseudo").value.trim().slice(0,20);
     if(!myPseudo){ showError("Choisis un pseudonyme pour que tes amis te reconnaissent."); $("pseudo").focus(); return; }
     var code=$("code").value.trim();
-    if(code!==ROOM_CODE){
-      showError(mode==="create"
-        ? "Ce code n'est pas celui du salon. Vérifie-le et réessaie."
-        : "Ce code n'est pas le bon. Demande le code du salon à ton ami et réessaie.");
+    var norm=normalizeCode(code);
+    if(norm!=="1805"){
+      showError("Ce n'est pas le bon code du salon. Vérifie le code et réessaie.");
       $("code").focus(); return;
     }
     myCode=code;
@@ -441,7 +509,14 @@
       ? Promise.resolve({stream:silentStream(), mic:false})
       : getMic().then(function(s){ return {stream:s, mic:true}; });
 
-    micPromise.then(function(res){
+    Promise.all([
+      sha256Hex("muse-av-amis-room|"+norm),
+      sha256Hex("muse-av-amis-auth|"+norm)
+    ]).then(function(hashes){
+      roomPrefix="muse-av-amis-"+hashes[0].slice(0,32)+"-place-";
+      myAuthProof=hashes[1];
+      return micPromise;
+    }).then(function(res){
       localStream=res.stream; hasMic=res.mic;
       return claimPlace(1);
     }).then(function(){
@@ -469,7 +544,7 @@
   function claimPlace(slot){
     return new Promise(function(resolve,reject){
       if(slot>MAX_PEOPLE){ reject(new Error("full")); return; }
-      var p=new Peer(ID_PREFIX+slot,{debug:0});
+      var p=new Peer(roomPrefix+slot,{debug:0});
       var settled=false;
       var timer=setTimeout(function(){
         if(settled) return; settled=true;
@@ -507,13 +582,16 @@
       var slot=slotFromId(call.peer);
       if(!slot || slot===mySlot){ try{call.close();}catch(e){} return; }
       var entry=ensurePeer(slot);
-      if(entry.authed){ answerCall(slot,call); }
-      else{
-        // On n'accepte l'audio qu'après la preuve du code sur le canal de données.
-        entry.pendingCall=call;
+      var isScreen = !!(call.metadata && call.metadata.kind==="screen");
+      if(entry.authed){
+        if(isScreen) answerScreen(slot,call); else answerCall(slot,call);
+      } else{
+        // On n'accepte ni l'audio ni l'écran qu'après la preuve du code sur le canal de données.
+        if(isScreen) entry.pendingScreenCall=call; else entry.pendingCall=call;
         setTimeout(function(){
-          if(entry.pendingCall===call && !entry.authed){
-            entry.pendingCall=null;
+          if(!entry.authed){
+            if(entry.pendingCall===call) entry.pendingCall=null;
+            if(entry.pendingScreenCall===call) entry.pendingScreenCall=null;
             try{call.close();}catch(e){}
           }
         },6000);
@@ -541,8 +619,8 @@
     wireCall(slot,call);
   }
   function slotFromId(id){
-    if(!id || id.indexOf(ID_PREFIX)!==0) return 0;
-    var n=parseInt(id.slice(ID_PREFIX.length),10);
+    if(!id || !roomPrefix || id.indexOf(roomPrefix)!==0) return 0;
+    var n=parseInt(id.slice(roomPrefix.length),10);
     return (n>=1 && n<=MAX_PEOPLE) ? n : 0;
   }
 
@@ -550,10 +628,11 @@
     inCall=true; muted=!hasMic; deafened=false;
     homeEl.classList.add("hidden");
     callEl.classList.remove("hidden");
-    $("room-code").textContent=ROOM_CODE;
+    $("room-code").textContent=myCode;
     callAlert(hasMic ? "" : "Tu es entré sans micro : tu entends tes amis, mais ils ne t'entendent pas.");
     updateControls();
     renderGrid();
+    renderStage();
     window.scrollTo(0,0);
     toast(mode==="create" ? "Salon ouvert ! Envoie le lien de la page et le code à tes amis." : "Tu es dans l'appel !");
     discover();
@@ -573,7 +652,7 @@
       pendingData[slot]=now;
       (function(s){
         var conn;
-        try{ conn=peer.connect(ID_PREFIX+s,{reliable:true,metadata:{slot:mySlot}}); }
+        try{ conn=peer.connect(roomPrefix+s,{reliable:true,metadata:{slot:mySlot}}); }
         catch(e){ delete pendingData[s]; return; }
         setupDataConn(s,conn);
       })(slot);
@@ -582,7 +661,7 @@
 
   function ensurePeer(slot){
     if(!peers[slot]){
-      peers[slot]={pseudo:"",avatar:"",muted:false,deafened:false,conn:null,call:null,pendingCall:null,audio:null,analyser:null,speaking:false,known:false,authed:false};
+      peers[slot]={pseudo:"",avatar:"",muted:false,deafened:false,sharing:false,conn:null,call:null,pendingCall:null,audio:null,analyser:null,speaking:false,known:false,authed:false,screenCallIn:null,screenCallOut:null,pendingScreenCall:null,screenStream:null,screenRetries:0};
     }
     return peers[slot];
   }
@@ -596,7 +675,8 @@
     entry.conn=conn;
     conn.on("open",function(){
       delete pendingData[slot];
-      try{ conn.send({type:"auth",code:myCode}); }catch(e){}
+      // On envoie une preuve hachée du code du salon, jamais le code lui-même.
+      try{ conn.send({type:"auth",proof:myAuthProof}); }catch(e){}
     });
     conn.on("data",function(data){ onData(slot,data); });
     conn.on("close",function(){ dropPeer(slot,conn); });
@@ -604,7 +684,7 @@
   }
 
   function myProfile(){
-    return {type:"profile",pseudo:myPseudo,avatar:myAvatar,muted:muted,deafened:deafened,hasMic:hasMic};
+    return {type:"profile",pseudo:myPseudo,avatar:myAvatar,muted:muted,deafened:deafened,hasMic:hasMic,sharing:sharing};
   }
   function sendHello(conn){ try{ conn.send(myProfile()); }catch(e){} }
   function broadcast(msg){
@@ -618,12 +698,15 @@
     if(!data || typeof data!=="object") return;
     var entry=ensurePeer(slot);
     if(data.type==="auth"){
-      if(data.code===ROOM_CODE && !entry.authed){
+      if(myAuthProof && data.proof===myAuthProof && !entry.authed){
         entry.authed=true;
+        entry.screenRetries=0;
         if(entry.conn && entry.conn.open) sendHello(entry.conn);
         if(entry.pendingCall){ var pc=entry.pendingCall; entry.pendingCall=null; answerCall(slot,pc); }
+        if(entry.pendingScreenCall){ var ps=entry.pendingScreenCall; entry.pendingScreenCall=null; answerScreen(slot,ps); }
         maybeCall(slot);
-      } else if(data.code!==ROOM_CODE){
+        if(sharing) sendScreenTo(slot);
+      } else if(!myAuthProof || data.proof!==myAuthProof){
         dropPeer(slot,null,true);
       }
       return;
@@ -636,6 +719,7 @@
       } else if(data.type==="profile"){ entry.avatar=""; }
       entry.muted=!!data.muted;
       entry.deafened=!!data.deafened;
+      entry.sharing=!!data.sharing;
       entry.hasMic=data.hasMic!==false;
       var first=!entry.known;
       entry.known=true;
@@ -653,7 +737,7 @@
     var entry=ensurePeer(slot);
     if(!entry.authed || entry.call) return;
     var call;
-    try{ call=peer.call(ID_PREFIX+slot,localStream,{metadata:{slot:mySlot}}); }
+    try{ call=peer.call(roomPrefix+slot,localStream,{metadata:{slot:mySlot}}); }
     catch(e){ return; }
     if(!call) return;
     entry.call=call;
@@ -691,15 +775,195 @@
     call.on("error",function(){});
   }
 
+  /* ---------- Partage d'écran ----------
+     L'écran voyage sur un appel vidéo séparé de l'appel vocal :
+     celui qui partage appelle chaque ami, qui répond sans flux. */
+  function canShareScreen(){
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+  }
+  function startSharing(){
+    if(sharing){ stopSharing(); return; }
+    if(sharePending) return;
+    if(!canShareScreen()){
+      callAlert("Le partage d'écran ne peut pas se lancer depuis cet appareil ou ce navigateur (c'est le cas sur la plupart des téléphones). Tu peux quand même regarder l'écran d'un ami. Pour partager le tien, ouvre cette page sur un ordinateur avec Chrome ou Edge.");
+      toast("Partage d'écran impossible sur cet appareil");
+      return;
+    }
+    sharePending=true; updateControls();
+    navigator.mediaDevices.getDisplayMedia({
+      video:{ frameRate:{ideal:30,max:30} },
+      audio:true
+    }).then(function(stream){
+      sharePending=false;
+      if(!inCall){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        updateControls();
+        return;
+      }
+      screenStream=stream; sharing=true;
+      var vt=stream.getVideoTracks()[0];
+      if(vt){
+        try{ vt.contentHint="detail"; }catch(e){}
+        // Bouton « Arrêter le partage » du navigateur.
+        vt.addEventListener("ended",function(){
+          if(sharing && screenStream===stream) stopSharing();
+        });
+      }
+      Object.keys(peers).forEach(function(k){
+        peers[k].screenRetries=0;
+        sendScreenTo(Number(k));
+      });
+      broadcast(myProfile());
+      updateControls(); renderStage(); renderGrid();
+      toast("Tu partages ton écran !");
+    }).catch(function(err){
+      sharePending=false; updateControls();
+      if(err && (err.name==="NotAllowedError" || err.name==="AbortError")){
+        toast("Partage annulé ou bloqué par le navigateur.");
+      } else {
+        callAlert("Le partage d'écran n'a pas pu démarrer sur cet appareil. Essaie depuis un ordinateur avec Chrome ou Edge ; tu peux quand même regarder l'écran d'un ami.");
+      }
+    });
+  }
+  function stopSharing(silent){
+    if(!sharing && !screenStream) return;
+    sharing=false;
+    var stream=screenStream; screenStream=null;
+    Object.keys(peers).forEach(function(k){
+      var c=peers[k].screenCallOut; peers[k].screenCallOut=null;
+      if(c){ try{c.close();}catch(e){} }
+    });
+    if(stream) stream.getTracks().forEach(function(t){ t.stop(); });
+    if(inCall) broadcast(myProfile());
+    updateControls(); renderStage();
+    if(inCall) renderGrid();
+    if(!silent) toast("Partage d'écran arrêté.");
+  }
+  function sendScreenTo(slot){
+    var entry=peers[slot];
+    if(!sharing || !screenStream || !peer || peer.destroyed) return;
+    if(!entry || !entry.authed || entry.screenCallOut) return;
+    var call;
+    try{ call=peer.call(roomPrefix+slot,screenStream,{metadata:{slot:mySlot,kind:"screen"}}); }
+    catch(e){ return; }
+    if(!call) return;
+    entry.screenCallOut=call;
+    tuneScreenSender(call);
+    call.on("close",function(){
+      if(entry.screenCallOut===call) entry.screenCallOut=null;
+      if(sharing && peers[slot]===entry && entry.authed && entry.conn && entry.conn.open && entry.screenRetries<3){
+        entry.screenRetries++;
+        setTimeout(function(){ sendScreenTo(slot); },2500);
+      }
+    });
+    call.on("error",function(){
+      if(entry.screenCallOut===call) entry.screenCallOut=null;
+    });
+  }
+  function tuneScreenSender(call){
+    try{
+      var pc=call.peerConnection;
+      if(!pc || !pc.getSenders) return;
+      pc.getSenders().forEach(function(s){
+        if(s.track && s.track.kind==="video" && s.getParameters && s.setParameters){
+          var params=s.getParameters();
+          if(!params.encodings || !params.encodings.length) params.encodings=[{}];
+          params.encodings[0].maxBitrate=3000000;
+          params.degradationPreference="maintain-resolution";
+          var p=s.setParameters(params);
+          if(p && p.catch) p.catch(function(){});
+        }
+      });
+    }catch(e){}
+  }
+  function answerScreen(slot,call){
+    var entry=ensurePeer(slot);
+    var old=entry.screenCallIn;
+    entry.screenCallIn=call;
+    if(old && old!==call){ try{old.close();}catch(e){} }
+    try{ call.answer(); }catch(e){}
+    call.on("stream",function(stream){
+      if(entry.screenCallIn!==call) return;
+      var first=!entry.screenStream;
+      entry.screenStream=stream; entry.sharing=true;
+      renderStage(); renderGrid();
+      if(first) toast((entry.pseudo||"Un ami")+" partage son écran");
+    });
+    call.on("close",function(){
+      if(entry.screenCallIn!==call) return;
+      entry.screenCallIn=null; entry.screenStream=null; entry.sharing=false;
+      renderStage();
+      if(inCall) renderGrid();
+    });
+    call.on("error",function(){});
+  }
+  function renderStage(){
+    var stage=$("stage");
+    if(!stage) return;
+    var cards=[];
+    if(sharing && screenStream) cards.push({slot:mySlot,me:true,name:myPseudo,stream:screenStream});
+    Object.keys(peers).forEach(function(k){
+      var p=peers[k];
+      if(p.screenStream) cards.push({slot:Number(k),me:false,name:p.pseudo||"Ami",stream:p.screenStream});
+    });
+    if(!cards.length){
+      stage.classList.add("hidden");
+      stage.innerHTML="";
+      return;
+    }
+    stage.classList.remove("hidden");
+    stage.classList.toggle("multi",cards.length>1);
+    stage.innerHTML=cards.map(function(c){
+      var who=c.me ? "Ton écran — tes amis le voient" : esc(c.name)+" partage son écran";
+      return '<div class="share-card">'
+        +'<div class="share-head">'+ICONS.screen
+        +'<span class="who">'+who+'</span>'
+        +'<span class="live">EN DIRECT</span>'
+        +'<button type="button" class="fs-btn" data-fs="'+c.slot+'" aria-label="Voir en plein écran">'+ICONS.expand+'Plein écran</button>'
+        +'</div>'
+        +'<video data-share-slot="'+c.slot+'"'+(c.me?'':' data-remote="1"')+' autoplay playsinline></video>'
+        +'</div>';
+    }).join("");
+    cards.forEach(function(c){
+      var v=stage.querySelector('video[data-share-slot="'+c.slot+'"]');
+      if(!v) return;
+      v.srcObject=c.stream;
+      v.muted=c.me ? true : deafened;
+      var p=v.play();
+      if(p && p.catch) p.catch(function(){});
+    });
+  }
+  $("stage").addEventListener("click",function(ev){
+    var btn=ev.target && ev.target.closest ? ev.target.closest("[data-fs]") : null;
+    if(!btn) return;
+    var card=btn.closest(".share-card");
+    var video=card ? card.querySelector("video") : null;
+    try{
+      if(card && card.requestFullscreen){
+        var p=card.requestFullscreen();
+        if(p && p.catch) p.catch(function(){});
+      } else if(video && video.webkitEnterFullscreen){
+        video.webkitEnterFullscreen();
+      } else if(video && video.requestFullscreen){
+        video.requestFullscreen();
+      }
+    }catch(e){}
+  });
+
   function dropPeer(slot,conn,force){
     var entry=peers[slot];
     if(!entry) return;
     if(conn && entry.conn && entry.conn!==conn && !force) return;
     if(entry.call){ try{entry.call.close();}catch(e){} }
+    if(entry.screenCallIn){ try{entry.screenCallIn.close();}catch(e){} }
+    if(entry.screenCallOut){ try{entry.screenCallOut.close();}catch(e){} }
+    if(entry.pendingScreenCall){ try{entry.pendingScreenCall.close();}catch(e){} }
+    entry.screenStream=null;
     if(entry.conn && entry.conn!==conn){ try{entry.conn.close();}catch(e){} }
     if(entry.audio){ entry.audio.srcObject=null; entry.audio.remove(); }
     delete peers[slot];
     delete pendingData[slot];
+    renderStage();
     if(inCall) renderGrid();
   }
 
@@ -759,9 +1023,10 @@
     if(avatar) return '<div class="avatar"><img alt="" src="'+esc(avatar)+'" /></div>';
     return '<div class="avatar" style="background:linear-gradient(135deg,hsl('+hueFor(slot)+',70%,55%),hsl('+((hueFor(slot)+50)%360)+',80%,45%))">'+esc(initialOf(name))+'</div>';
   }
-  function badgesHtml(isMe,isMuted,isDeafened,noMic){
+  function badgesHtml(isMe,isMuted,isDeafened,noMic,isSharing){
     var out="";
     if(isMe) out+='<span class="badge">Toi</span>';
+    if(isSharing) out+='<span class="badge talk">'+ICONS.screen.replace("<svg",'<svg width="13" height="13"')+'Partage son écran</span>';
     if(noMic) out+='<span class="badge off">'+ICONS.micOff.replace("<svg",'<svg width="13" height="13"')+'Sans micro</span>';
     else if(isMuted) out+='<span class="badge off">'+ICONS.micOff.replace("<svg",'<svg width="13" height="13"')+'Muet</span>';
     if(isDeafened) out+='<span class="badge off">'+ICONS.headOff.replace("<svg",'<svg width="13" height="13"')+'Sourdine</span>';
@@ -774,12 +1039,12 @@
       if(slot===mySlot){
         html+='<div class="tile" data-slot="'+slot+'">'+avatarHtml(slot,myPseudo,myAvatar)
           +'<div class="name">'+esc(myPseudo)+'</div>'
-          +'<div class="badges">'+badgesHtml(true,muted,deafened,!hasMic)+'</div></div>';
+          +'<div class="badges">'+badgesHtml(true,muted,deafened,!hasMic,sharing)+'</div></div>';
       } else if(peers[slot] && peers[slot].known){
         var p=peers[slot]; count++;
         html+='<div class="tile'+(p.speaking?" speaking":"")+'" data-slot="'+slot+'">'+avatarHtml(slot,p.pseudo,p.avatar)
           +'<div class="name">'+esc(p.pseudo)+'</div>'
-          +'<div class="badges">'+badgesHtml(false,p.muted,p.deafened,p.hasMic===false)+'</div></div>';
+          +'<div class="badges">'+badgesHtml(false,p.muted,p.deafened,p.hasMic===false,p.sharing||!!p.screenStream)+'</div></div>';
       } else {
         html+='<div class="tile empty"><div class="avatar" style="background:transparent;border-style:dashed;color:var(--muted)">+</div>'
           +'<div class="name">Place libre</div><div class="badges"></div></div>';
@@ -792,7 +1057,9 @@
       ? (count===MAX_PEOPLE ? "Salon plein, tout le monde est là !" : "Vous êtes en appel")
       : "En attente de tes amis…";
     $("call-hint").textContent = count>1
-      ? "Le cercle vert montre qui est en train de parler."
+      ? (canShareScreen()
+          ? "Le cercle vert montre qui parle. Touche « Écran » pour partager ton écran avec tes amis."
+          : "Le cercle vert montre qui parle. Pour partager ton écran, ouvre cette page sur un ordinateur ; ici, tu peux regarder celui d'un ami.")
       : "Envoie le lien de cette page et le code à tes amis pour qu'ils te rejoignent. Si tu rejoins un salon déjà ouvert, laisse quelques secondes à la connexion.";
   }
 
@@ -806,6 +1073,16 @@
     $("deafen-label").textContent = deafened ? "Sourdine" : "Écoute";
     $("btn-deafen").setAttribute("aria-pressed", deafened ? "true":"false");
     $("btn-deafen").setAttribute("aria-label", deafened ? "Sortir de la sourdine" : "Se mettre en sourdine");
+    $("share-icon").innerHTML = sharing ? ICONS.screenOff : ICONS.screen;
+    $("share-label").textContent = sharePending ? "Choisis…" : (sharing ? "Arrêter" : "Écran");
+    $("btn-share").setAttribute("aria-pressed", sharing ? "true":"false");
+    $("btn-share").setAttribute("aria-label", sharing ? "Arrêter le partage d'écran" : "Partager mon écran");
+    $("btn-share").disabled = sharePending;
+  }
+  function applyDeafenToMedia(){
+    Object.keys(peers).forEach(function(k){ if(peers[k].audio) peers[k].audio.muted=deafened; });
+    var videos=document.querySelectorAll('#stage video[data-remote="1"]');
+    for(var i=0;i<videos.length;i++) videos[i].muted=deafened;
   }
   function applyMute(){
     if(localStream){
@@ -838,7 +1115,7 @@
     muted=!muted;
     if(!muted && deafened){
       deafened=false;
-      Object.keys(peers).forEach(function(k){ if(peers[k].audio) peers[k].audio.muted=false; });
+      applyDeafenToMedia();
     }
     applyMute();
     toast(muted ? "Micro coupé : on ne t'entend plus." : "Micro réactivé.");
@@ -847,21 +1124,23 @@
     deafened=!deafened;
     if(deafened) muted=true;
     else if(hasMic) muted=false;
-    Object.keys(peers).forEach(function(k){ if(peers[k].audio) peers[k].audio.muted=deafened; });
+    applyDeafenToMedia();
     applyMute();
     toast(deafened ? "Sourdine : tu n'entends plus rien, et ton micro est coupé." : "Tu entends de nouveau tes amis.");
   });
+  $("btn-share").addEventListener("click",startSharing);
   $("btn-leave").addEventListener("click",leave);
   function leave(){
     if(!inCall) return;
     broadcast({type:"bye"});
+    stopSharing(true);
     inCall=false;
     clearInterval(discoveryTimer); clearInterval(speakTimer);
     Object.keys(peers).forEach(function(k){ dropPeer(Number(k),null,true); });
     peers={}; pendingData={};
     if(peer){ try{peer.destroy();}catch(e){} peer=null; }
     stopLocalStream();
-    localAnalyser=null; mySlot=0;
+    localAnalyser=null; mySlot=0; roomPrefix=""; myAuthProof="";
     callEl.classList.add("hidden");
     homeEl.classList.remove("hidden");
     window.scrollTo(0,0);
@@ -879,6 +1158,13 @@
       var a=peers[k].audio;
       if(a && a.paused && a.srcObject){ var p=a.play(); if(p&&p.catch)p.catch(function(){}); }
     });
+    var videos=document.querySelectorAll("#stage video");
+    for(var i=0;i<videos.length;i++){
+      if(videos[i].paused && videos[i].srcObject){
+        var vp=videos[i].play();
+        if(vp && vp.catch) vp.catch(function(){});
+      }
+    }
   });
 
   /* ---------- Copier lien / code ---------- */
@@ -896,10 +1182,10 @@
     } else fallback();
   }
   $("copy-code").addEventListener("click",function(){
-    copyText(ROOM_CODE,"Code copié : "+ROOM_CODE);
+    copyText(myCode,"Code copié : "+myCode);
   });
   $("copy-invite").addEventListener("click",function(){
-    copyText("Rejoins mon salon vocal entre amis ! Ouvre le lien que je t'envoie, puis entre le code du salon : "+ROOM_CODE,
+    copyText("Rejoins mon salon vocal entre amis ! Ouvre le lien que je t'envoie, puis entre le code du salon : "+myCode,
              "Invitation copiée ! Envoie-la à tes amis avec le lien de la page.");
   });
 
