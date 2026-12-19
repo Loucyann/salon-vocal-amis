@@ -3,27 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Appel vocal entre amis</title>
+<title>Greed — vocal, serveurs et MP entre amis</title>
 <style>
   :root{
-    --bg:#eef1fb; --bg2:#dde6ff; --card:#ffffff; --card2:#f4f6ff;
-    --ink:#171a2e; --muted:#5a6080; --line:#d5dbf2;
-    --accent:#5b5bd6; --accent-ink:#ffffff; --cyan:#0090b8; --yellow:#b8860b;
-    --good:#12805c; --bad:#d92d20; --bad-bg:#fdeceb; --warn-bg:#fff4d6; --warn-ink:#7a5b00;
-    --ring:#00a878; --shadow:0 18px 45px rgba(35,40,90,.16);
-    --tile:#eef1ff;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0a0d1f; --bg2:#131736; --card:#161b38; --card2:#1c2247;
-      --ink:#f2f4ff; --muted:#a6abd0; --line:#2b3263;
-      --accent:#7c7cf4; --accent-ink:#0b0e24; --cyan:#22d3ee; --yellow:#facc15;
-      --good:#34d399; --bad:#f87171; --bad-bg:#3a1620; --warn-bg:#3a2f10; --warn-ink:#fde68a;
-      --ring:#2ee6a8; --shadow:0 18px 45px rgba(0,0,0,.5);
-      --tile:#1e2450;
-    }
+    --bg:#020805; --bg2:#07160d; --card:#0a1a10; --card2:#0f2417;
+    --ink:#eaffef; --muted:#9fc7aa; --line:#1e4d2e;
+    --accent:#22c55e; --accent-ink:#021207; --cyan:#4ade80; --yellow:#facc15;
+    --good:#4ade80; --bad:#f87171; --bad-bg:#3a1620; --warn-bg:#3a2f10; --warn-ink:#fde68a;
+    --ring:#22ff88; --shadow:0 18px 45px rgba(0,0,0,.55);
+    --tile:#0d2014;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -31,8 +21,8 @@
     margin:0; color:var(--ink);
     font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background:
-      radial-gradient(560px 320px at 85% -60px, color-mix(in srgb, var(--cyan) 26%, transparent), transparent 70%),
-      radial-gradient(520px 340px at -80px 30%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+      radial-gradient(560px 320px at 85% -60px, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+      radial-gradient(520px 340px at -80px 30%, color-mix(in srgb, var(--ring) 16%, transparent), transparent 70%),
       linear-gradient(180deg,var(--bg),var(--bg2));
     min-height:100dvh;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -276,6 +266,77 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
   button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+  /* Greed : en-tête, personnalisation, amis, épinglés, paramètres, jeu */
+  .greed-head{
+    position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;
+    padding:26px 22px 22px;margin-bottom:18px;box-shadow:var(--shadow);
+    background:
+      radial-gradient(420px 200px at 90% -40px, rgba(34,255,136,.35), transparent 70%),
+      linear-gradient(135deg,#16a34a 0%,#052e16 42%,#000000 100%);
+  }
+  .greed-head h1{
+    font-size:clamp(3.2rem,14vw,6rem);line-height:.95;margin:0;letter-spacing:-.03em;font-weight:950;
+    background:linear-gradient(180deg,#d9ffd9 0%,#4ade80 38%,#16a34a 68%,#021207 130%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(34,255,136,.35));
+  }
+  .greed-head .lede{color:#d7f5df;margin:10px 0 16px}
+  .greed-head .lede strong{color:#fff}
+  .head-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .settings-grid{display:grid;gap:14px}
+  @media(min-width:640px){.settings-grid{grid-template-columns:1fr 1fr}}
+  select,input[type="color"]{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card2);
+    border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;outline:none;
+  }
+  input[type="color"]{padding:6px;height:52px;cursor:pointer}
+  input[type="range"]{width:100%;accent-color:var(--accent);min-height:36px}
+  .custom-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .styled-name{
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+  .friend-code{color:var(--muted);font-weight:700;font-size:.92rem;margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .friend-code code{color:var(--cyan);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem}
+  .copy-code-btn{appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;font:inherit;font-weight:800;font-size:.85rem;padding:6px 10px;min-height:36px;cursor:pointer}
+  .pick-main{flex:1 1 auto;min-width:0}
+  .pick-main .pick-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pick-sub{display:block;color:var(--muted);font-size:.82rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .request-row{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+  .request-row .avatar{width:38px;height:38px;font-size:1rem;border-width:2px;flex:0 0 auto}
+  .request-row .pick-main{flex:1 1 auto}
+  .mini-btn{appearance:none;border:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:900;padding:9px 12px;min-height:42px;cursor:pointer}
+  .mini-btn.refuse{background:var(--bad-bg);color:var(--bad)}
+  .avatar img{transform-origin:center}
+  .custom-preview{font-size:1.5rem;font-weight:900;margin:6px 0 14px;overflow-wrap:anywhere}
+  .pinned-box{background:color-mix(in srgb,var(--yellow) 12%,var(--card2));border:1px solid color-mix(in srgb,var(--yellow) 45%,var(--line));border-radius:16px;padding:12px 14px;margin-bottom:12px}
+  .pinned-box h4{margin:0 0 8px;font-size:.95rem}
+  .pinned-item{border-top:1px solid var(--line);padding:8px 0;line-height:1.45;overflow-wrap:anywhere}
+  .pinned-item:first-of-type{border-top:0}
+  .pinned-item img{max-width:180px;max-height:140px;border-radius:12px;display:block;margin-top:6px}
+  .msg-actions{display:flex;gap:6px;margin-left:auto}
+  .pin-btn{appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--muted);border-radius:10px;font:inherit;font-weight:800;font-size:.8rem;padding:5px 9px;min-height:34px;cursor:pointer}
+  .pin-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--yellow) 25%,var(--card2));color:var(--yellow);border-color:var(--yellow)}
+  .msg-attachment{max-width:min(340px,100%);max-height:340px;border-radius:16px;display:block;margin-top:8px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+  .msg-attachment.big{max-width:100%;max-height:none;cursor:zoom-out}
+  .attach-preview{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+  .attach-preview img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#000}
+  .attach-preview .grow{flex:1 1 auto;min-width:0;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+  .overlay{
+    position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
+    background:rgba(0,0,0,.88);overflow-y:auto;
+    padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .ban-card{max-width:560px;width:100%;text-align:center;background:linear-gradient(160deg,#052e16,#000);border:2px solid var(--bad);border-radius:26px;padding:34px 24px;box-shadow:0 0 60px rgba(248,113,113,.35)}
+  .ban-card .ban-title{font-size:clamp(2.6rem,12vw,4.5rem);font-weight:950;color:var(--bad);letter-spacing:.02em;margin:0 0 10px}
+  .ban-card p{color:#eaffef;line-height:1.55;font-size:1.05rem}
+  .dino-card{max-width:780px;width:100%;background:linear-gradient(160deg,#052e16,#000);border:2px solid var(--ring);border-radius:26px;padding:20px;box-shadow:0 0 60px rgba(34,255,136,.3)}
+  .dino-card h2{margin:0 0 4px;font-size:1.8rem}
+  .dino-card .sub{color:var(--muted);margin:0 0 14px;line-height:1.45}
+  #dino-canvas{width:100%;height:auto;display:block;background:linear-gradient(180deg,#021207,#000);border:1px solid var(--line);border-radius:16px;touch-action:none}
+  .dino-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .dino-score{font-weight:950;font-size:1.15rem;margin-right:auto;color:var(--ring)}
   @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 </head>
@@ -283,10 +344,48 @@
 <main>
   <!-- Écran d'accueil -->
   <section id="home">
-    <h1>Parle avec tes amis, <span class="neon">en vocal</span></h1>
-    <p class="lede">Crée ton <strong>compte avec mot de passe</strong> pour avoir ton profil, tes
-      <strong>serveurs</strong> et tes <strong>messages privés</strong> — ou entre en <strong>invité</strong>
-      juste pour le salon vocal (jusqu'à <strong>5 personnes</strong>, avec <strong>partage d'écran</strong>).</p>
+    <header class="greed-head">
+      <h1>Greed</h1>
+      <p class="lede" id="lede">Parle avec tes amis <strong>en vocal</strong>, crée tes <strong>serveurs</strong>,
+        ajoute tes amis avec leur <strong>identifiant</strong> et écris-leur en <strong>MP</strong> — ou entre en
+        <strong>invité</strong> juste pour le salon vocal (jusqu'à <strong>5 personnes</strong>, avec <strong>partage d'écran</strong>).</p>
+      <div class="head-actions">
+        <button type="button" class="ghost-btn" id="settings-btn" aria-expanded="false">⚙ Paramètres</button>
+      </div>
+    </header>
+
+    <div class="card hidden" id="settings-card" style="margin-bottom:18px">
+      <h2 class="section-title" id="settings-title">Paramètres</h2>
+      <p class="section-sub" id="settings-sub">Langue et thème sont sauvegardés sur cet appareil.</p>
+      <div class="settings-grid">
+        <label class="field" style="margin-bottom:0">
+          <span id="lang-label">Langue</span>
+          <select id="lang-select">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="field" style="margin-bottom:0">
+          <span id="theme-label">Thème</span>
+          <select id="theme-select">
+            <option value="dark">Sombre (vert / noir)</option>
+            <option value="custom">Personnalisé</option>
+            <option value="light">Clair</option>
+          </select>
+        </label>
+      </div>
+      <div class="custom-row hidden" id="custom-theme-row" style="margin-top:14px">
+        <label class="field" style="margin-bottom:0">
+          <span id="accent-label">Couleur d'accent</span>
+          <input type="color" id="custom-accent" value="#22c55e" />
+        </label>
+        <label class="field" style="margin-bottom:0">
+          <span id="bg-label">Couleur de fond</span>
+          <input type="color" id="custom-bg" value="#020805" />
+        </label>
+      </div>
+      <p class="hint" id="theme-hint" style="text-align:left">Le thème clair est… fortement déconseillé sur Greed. Essaie, tu verras.</p>
+    </div>
 
     <div class="stack">
       <!-- Compte / profil -->
@@ -298,8 +397,8 @@
         </div>
 
         <div id="auth-forms" class="hidden">
-          <h2 class="section-title">Ton compte</h2>
-          <p class="section-sub">Avec un compte, ton profil, tes serveurs et tes MP te suivent sur tous tes appareils.</p>
+          <h2 class="section-title" id="auth-title">Ton compte</h2>
+          <p class="section-sub" id="auth-sub">Avec un compte, ton profil, tes serveurs et tes MP te suivent sur tous tes appareils.</p>
           <div class="tabs" role="tablist" aria-label="Se connecter ou créer un compte">
             <button type="button" id="tab-login" role="tab" aria-selected="true">Se connecter</button>
             <button type="button" id="tab-signup" role="tab" aria-selected="false">Créer un compte</button>
@@ -341,7 +440,7 @@
               <label for="complete-photo-input" title="Choisir une photo de profil" aria-label="Choisir une photo de profil">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               </label>
-              <input type="file" id="complete-photo-input" accept="image/*" />
+              <input type="file" id="complete-photo-input" accept="image/*,.gif" />
             </div>
             <div class="profile-help">
               <strong>Ta photo de profil <small>(facultatif)</small></strong>
@@ -377,6 +476,8 @@
             <div class="avatar" id="me-avatar" aria-hidden="true">?</div>
             <div class="me-meta">
               <div class="me-name" id="me-name">—</div>
+              <div class="friend-code"><span id="me-friend-code-label">Ton identifiant :</span> <code id="me-friend-code">#--------</code>
+                <button type="button" class="copy-code-btn" id="copy-friend-code">Copier</button></div>
               <div class="me-bio" id="me-bio"></div>
             </div>
             <div class="me-actions">
@@ -392,7 +493,7 @@
                 <label for="profile-photo-input" title="Choisir une photo de profil" aria-label="Choisir une photo de profil">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                 </label>
-                <input type="file" id="profile-photo-input" accept="image/*" />
+                <input type="file" id="profile-photo-input" accept="image/*,.gif" />
               </div>
               <div class="profile-help">
                 <strong>Ta photo de profil</strong>
@@ -408,6 +509,58 @@
               <span>Bio <small>(quelques mots sur toi, facultatif)</small></span>
               <textarea id="profile-bio" maxlength="160" placeholder="Ex. : Toujours partant pour une partie !"></textarea>
             </label>
+            <h3 class="side-title" style="margin-top:6px">Personnalisation</h3>
+            <div class="custom-preview" id="custom-preview">Ton pseudo</div>
+            <div class="settings-grid">
+              <label class="field">
+                <span>Dégradé du pseudo</span>
+                <select id="profile-gradient-preset">
+                  <option value="greed">Greed (vert → noir)</option>
+                  <option value="emerald">Émeraude</option>
+                  <option value="cyber">Cyber (cyan → violet)</option>
+                  <option value="sunset">Coucher de soleil</option>
+                  <option value="gold">Or</option>
+                  <option value="pink">Rose bonbon</option>
+                  <option value="custom">Mes 2 couleurs…</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Police du pseudo</span>
+                <select id="profile-font">
+                  <option value="rounded">Arrondie (par défaut)</option>
+                  <option value="bold">Grasse / Impact</option>
+                  <option value="serif">Classique (serif)</option>
+                  <option value="mono">Machine à écrire</option>
+                  <option value="cursive">Manuscrite</option>
+                  <option value="futur">Futuriste</option>
+                </select>
+              </label>
+            </div>
+            <div class="custom-row hidden" id="gradient-colors-row">
+              <label class="field">
+                <span>Couleur 1 du dégradé</span>
+                <input type="color" id="profile-gradient-1" value="#4ade80" />
+              </label>
+              <label class="field">
+                <span>Couleur 2 du dégradé</span>
+                <input type="color" id="profile-gradient-2" value="#021207" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Zoom de la photo de profil <small>(redimensionner)</small></span>
+              <input type="range" id="profile-avatar-scale" min="1" max="2.5" step="0.05" value="1" />
+            </label>
+            <div class="custom-row">
+              <label class="field">
+                <span>Position horizontale</span>
+                <input type="range" id="profile-avatar-x" min="-40" max="40" step="1" value="0" />
+              </label>
+              <label class="field">
+                <span>Position verticale</span>
+                <input type="range" id="profile-avatar-y" min="-40" max="40" step="1" value="0" />
+              </label>
+            </div>
+            <p class="empty-note" style="margin-bottom:14px">Photo de profil : image ou <strong>GIF animé</strong> acceptés (GIF de 650 Ko maximum pour qu'il reste léger).</p>
             <button type="button" class="big-btn" id="profile-save-btn"><span>Enregistrer mon profil</span></button>
           </div>
         </div>
@@ -415,23 +568,23 @@
 
       <!-- Serveurs et MP -->
       <div class="card hidden" id="social-card">
-        <h2 class="section-title">Tes serveurs et tes MP</h2>
-        <p class="section-sub">Crée un serveur pour ton groupe, invite tes amis avec son code, ou écris en privé à quelqu'un.</p>
+        <h2 class="section-title" id="social-title">Tes serveurs et tes MP</h2>
+        <p class="section-sub">Crée un serveur pour ton groupe, invite tes amis avec son code, ajoute tes amis avec leur identifiant et écris-leur en privé. Astuce : écris <strong>*grawr*</strong> dans un message…</p>
         <div id="social-error" class="alert error hidden" role="alert"></div>
         <div class="social-layout">
           <div>
             <div class="side-block">
-              <h3 class="side-title">Serveurs</h3>
+              <h3 class="side-title" id="servers-title">Serveurs</h3>
               <div class="pick-list" id="server-list"></div>
               <label class="field" style="margin-top:14px">
-                <span>Créer un serveur</span>
+                <span id="create-server-label">Créer un serveur</span>
                 <span class="inline-form">
                   <input type="text" id="new-server-name" maxlength="40" placeholder="Nom du serveur" />
                   <button type="button" class="send-btn" id="create-server-btn">Créer</button>
                 </span>
               </label>
               <label class="field" style="margin-bottom:0">
-                <span>Rejoindre avec un code d'invitation</span>
+                <span id="join-server-label">Rejoindre avec un code d'invitation</span>
                 <span class="inline-form">
                   <input type="text" id="join-server-code" maxlength="40" autocomplete="off" placeholder="Code du serveur" />
                   <button type="button" class="send-btn" id="join-server-btn">Rejoindre</button>
@@ -439,10 +592,22 @@
               </label>
             </div>
             <div class="side-block">
-              <h3 class="side-title">Messages privés</h3>
+              <h3 class="side-title" id="friends-title">Amis</h3>
+              <label class="field" style="margin-bottom:10px">
+                <span id="add-friend-label">Ajouter un ami avec son identifiant</span>
+                <span class="inline-form">
+                  <input type="text" id="add-friend-code" maxlength="12" autocomplete="off" placeholder="Ex. : #A1B2C3D4" />
+                  <button type="button" class="send-btn" id="add-friend-btn">Ajouter</button>
+                </span>
+              </label>
+              <div id="friend-requests"></div>
+              <p class="empty-note" id="friends-note">Pour envoyer un MP à quelqu'un, vous devez d'abord être amis : demande-lui son identifiant (sous son pseudo) et ajoute-le ici.</p>
+            </div>
+            <div class="side-block">
+              <h3 class="side-title" id="dm-title">Messages privés</h3>
               <label class="field" style="margin-bottom:10px">
                 <span class="hidden">Chercher un ami</span>
-                <input type="text" id="dm-search" placeholder="Chercher un ami…" aria-label="Chercher un ami" />
+                <input type="text" id="dm-search" placeholder="Chercher parmi tes amis…" aria-label="Chercher parmi tes amis" />
               </label>
               <div class="pick-list" id="dm-list"></div>
             </div>
@@ -457,10 +622,21 @@
                 <button type="button" class="ghost-btn" id="go-voice-btn">Aller au salon vocal</button>
               </div>
             </div>
+            <div class="pinned-box hidden" id="pinned-box">
+              <h4 id="pinned-title">📌 Messages épinglés</h4>
+              <div id="pinned-list"></div>
+            </div>
             <div class="messages" id="messages" aria-live="polite">
               <p class="empty-note">Crée ton premier serveur à gauche, rejoins celui d'un ami avec son code d'invitation, ou touche le pseudo d'un ami pour lui écrire en privé.</p>
             </div>
+            <div class="attach-preview hidden" id="attach-preview">
+              <img id="attach-preview-img" alt="Aperçu de l'image à envoyer" />
+              <div class="grow" id="attach-preview-text"></div>
+              <button type="button" class="mini-btn refuse" id="attach-remove">Retirer</button>
+            </div>
             <div class="composer hidden" id="composer">
+              <button type="button" class="ghost-btn hidden" id="attach-btn" title="Joindre une image ou un GIF (MP uniquement)">🖼 Image / GIF</button>
+              <input type="file" id="attach-input" accept="image/*,.gif" class="hidden" />
               <textarea id="composer-input" maxlength="2000" placeholder="Écris ton message…" aria-label="Écris ton message"></textarea>
               <button type="button" class="send-btn" id="composer-send">Envoyer</button>
             </div>
@@ -470,7 +646,7 @@
     </div>
 
     <div class="card" id="voice-card">
-      <h2 class="section-title">Salon vocal</h2>
+      <h2 class="section-title" id="voice-title">Salon vocal</h2>
       <p class="section-sub">Jusqu'à 5 personnes, avec partage d'écran. Seuls ceux qui ont le lien de cette page <strong>et</strong> le code du salon peuvent entrer — compte ou invité, tout le monde peut venir.</p>
       <div class="tabs" role="tablist" aria-label="Créer ou rejoindre un salon">
         <button type="button" id="tab-create" role="tab" aria-selected="true">Créer le salon</button>
@@ -576,6 +752,28 @@
     <p class="hint" id="call-hint">Envoie le lien de cette page et le code à tes amis pour qu'ils te rejoignent.</p>
   </section>
 </main>
+<div class="overlay hidden" id="ban-overlay" role="alertdialog" aria-labelledby="ban-title">
+  <div class="ban-card">
+    <p class="ban-title" id="ban-title">TU ES BANNI</p>
+    <p id="ban-text"><strong>Motif :</strong> avoir choisi le thème clair sur Greed.<br />
+    Ici, c'est vert et noir, point. Le thème clair est un crime contre les yeux.</p>
+    <p class="empty-note" id="ban-note">(C'est une blague : ton compte va très bien.)</p>
+    <button type="button" class="big-btn" id="ban-back-btn" style="margin-top:16px"><span>Pardon, je reviens au thème sombre</span></button>
+  </div>
+</div>
+<div class="overlay hidden" id="dino-overlay" role="dialog" aria-label="Jeu du dinosaure">
+  <div class="dino-card">
+    <h2>🦖 *grawr* !</h2>
+    <p class="sub" id="dino-sub">Le dinosaure de Greed se réveille ! Saute par-dessus les cactus : touche l'écran, clique, ou appuie sur Espace / ↑. Flèche ↓ pour te baisser.</p>
+    <canvas id="dino-canvas" width="720" height="260"></canvas>
+    <div class="dino-bar">
+      <span class="dino-score" id="dino-score">Score : 0</span>
+      <button type="button" class="mini-btn" id="dino-jump-btn">Sauter</button>
+      <button type="button" class="mini-btn" id="dino-restart-btn">Rejouer</button>
+      <button type="button" class="mini-btn refuse" id="dino-close-btn">Fermer</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <div id="audios" class="hidden"></div>
 
@@ -599,7 +797,9 @@
   var mode = "create";           // "create" | "join"
   var myPseudo = "";
   var myCode = "";
-  var myAvatar = "";             // dataURL redimensionnée, ou ""
+  var myAvatar = "";             // dataURL redimensionnée (ou GIF), ou ""
+  var myAvatarStyle = {scale:1,x:0,y:0};
+  var myNameStyle = {gradient:"greed",font:"rounded"};
   var peer = null, mySlot = 0;
   var localStream = null, hasMic = false;
   var screenStream = null, sharing = false, sharePending = false;
@@ -650,7 +850,9 @@
     $("tab-create").setAttribute("aria-selected", m==="create" ? "true":"false");
     $("tab-join").setAttribute("aria-selected", m==="join" ? "true":"false");
     $("code-help").textContent = m==="create" ? "(le code que vous avez choisi entre amis)" : "(demande-le à ton ami si tu ne le connais pas)";
-    $("go-label").textContent = m==="create" ? "Ouvrir le salon" : "Rejoindre l'appel";
+    $("go-label").textContent = window.__greedLang==="en"
+      ? (m==="create" ? "Open the room" : "Join the call")
+      : (m==="create" ? "Ouvrir le salon" : "Rejoindre l'appel");
     $("go-hint").textContent = m==="create"
       ? "Entre le code du salon, ouvre-le, puis donne ce code à tes amis avec le lien de cette page."
       : "Entre le code du salon que ton ami t'a donné, puis rejoins l'appel.";
@@ -666,7 +868,20 @@
   $("photo-input").addEventListener("change",function(){
     var file=this.files && this.files[0];
     if(!file) return;
-    if(!/^image\//.test(file.type)){ showError("Ce fichier n'est pas une image. Choisis une photo."); return; }
+    if(!/^image\//.test(file.type)){ showError("Ce fichier n'est pas une image. Choisis une photo ou un GIF."); return; }
+    if(file.type==="image/gif"){
+      if(file.size>650000){ showError("Ce GIF est trop gros pour une photo de profil (650 Ko maximum). Choisis-en un plus léger."); return; }
+      var reader=new FileReader();
+      reader.onload=function(){
+        myAvatar=String(reader.result||"");
+        renderAvatarPreview();
+        $("photo-remove").classList.remove("hidden");
+        hideError();
+      };
+      reader.onerror=function(){ showError("Impossible de lire ce GIF. Essaie-en un autre."); };
+      reader.readAsDataURL(file);
+      return;
+    }
     var url=URL.createObjectURL(file);
     var img=new Image();
     img.onload=function(){
@@ -688,9 +903,35 @@
     myAvatar=""; $("photo-input").value="";
     renderAvatarPreview(); this.classList.add("hidden");
   });
+  function avatarTransform(st){
+    st=st||{scale:1,x:0,y:0};
+    var sc=Math.min(2.5,Math.max(1,Number(st.scale)||1));
+    var x=Math.min(40,Math.max(-40,Number(st.x)||0));
+    var y=Math.min(40,Math.max(-40,Number(st.y)||0));
+    return "transform:translate("+x+"%,"+y+"%) scale("+sc+")";
+  }
+  var VOICE_GRADIENTS={
+    greed:"#d9ffd9|#16a34a",emerald:"#6ee7b7|#047857",cyber:"#22d3ee|#a855f7",
+    sunset:"#fbbf24|#ef4444",gold:"#fef08a|#b45309",pink:"#fbcfe8|#db2777"
+  };
+  var VOICE_FONTS={
+    rounded:'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',
+    bold:'Impact,"Arial Black",system-ui,sans-serif',
+    serif:'Georgia,"Times New Roman",serif',
+    mono:'ui-monospace,Menlo,Consolas,monospace',
+    cursive:'"Comic Sans MS","Segoe Print",cursive',
+    futur:'"Trebuchet MS",Verdana,system-ui,sans-serif'
+  };
+  function voiceNameHtml(name,style){
+    style=style||{};
+    var g=VOICE_GRADIENTS[style.gradient]||(/^(#[0-9a-f]{6})\|(#[0-9a-f]{6})$/i.test(style.gradient||"")?style.gradient:VOICE_GRADIENTS.greed);
+    var parts=g.split("|");
+    var font=VOICE_FONTS[style.font]||VOICE_FONTS.rounded;
+    return '<span class="styled-name" style="background-image:linear-gradient(90deg,'+parts[0]+','+parts[1]+');font-family:'+esc(font)+'">'+esc(name)+'</span>';
+  }
   function renderAvatarPreview(){
     var box=$("avatar-preview");
-    if(myAvatar){ box.innerHTML='<img alt="" src="'+esc(myAvatar)+'" />'; }
+    if(myAvatar){ box.innerHTML='<img alt="" style="'+avatarTransform(myAvatarStyle)+'" src="'+esc(myAvatar)+'" />'; }
     else{ box.innerHTML='<span id="avatar-initial">'+esc(initialOf($("pseudo").value))+'</span>'; }
   }
 
@@ -945,7 +1186,8 @@
   }
 
   function myProfile(){
-    return {type:"profile",pseudo:myPseudo,avatar:myAvatar,muted:muted,deafened:deafened,hasMic:hasMic,sharing:sharing};
+    return {type:"profile",pseudo:myPseudo,avatar:myAvatar,muted:muted,deafened:deafened,hasMic:hasMic,sharing:sharing,
+      avatarStyle:myAvatarStyle,nameStyle:myNameStyle};
   }
   function sendHello(conn){ try{ conn.send(myProfile()); }catch(e){} }
   function broadcast(msg){
@@ -975,13 +1217,19 @@
     if(!entry.authed) return;
     if(data.type==="profile" || data.type==="state"){
       entry.pseudo=String(data.pseudo||entry.pseudo||"Ami").slice(0,20);
-      if(typeof data.avatar==="string" && data.avatar.length<300000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data.avatar)){
+      if(typeof data.avatar==="string" && data.avatar.length<1000000 && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(data.avatar)){
         entry.avatar=data.avatar;
       } else if(data.type==="profile"){ entry.avatar=""; }
       entry.muted=!!data.muted;
       entry.deafened=!!data.deafened;
       entry.sharing=!!data.sharing;
       entry.hasMic=data.hasMic!==false;
+      if(data.avatarStyle && typeof data.avatarStyle==="object"){
+        entry.avatarStyle={scale:Number(data.avatarStyle.scale)||1,x:Number(data.avatarStyle.x)||0,y:Number(data.avatarStyle.y)||0};
+      }
+      if(data.nameStyle && typeof data.nameStyle==="object"){
+        entry.nameStyle={gradient:String(data.nameStyle.gradient||"greed").slice(0,20),font:String(data.nameStyle.font||"rounded").slice(0,20)};
+      }
       var first=!entry.known;
       entry.known=true;
       renderGrid();
@@ -1280,8 +1528,8 @@
   }
 
   /* ---------- Affichage des participants ---------- */
-  function avatarHtml(slot,name,avatar){
-    if(avatar) return '<div class="avatar"><img alt="" src="'+esc(avatar)+'" /></div>';
+  function avatarHtml(slot,name,avatar,style){
+    if(avatar) return '<div class="avatar"><img alt="" style="'+avatarTransform(style)+'" src="'+esc(avatar)+'" /></div>';
     return '<div class="avatar" style="background:linear-gradient(135deg,hsl('+hueFor(slot)+',70%,55%),hsl('+((hueFor(slot)+50)%360)+',80%,45%))">'+esc(initialOf(name))+'</div>';
   }
   function badgesHtml(isMe,isMuted,isDeafened,noMic,isSharing){
@@ -1298,13 +1546,13 @@
     var count=1;
     for(var slot=1; slot<=MAX_PEOPLE; slot++){
       if(slot===mySlot){
-        html+='<div class="tile" data-slot="'+slot+'">'+avatarHtml(slot,myPseudo,myAvatar)
-          +'<div class="name">'+esc(myPseudo)+'</div>'
+        html+='<div class="tile" data-slot="'+slot+'">'+avatarHtml(slot,myPseudo,myAvatar,myAvatarStyle)
+          +'<div class="name">'+voiceNameHtml(myPseudo,myNameStyle)+'</div>'
           +'<div class="badges">'+badgesHtml(true,muted,deafened,!hasMic,sharing)+'</div></div>';
       } else if(peers[slot] && peers[slot].known){
         var p=peers[slot]; count++;
-        html+='<div class="tile'+(p.speaking?" speaking":"")+'" data-slot="'+slot+'">'+avatarHtml(slot,p.pseudo,p.avatar)
-          +'<div class="name">'+esc(p.pseudo)+'</div>'
+        html+='<div class="tile'+(p.speaking?" speaking":"")+'" data-slot="'+slot+'">'+avatarHtml(slot,p.pseudo,p.avatar,p.avatarStyle)
+          +'<div class="name">'+voiceNameHtml(p.pseudo,p.nameStyle)+'</div>'
           +'<div class="badges">'+badgesHtml(false,p.muted,p.deafened,p.hasMic===false,p.sharing||!!p.screenStream)+'</div></div>';
       } else {
         html+='<div class="tile empty"><div class="avatar" style="background:transparent;border-style:dashed;color:var(--muted)">+</div>'
@@ -1451,9 +1699,13 @@
   });
 
   // Le compte Supabase (script ci-dessous) pré-remplit pseudo et photo du vocal.
-  window.__voiceSetProfile=function(pseudo,avatar){
+  window.__voiceSetProfile=function(pseudo,avatar,style){
     if(pseudo) $("pseudo").value=String(pseudo).slice(0,20);
     if(typeof avatar==="string") myAvatar=avatar;
+    if(style && typeof style==="object"){
+      myAvatarStyle={scale:Number(style.scale)||1,x:Number(style.x)||0,y:Number(style.y)||0};
+      myNameStyle={gradient:String(style.gradient||"greed"),font:String(style.font||"rounded")};
+    }
     renderAvatarPreview();
     if(myAvatar) $("photo-remove").classList.remove("hidden");
     else $("photo-remove").classList.add("hidden");
@@ -1462,6 +1714,300 @@
 
   setMode("create");
   updateControls();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){ return document.getElementById(id); };
+  var settings={lang:"fr",theme:"dark",accent:"#22c55e",bg:"#020805"};
+  try{
+    var saved=JSON.parse(localStorage.getItem("greed-settings")||"null");
+    if(saved && typeof saved==="object"){
+      if(saved.lang==="en"||saved.lang==="fr") settings.lang=saved.lang;
+      if(saved.theme==="custom"||saved.theme==="dark") settings.theme=saved.theme;
+      if(/^#[0-9a-f]{6}$/i.test(saved.accent||"")) settings.accent=saved.accent;
+      if(/^#[0-9a-f]{6}$/i.test(saved.bg||"")) settings.bg=saved.bg;
+    }
+  }catch(e){}
+  window.__greedLang=settings.lang;
+  function save(){ try{ localStorage.setItem("greed-settings",JSON.stringify(settings)); }catch(e){} }
+  function toast(msg){ if(window.__voiceToast) window.__voiceToast(msg); }
+
+  /* ----- Langue : interface principale FR / EN ----- */
+  var I18N=[
+    ["#settings-btn","⚙ Paramètres","⚙ Settings"],
+    ["#settings-title","Paramètres","Settings"],
+    ["#settings-sub","Langue et thème sont sauvegardés sur cet appareil.","Language and theme are saved on this device."],
+    ["#lang-label","Langue","Language"],
+    ["#theme-label","Thème","Theme"],
+    ["#accent-label","Couleur d'accent","Accent colour"],
+    ["#bg-label","Couleur de fond","Background colour"],
+    ["#theme-hint","Le thème clair est… fortement déconseillé sur Greed. Essaie, tu verras.","The light theme is… strongly discouraged on Greed. Try it and see."],
+    ["#tab-login","Se connecter","Log in"],
+    ["#tab-signup","Créer un compte","Create an account"],
+    ["#forgot-btn","Mot de passe oublié ?","Forgot your password?"],
+    ["#edit-profile-btn","Modifier mon profil","Edit my profile"],
+    ["#logout-btn","Se déconnecter","Log out"],
+    ["#me-friend-code-label","Ton identifiant :","Your ID:"],
+    ["#copy-friend-code","Copier","Copy"],
+    ["#friends-title","Amis","Friends"],
+    ["#add-friend-btn","Ajouter","Add"],
+    ["#friends-note","Pour envoyer un MP à quelqu'un, vous devez d'abord être amis : demande-lui son identifiant (sous son pseudo) et ajoute-le ici.","To DM someone, you must be friends first: ask for their ID (shown under their username) and add them here."],
+    ["#pinned-title","📌 Messages épinglés","📌 Pinned messages"],
+    ["#attach-btn","🖼 Image / GIF","🖼 Image / GIF"],
+    ["#attach-remove","Retirer","Remove"],
+    ["#composer-send","Envoyer","Send"],
+    ["#tab-create","Créer le salon","Create the room"],
+    ["#tab-join","Rejoindre","Join"],
+    ["#create-server-btn","Créer","Create"],
+    ["#join-server-btn","Rejoindre","Join"],
+    ["#copy-server-invite","Copier le code d'invitation","Copy the invite code"],
+    ["#go-voice-btn","Aller au salon vocal","Go to the voice room"],
+    ["#ban-note","(C'est une blague : ton compte va très bien.)","(It's a joke: your account is perfectly fine.)"],
+    ["#dino-sub","Le dinosaure de Greed se réveille ! Saute par-dessus les cactus : touche l'écran, clique, ou appuie sur Espace / ↑. Flèche ↓ pour te baisser.","Greed's dinosaur wakes up! Jump over the cacti: tap, click, or press Space / ↑. Down arrow to duck."],
+    ["#dino-jump-btn","Sauter","Jump"],
+    ["#dino-restart-btn","Rejouer","Play again"],
+    ["#dino-close-btn","Fermer","Close"],
+    ["#auth-title","Ton compte","Your account"],
+    ["#auth-sub","Avec un compte, ton profil, tes serveurs et tes MP te suivent sur tous tes appareils.","With an account, your profile, servers and DMs follow you on all your devices."],
+    ["#social-title","Tes serveurs et tes MP","Your servers and DMs"],
+    ["#voice-title","Salon vocal","Voice room"],
+    ["#servers-title","Serveurs","Servers"],
+    ["#dm-title","Messages privés","Direct messages"],
+    ["#create-server-label","Créer un serveur","Create a server"],
+    ["#join-server-label","Rejoindre avec un code d'invitation","Join with an invite code"],
+    ["#add-friend-label","Ajouter un ami avec son identifiant","Add a friend with their ID"]
+  ];
+  var I18N_HTML=[
+    ["#lede",
+     "Parle avec tes amis <strong>en vocal</strong>, crée tes <strong>serveurs</strong>, ajoute tes amis avec leur <strong>identifiant</strong> et écris-leur en <strong>MP</strong> — ou entre en <strong>invité</strong> juste pour le salon vocal (jusqu'à <strong>5 personnes</strong>, avec <strong>partage d'écran</strong>).",
+     "Talk with your friends <strong>by voice</strong>, create your <strong>servers</strong>, add friends with their <strong>ID</strong> and <strong>DM</strong> them — or join as a <strong>guest</strong> just for the voice room (up to <strong>5 people</strong>, with <strong>screen sharing</strong>)."],
+    ["#ban-text",
+     "<strong>Motif :</strong> avoir choisi le thème clair sur Greed.<br />Ici, c'est vert et noir, point. Le thème clair est un crime contre les yeux.",
+     "<strong>Reason:</strong> choosing the light theme on Greed.<br />Here it's green and black, period. The light theme is a crime against the eyes."]
+  ];
+  var I18N_PH=[
+    ["#dm-search","Chercher parmi tes amis…","Search your friends…"],
+    ["#composer-input","Écris ton message…","Write your message…"],
+    ["#new-server-name","Nom du serveur","Server name"],
+    ["#join-server-code","Code du serveur","Server code"]
+  ];
+  function applyLanguage(){
+    var en=settings.lang==="en";
+    window.__greedLang=settings.lang;
+    document.documentElement.lang=settings.lang;
+    I18N.forEach(function(row){ var el=document.querySelector(row[0]); if(el) el.textContent=en?row[2]:row[1]; });
+    I18N_HTML.forEach(function(row){ var el=document.querySelector(row[0]); if(el) el.innerHTML=en?row[2]:row[1]; });
+    I18N_PH.forEach(function(row){ var el=document.querySelector(row[0]); if(el) el.placeholder=en?row[2]:row[1]; });
+    var themeSel=$("theme-select");
+    if(themeSel && themeSel.options.length>=3){
+      themeSel.options[0].text=en?"Dark (green / black)":"Sombre (vert / noir)";
+      themeSel.options[1].text=en?"Custom":"Personnalisé";
+      themeSel.options[2].text=en?"Light":"Clair";
+    }
+    var banBtn=document.querySelector("#ban-back-btn span");
+    if(banBtn) banBtn.textContent=en?"Sorry, back to the dark theme":"Pardon, je reviens au thème sombre";
+    var banTitle=$("ban-title");
+    if(banTitle) banTitle.textContent=en?"YOU ARE BANNED":"TU ES BANNI";
+    var goLabel=$("go-label");
+    if(goLabel && !$("go-btn").disabled){
+      var join=$("tab-join").getAttribute("aria-selected")==="true";
+      goLabel.textContent=en?(join?"Join the call":"Open the room"):(join?"Rejoindre l'appel":"Ouvrir le salon");
+    }
+    updateDinoScore();
+  }
+
+  /* ----- Thèmes ----- */
+  var CUSTOM_VARS=["--bg","--bg2","--card","--card2","--accent","--cyan","--ring","--line","--tile","--ink","--muted"];
+  function luminance(hex){
+    var n=parseInt(hex.slice(1),16);
+    return (0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;
+  }
+  function applyTheme(){
+    var root=document.documentElement;
+    CUSTOM_VARS.forEach(function(v){ root.style.removeProperty(v); });
+    $("custom-theme-row").classList.toggle("hidden",settings.theme!=="custom");
+    if(settings.theme==="custom"){
+      var light=luminance(settings.bg)>0.55;
+      root.style.setProperty("--bg",settings.bg);
+      root.style.setProperty("--bg2",settings.bg);
+      root.style.setProperty("--card","color-mix(in srgb,"+settings.bg+" 86%,"+(light?"#000":"#fff")+")");
+      root.style.setProperty("--card2","color-mix(in srgb,"+settings.bg+" 76%,"+(light?"#000":"#fff")+")");
+      root.style.setProperty("--tile","color-mix(in srgb,"+settings.bg+" 80%,"+(light?"#000":"#fff")+")");
+      root.style.setProperty("--line","color-mix(in srgb,"+settings.accent+" 45%,"+settings.bg+")");
+      root.style.setProperty("--accent",settings.accent);
+      root.style.setProperty("--cyan",settings.accent);
+      root.style.setProperty("--ring",settings.accent);
+      root.style.setProperty("--ink",light?"#101408":"#eaffef");
+      root.style.setProperty("--muted",light?"#3f4a3a":"#9fc7aa");
+    }
+  }
+  $("settings-btn").addEventListener("click",function(){
+    var card=$("settings-card");
+    var opening=card.classList.contains("hidden");
+    card.classList.toggle("hidden",!opening);
+    this.setAttribute("aria-expanded",opening?"true":"false");
+    if(opening) card.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  $("lang-select").value=settings.lang;
+  $("theme-select").value=settings.theme;
+  $("custom-accent").value=settings.accent;
+  $("custom-bg").value=settings.bg;
+  $("lang-select").addEventListener("change",function(){
+    settings.lang=this.value; save(); applyLanguage();
+    toast(settings.lang==="en"?"Language: English":"Langue : français");
+  });
+  $("theme-select").addEventListener("change",function(){
+    if(this.value==="light"){
+      // Faux bannissement humoristique : le clair n'est jamais appliqué.
+      this.value=settings.theme;
+      $("ban-overlay").classList.remove("hidden");
+      $("ban-back-btn").focus();
+      return;
+    }
+    settings.theme=this.value; save(); applyTheme();
+  });
+  $("custom-accent").addEventListener("input",function(){
+    settings.accent=this.value; settings.theme="custom"; $("theme-select").value="custom"; save(); applyTheme();
+  });
+  $("custom-bg").addEventListener("input",function(){
+    settings.bg=this.value; settings.theme="custom"; $("theme-select").value="custom"; save(); applyTheme();
+  });
+  $("ban-back-btn").addEventListener("click",function(){
+    $("ban-overlay").classList.add("hidden");
+    settings.theme="dark"; $("theme-select").value="dark"; save(); applyTheme();
+    toast(settings.lang==="en"?"Good choice. Green and black forever.":"Bon choix. Vert et noir pour toujours.");
+  });
+
+  /* ----- Jeu du dinosaure (*grawr*) ----- */
+  var canvas=$("dino-canvas"), ctx=canvas.getContext("2d");
+  var dino=null, rafId=null, lastTs=0;
+  function resetDino(){
+    dino={y:0,vy:0,duck:false,obs:[],score:0,speed:5.2,frame:0,over:false,spawn:70};
+    updateDinoScore();
+  }
+  function updateDinoScore(){
+    var el=$("dino-score"); if(!el) return;
+    var best=0;
+    try{ best=Number(localStorage.getItem("greed-dino-best")||0)||0; }catch(e){}
+    var score=dino?Math.floor(dino.score):0;
+    el.textContent=(settings.lang==="en"?"Score: ":"Score : ")+score+(best?"  ·  Record : "+Math.max(best,score):"");
+  }
+  function jump(){
+    if(!dino) resetDino();
+    if(dino.over){ resetDino(); return; }
+    if(dino.y===0){ dino.vy=-13.5; dino.duck=false; }
+  }
+  function drawDino(){
+    var W=canvas.width,H=canvas.height,ground=H-42;
+    ctx.clearRect(0,0,W,H);
+    // étoiles / néon de fond
+    ctx.fillStyle="rgba(74,222,128,.5)";
+    for(var i=0;i<26;i++){
+      var sx=((i*97 - dino.frame*0.6)%W+W)%W, sy=(i*53)%(ground-70)+8;
+      ctx.fillRect(sx,sy,3,3);
+    }
+    ctx.fillStyle="#16a34a"; ctx.fillRect(0,ground,W,4);
+    ctx.fillStyle="rgba(34,255,136,.25)"; ctx.fillRect(0,ground+8,W,2);
+    // dinosaure (dessiné, vert Greed)
+    var dx=74, dh=dino.duck&&dino.y===0?30:52, dw=dino.duck&&dino.y===0?64:44;
+    var dy=ground-dh-dino.y;
+    ctx.fillStyle="#22c55e";
+    ctx.fillRect(dx,dy+12,dw,dh-12);                    // corps
+    ctx.fillRect(dx+dw-16,dy,24,24);                    // tête
+    ctx.fillRect(dx+dw+2,dy+14,12,8);                   // museau
+    ctx.fillRect(dx-16,dy+16,18,10);                    // queue
+    ctx.fillStyle="#052e16";
+    ctx.fillRect(dx+dw-2,dy+6,5,5);                     // œil
+    ctx.fillStyle="#bbf7d0";
+    for(var t=0;t<3;t++) ctx.fillRect(dx+dw+3+t*5,dy+22,3,6); // dents
+    ctx.fillStyle="#15803d";
+    var leg=dino.y>0?0:(Math.floor(dino.frame/6)%2?6:-2);
+    ctx.fillRect(dx+8,ground-dino.y-12,10,12+ (leg>0?0:leg));
+    ctx.fillRect(dx+dw-20,ground-dino.y-12,10,12+(leg>0?leg-6:0));
+    // cactus
+    dino.obs.forEach(function(o){
+      ctx.fillStyle="#4ade80";
+      ctx.fillRect(o.x,ground-o.h,16,o.h);
+      ctx.fillRect(o.x-10,ground-o.h+14,10,8);
+      ctx.fillRect(o.x-10,ground-o.h+6,8,16);
+      ctx.fillRect(o.x+16,ground-o.h+20,10,8);
+      ctx.fillRect(o.x+18,ground-o.h+12,8,16);
+    });
+    if(dino.over){
+      ctx.fillStyle="rgba(0,0,0,.55)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#f87171"; ctx.font="900 44px system-ui,sans-serif"; ctx.textAlign="center";
+      ctx.fillText("GRAWR… PERDU !",W/2,H/2-8);
+      ctx.fillStyle="#eaffef"; ctx.font="700 20px system-ui,sans-serif";
+      ctx.fillText(settings.lang==="en"?"Tap or press Space to play again":"Touche l'écran ou Espace pour rejouer",W/2,H/2+30);
+      ctx.textAlign="left";
+    }
+  }
+  function stepDino(ts){
+    if($("dino-overlay").classList.contains("hidden")){ rafId=null; return; }
+    var dt=Math.min(32,ts-(lastTs||ts))/16.7; lastTs=ts;
+    if(!dino.over){
+      dino.frame+=dt;
+      dino.score+=dt*0.9;
+      dino.speed=5.2+Math.min(6,dino.score/220);
+      if(dino.y>0||dino.vy<0){
+        dino.y-=dino.vy*dt; dino.vy+=0.75*dt;
+        if(dino.y<=0){ dino.y=0; dino.vy=0; }
+      }
+      dino.spawn-=dt;
+      if(dino.spawn<=0){
+        dino.obs.push({x:canvas.width+30,h:34+Math.random()*30});
+        dino.spawn=58+Math.random()*55-(dino.speed-5.2)*4;
+      }
+      var ground=canvas.height-42;
+      var dh=dino.duck&&dino.y===0?30:52, dw=dino.duck&&dino.y===0?64:44;
+      var dx=74, dy=ground-dh-dino.y;
+      dino.obs=dino.obs.filter(function(o){ return o.x>-50; });
+      for(var i=0;i<dino.obs.length;i++){
+        var o=dino.obs[i]; o.x-=dino.speed*dt;
+        if(dx+dw-8>o.x && dx+10<o.x+16 && dy+dh-4>ground-o.h){
+          dino.over=true;
+          try{
+            var best=Number(localStorage.getItem("greed-dino-best")||0)||0;
+            if(Math.floor(dino.score)>best) localStorage.setItem("greed-dino-best",String(Math.floor(dino.score)));
+          }catch(e){}
+        }
+      }
+      if(Math.floor(dino.frame)%6===0) updateDinoScore();
+    }
+    drawDino();
+    rafId=requestAnimationFrame(stepDino);
+  }
+  window.__openDinoGame=function(){
+    resetDino();
+    $("dino-overlay").classList.remove("hidden");
+    lastTs=0;
+    if(!rafId) rafId=requestAnimationFrame(stepDino);
+    $("dino-jump-btn").focus();
+  };
+  function closeDino(){
+    $("dino-overlay").classList.add("hidden");
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId=null;
+  }
+  $("dino-close-btn").addEventListener("click",closeDino);
+  $("dino-restart-btn").addEventListener("click",function(){ resetDino(); });
+  $("dino-jump-btn").addEventListener("click",jump);
+  canvas.addEventListener("pointerdown",function(ev){ ev.preventDefault(); jump(); });
+  document.addEventListener("keydown",function(ev){
+    if($("dino-overlay").classList.contains("hidden")) return;
+    if(ev.key==="Escape"){ closeDino(); return; }
+    if(ev.key===" "||ev.key==="ArrowUp"){ ev.preventDefault(); jump(); }
+    if(ev.key==="ArrowDown"){ ev.preventDefault(); if(dino){ dino.duck=true; if(dino.y>0) dino.vy=Math.max(dino.vy,10); } }
+  });
+  document.addEventListener("keyup",function(ev){
+    if(ev.key==="ArrowDown"&&dino) dino.duck=false;
+  });
+
+  applyTheme();
+  applyLanguage();
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -1479,12 +2025,57 @@
   function initialOf(name){ return (String(name||"?").trim().charAt(0)||"?").toUpperCase(); }
   function toast(msg){ if(window.__voiceToast) window.__voiceToast(msg); }
   function validAvatar(a){
-    return typeof a==="string" && a.length<300000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a);
+    return typeof a==="string" && a.length<1000000 && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(a);
   }
-  function avatarHtml(name,avatar){
-    if(validAvatar(avatar)) return '<div class="avatar"><img alt="" src="'+esc(avatar)+'" /></div>';
+  var GRADIENTS={
+    greed:"#d9ffd9|#16a34a",emerald:"#6ee7b7|#047857",cyber:"#22d3ee|#a855f7",
+    sunset:"#fbbf24|#ef4444",gold:"#fef08a|#b45309",pink:"#fbcfe8|#db2777"
+  };
+  var FONTS={
+    rounded:'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',
+    bold:'Impact,"Arial Black",system-ui,sans-serif',
+    serif:'Georgia,"Times New Roman",serif',
+    mono:'ui-monospace,Menlo,Consolas,monospace',
+    cursive:'"Comic Sans MS","Segoe Print",cursive',
+    futur:'"Trebuchet MS",Verdana,system-ui,sans-serif'
+  };
+  function gradientPair(g){
+    if(g && GRADIENTS[g]) return GRADIENTS[g].split("|");
+    var m=/^(#[0-9a-f]{6})\|(#[0-9a-f]{6})$/i.exec(g||"");
+    if(m) return [m[1],m[2]];
+    return GRADIENTS.greed.split("|");
+  }
+  function nameStyleAttr(profile){
+    profile=profile||{};
+    var pair=gradientPair(profile.gradient);
+    var font=FONTS[profile.font]||FONTS.rounded;
+    return "background-image:linear-gradient(90deg,"+pair[0]+","+pair[1]+");font-family:"+font;
+  }
+  function styledNameHtml(profile,label){
+    profile=profile||{};
+    return '<span class="styled-name" style="'+esc(nameStyleAttr(profile))+'">'+esc(label||profile.username||"Ami")+'</span>';
+  }
+  function avatarTransformOf(profile){
+    profile=profile||{};
+    var sc=Math.min(2.5,Math.max(1,Number(profile.avatar_scale)||1));
+    var x=Math.min(40,Math.max(-40,Number(profile.avatar_x)||0));
+    var y=Math.min(40,Math.max(-40,Number(profile.avatar_y)||0));
+    return "transform:translate("+x+"%,"+y+"%) scale("+sc+")";
+  }
+  function avatarHtml(name,avatar,profile){
+    if(validAvatar(avatar)) return '<div class="avatar"><img alt="" style="'+avatarTransformOf(profile)+'" src="'+esc(avatar)+'" /></div>';
     return '<div class="avatar">'+esc(initialOf(name))+'</div>';
   }
+  function friendCodeDisplay(profile){
+    var code=profile&&profile.friend_code?String(profile.friend_code).replace(/^#/,"").toUpperCase():"";
+    return code?"#"+code:"#--------";
+  }
+  function genFriendCode(){
+    var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out="";
+    for(var i=0;i<8;i++) out+=chars.charAt(Math.floor(Math.random()*chars.length));
+    return out;
+  }
+  function tr(fr,en){ return window.__greedLang==="en"?en:fr; }
   function showBox(id,msg){
     var e=$(id);
     if(!msg){ e.classList.add("hidden"); e.textContent=""; return; }
@@ -1526,11 +2117,14 @@
   var me=null;          // utilisateur auth
   var myProfile=null;   // ligne profiles
   var servers=[];       // serveurs dont je suis membre
-  var users=[];         // profils des autres
+  var users=[];         // profils de mes amis acceptés
+  var friendships=[];   // lignes friendships me concernant
+  var friendIds={};     // id -> true (amis acceptés)
+  var pendingAttachment=null; // {dataUrl,type,name} en attente d'envoi en MP
   var profilesById={};  // cache id -> profil
   var unread={};        // userId -> nombre de MP non lus
   var view=null;        // {type:"server",id,name,invite_code} | {type:"dm",id,username,avatar,bio}
-  var viewChannel=null, dmChannel=null;
+  var viewChannel=null, dmChannel=null, friendChannel=null;
   var shownMsgIds={};
   var draftAvatar=null; // photo en cours d'édition (data URL, "" ou null = inchangée)
   var completeAvatar=""; // photo choisie à la création du profil
@@ -1543,11 +2137,15 @@
     $("tab-login").setAttribute("aria-selected",m==="login"?"true":"false");
     $("tab-signup").setAttribute("aria-selected",m==="signup"?"true":"false");
     $("signup-username-field").classList.toggle("hidden",m!=="signup");
-    $("auth-btn-label").textContent=m==="signup"?"Créer mon compte":"Se connecter";
+    $("auth-btn-label").textContent=window.__greedLang==="en"
+      ? (m==="signup"?"Create my account":"Log in")
+      : (m==="signup"?"Créer mon compte":"Se connecter");
     $("password-help").textContent=m==="signup"?"(6 caractères minimum)":"";
     $("auth-password").setAttribute("autocomplete",m==="signup"?"new-password":"current-password");
     $("forgot-btn").classList.toggle("hidden",m!=="login");
-    $("switch-mode-btn").textContent=m==="signup"?"Déjà un compte ? Connecte-toi":"Pas encore de compte ? Crée-en un";
+    $("switch-mode-btn").textContent=window.__greedLang==="en"
+      ? (m==="signup"?"Already have an account? Log in":"No account yet? Create one")
+      : (m==="signup"?"Déjà un compte ? Connecte-toi":"Pas encore de compte ? Crée-en un");
     showBox("auth-error","");
   }
   $("tab-login").addEventListener("click",function(){ setAuthMode("login"); });
@@ -1585,17 +2183,40 @@
     myProfile=profile;
     if(profile) profilesById[me.id]=profile;
     renderAuth();
+    if(profile && !profile.friend_code) ensureFriendCode(0);
+  }
+  // Profil existant sans identifiant : on en génère un et on le sauvegarde.
+  function ensureFriendCode(attempt){
+    if(!me || !myProfile || myProfile.friend_code || attempt>5) return;
+    var code=genFriendCode();
+    sb.from("profiles").update({friend_code:code}).eq("id",me.id).select().single()
+      .then(function(res){
+        if(res.error){ ensureFriendCode(attempt+1); return; }
+        myProfile=res.data; profilesById[me.id]=myProfile;
+        renderAuth();
+      })
+      .catch(function(){});
   }
   // Crée le profil s'il n'existe pas ; s'il existe déjà (double essai,
   // compte créé lors d'une tentative précédente…), le charge sans erreur.
   function ensureProfile(username,avatar,bio){
     return fetchMyProfile().then(function(existing){
       if(existing){ adoptProfile(existing); return existing; }
+      var row={id:me.id,username:username,avatar:avatar||null,bio:bio||"",
+        friend_code:genFriendCode(),gradient:"greed",font:"rounded",
+        avatar_scale:1,avatar_x:0,avatar_y:0};
       return sb.from("profiles")
-        .insert({id:me.id,username:username,avatar:avatar||null,bio:bio||""})
+        .insert(row)
         .select().single()
         .then(function(res){
           if(!res.error){ adoptProfile(res.data); return res.data; }
+          if(/friend_code/i.test(res.error.message||"") && /duplicate|unique/i.test(res.error.message||"")){
+            row.friend_code=genFriendCode();
+            return sb.from("profiles").insert(row).select().single().then(function(res2){
+              if(!res2.error){ adoptProfile(res2.data); return res2.data; }
+              throw res2.error;
+            });
+          }
           // Conflit : soit le profil vient d'être créé (on le recharge),
           // soit le pseudo est pris par quelqu'un d'autre (vraie erreur).
           return fetchMyProfile().then(function(again){
@@ -1796,7 +2417,20 @@
   $("complete-photo-input").addEventListener("change",function(){
     var file=this.files && this.files[0];
     if(!file) return;
-    if(!/^image\//.test(file.type)){ showBox("complete-error","Ce fichier n'est pas une image. Choisis une photo."); return; }
+    if(!/^image\//.test(file.type)){ showBox("complete-error","Ce fichier n'est pas une image. Choisis une photo ou un GIF."); return; }
+    if(file.type==="image/gif"){
+      if(file.size>650000){ showBox("complete-error","Ce GIF est trop gros pour une photo de profil (650 Ko maximum). Choisis-en un plus léger."); return; }
+      var reader=new FileReader();
+      reader.onload=function(){
+        completeAvatar=String(reader.result||"");
+        renderCompleteAvatar();
+        showBox("complete-error","");
+        toast("GIF animé choisi : il bougera sur ton profil !");
+      };
+      reader.onerror=function(){ showBox("complete-error","Impossible de lire ce GIF. Essaie-en un autre."); };
+      reader.readAsDataURL(file);
+      return;
+    }
     var url=URL.createObjectURL(file);
     var img=new Image();
     img.onload=function(){
@@ -1848,13 +2482,22 @@
     setNotice("");
     sb.auth.signOut().then(function(){ onSignedOut(); },function(){ onSignedOut(); });
   }
+  $("copy-friend-code").addEventListener("click",function(){
+    var code=friendCodeDisplay(myProfile);
+    function done(){ toast(tr("Identifiant copié : ","ID copied: ")+code); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done,function(){ toast(code); });
+    } else toast(code);
+  });
   $("logout-btn").addEventListener("click",logout);
   $("complete-logout").addEventListener("click",logout);
 
   function onSignedOut(){
-    me=null; myProfile=null; servers=[]; users=[]; unread={}; view=null; recovering=false;
+    me=null; myProfile=null; servers=[]; users=[]; friendships=[]; friendIds={}; unread={}; view=null; recovering=false;
+    pendingAttachment=null; renderAttachPreview();
     if(viewChannel){ sb.removeChannel(viewChannel); viewChannel=null; }
     if(dmChannel){ sb.removeChannel(dmChannel); dmChannel=null; }
+    if(friendChannel){ sb.removeChannel(friendChannel); friendChannel=null; }
     $("auth-password").value="";
     setAuthMode("login");
     renderAuth();
@@ -1869,11 +2512,14 @@
     $("auth-me").classList.toggle("hidden",!(me && myProfile && !recovering));
     $("social-card").classList.toggle("hidden",!(me && myProfile && !recovering));
     if(me && myProfile){
-      $("me-avatar").outerHTML=avatarHtml(myProfile.username,myProfile.avatar).replace('class="avatar"','class="avatar" id="me-avatar"');
-      $("me-name").textContent=myProfile.username;
+      $("me-avatar").outerHTML=avatarHtml(myProfile.username,myProfile.avatar,myProfile).replace('class="avatar"','class="avatar" id="me-avatar"');
+      $("me-name").innerHTML=styledNameHtml(myProfile);
+      $("me-friend-code").textContent=friendCodeDisplay(myProfile);
       $("me-bio").textContent=myProfile.bio||"";
       if(window.__voiceSetProfile){
-        window.__voiceSetProfile(myProfile.username,validAvatar(myProfile.avatar)?myProfile.avatar:"");
+        window.__voiceSetProfile(myProfile.username,validAvatar(myProfile.avatar)?myProfile.avatar:"",
+          {scale:myProfile.avatar_scale,x:myProfile.avatar_x,y:myProfile.avatar_y,
+           gradient:myProfile.gradient,font:myProfile.font});
       }
     }
   }
@@ -1887,20 +2533,67 @@
       draftAvatar=null;
       $("profile-username").value=myProfile.username;
       $("profile-bio").value=myProfile.bio||"";
+      var pair=gradientPair(myProfile.gradient);
+      var isPreset=!!GRADIENTS[myProfile.gradient];
+      $("profile-gradient-preset").value=isPreset?myProfile.gradient:"custom";
+      $("profile-gradient-1").value=pair[0];
+      $("profile-gradient-2").value=pair[1];
+      $("profile-font").value=FONTS[myProfile.font]?myProfile.font:"rounded";
+      $("profile-avatar-scale").value=Math.min(2.5,Math.max(1,Number(myProfile.avatar_scale)||1));
+      $("profile-avatar-x").value=Math.min(40,Math.max(-40,Number(myProfile.avatar_x)||0));
+      $("profile-avatar-y").value=Math.min(40,Math.max(-40,Number(myProfile.avatar_y)||0));
       renderProfileAvatarPreview(validAvatar(myProfile.avatar)?myProfile.avatar:"");
+      renderCustomPreview();
       showBox("profile-error","");
     }
   });
+  function currentDraftProfile(){
+    var preset=$("profile-gradient-preset").value;
+    return {
+      username:$("profile-username").value||(myProfile&&myProfile.username)||"Ton pseudo",
+      gradient:preset==="custom" ? ($("profile-gradient-1").value+"|"+$("profile-gradient-2").value) : preset,
+      font:$("profile-font").value,
+      avatar_scale:Number($("profile-avatar-scale").value)||1,
+      avatar_x:Number($("profile-avatar-x").value)||0,
+      avatar_y:Number($("profile-avatar-y").value)||0
+    };
+  }
+  function renderCustomPreview(){
+    var draft=currentDraftProfile();
+    $("custom-preview").innerHTML=styledNameHtml(draft);
+    $("gradient-colors-row").classList.toggle("hidden",$("profile-gradient-preset").value!=="custom");
+    var img=$("profile-avatar-preview").querySelector("img");
+    if(img) img.setAttribute("style",avatarTransformOf(draft));
+  }
+  ["profile-gradient-preset","profile-font","profile-gradient-1","profile-gradient-2",
+   "profile-avatar-scale","profile-avatar-x","profile-avatar-y","profile-username"]
+   .forEach(function(id){
+     $(id).addEventListener("input",renderCustomPreview);
+     $(id).addEventListener("change",renderCustomPreview);
+   });
   function renderProfileAvatarPreview(avatar){
     var box=$("profile-avatar-preview");
-    if(avatar) box.innerHTML='<img alt="" src="'+esc(avatar)+'" />';
+    if(avatar) box.innerHTML='<img alt="" style="'+avatarTransformOf(currentDraftProfile())+'" src="'+esc(avatar)+'" />';
     else box.innerHTML="<span>"+esc(initialOf($("profile-username").value||(myProfile&&myProfile.username)))+"</span>";
     $("profile-photo-remove").classList.toggle("hidden",!avatar);
   }
   $("profile-photo-input").addEventListener("change",function(){
     var file=this.files && this.files[0];
     if(!file) return;
-    if(!/^image\//.test(file.type)){ showBox("profile-error","Ce fichier n'est pas une image. Choisis une photo."); return; }
+    if(!/^image\//.test(file.type)){ showBox("profile-error","Ce fichier n'est pas une image. Choisis une photo ou un GIF."); return; }
+    if(file.type==="image/gif"){
+      if(file.size>650000){ showBox("profile-error","Ce GIF est trop gros pour une photo de profil (650 Ko maximum). Choisis-en un plus léger."); return; }
+      var reader=new FileReader();
+      reader.onload=function(){
+        draftAvatar=String(reader.result||"");
+        renderProfileAvatarPreview(draftAvatar);
+        showBox("profile-error","");
+        toast("GIF animé choisi : il bougera sur ton profil !");
+      };
+      reader.onerror=function(){ showBox("profile-error","Impossible de lire ce GIF. Essaie-en un autre."); };
+      reader.readAsDataURL(file);
+      return;
+    }
     var url=URL.createObjectURL(file);
     var img=new Image();
     img.onload=function(){
@@ -1930,7 +2623,9 @@
       showBox("profile-error","Choisis un pseudonyme de 2 à 24 caractères (lettres, chiffres, tirets, points ou espaces).");
       return;
     }
-    var patch={username:username,bio:bio};
+    var draft=currentDraftProfile();
+    var patch={username:username,bio:bio,gradient:draft.gradient,font:draft.font,
+      avatar_scale:draft.avatar_scale,avatar_x:draft.avatar_x,avatar_y:draft.avatar_y};
     if(draftAvatar!==null) patch.avatar=draftAvatar||null;
     $("profile-save-btn").disabled=true;
     sb.from("profiles").update(patch).eq("id",me.id).select().single()
@@ -1944,6 +2639,25 @@
         toast("Profil enregistré !");
       })
       .catch(function(err){
+        // Repli : si les colonnes de personnalisation manquent encore en
+        // base, on sauvegarde au moins pseudo/bio/photo.
+        if(/gradient|font|avatar_scale|avatar_x|avatar_y|column/i.test(err&&err.message||"")){
+          var basic={username:username,bio:bio};
+          if(draftAvatar!==null) basic.avatar=draftAvatar||null;
+          return sb.from("profiles").update(basic).eq("id",me.id).select().single()
+            .then(function(res2){
+              $("profile-save-btn").disabled=false;
+              if(res2.error) throw res2.error;
+              myProfile=res2.data; profilesById[me.id]=myProfile;
+              $("edit-profile").classList.add("hidden");
+              renderAuth(); renderDmList(); renderMessagesAuthors();
+              toast("Profil enregistré !");
+            })
+            .catch(function(err2){
+              $("profile-save-btn").disabled=false;
+              showBox("profile-error",friendlyError(err2));
+            });
+        }
         $("profile-save-btn").disabled=false;
         showBox("profile-error",friendlyError(err));
       });
@@ -1951,12 +2665,176 @@
 
   /* ---------- Serveurs et amis ---------- */
   function loadSocial(){
-    return Promise.all([loadServers(),loadUsers(),loadUnread()])
+    return Promise.all([loadServers(),loadFriendships(),loadUnread()])
       .then(function(){
         subscribeDmNotifications();
+        subscribeFriendships();
       })
       .catch(function(err){ showBox("social-error",friendlyError(err)); });
   }
+  function loadFriendships(){
+    return sb.from("friendships").select("*")
+      .or("requester_id.eq."+me.id+",addressee_id.eq."+me.id)
+      .then(function(res){
+        if(res.error) throw res.error;
+        friendships=res.data||[];
+        friendIds={};
+        var ids=[];
+        friendships.forEach(function(f){
+          var other=f.requester_id===me.id?f.addressee_id:f.requester_id;
+          ids.push(other);
+          if(f.status==="accepted") friendIds[other]=true;
+        });
+        return ensureProfiles(ids).then(function(){
+          users=Object.keys(friendIds).map(function(id){ return profileOf(id); })
+            .filter(function(u){ return u && u.username; })
+            .sort(function(a,b){ return a.username.localeCompare(b.username); });
+          renderFriendRequests();
+          renderDmList();
+        });
+      });
+  }
+  function incomingRequests(){
+    return friendships.filter(function(f){ return f.status==="pending" && f.addressee_id===me.id; });
+  }
+  function outgoingRequests(){
+    return friendships.filter(function(f){ return f.status==="pending" && f.requester_id===me.id; });
+  }
+  function renderFriendRequests(){
+    var box=$("friend-requests");
+    if(!box) return;
+    var incoming=incomingRequests(), outgoing=outgoingRequests();
+    var html="";
+    incoming.forEach(function(f){
+      var u=profileOf(f.requester_id);
+      html+='<div class="request-row">'+avatarHtml(u.username,u.avatar,u)
+        +'<div class="pick-main"><span class="pick-name">'+styledNameHtml(u)+'</span>'
+        +'<span class="pick-sub">'+esc(friendCodeDisplay(u))+' · '+tr("veut être ton ami","wants to be your friend")+'</span></div>'
+        +'<button type="button" class="mini-btn" data-accept-friend="'+esc(f.requester_id)+'">'+tr("Accepter","Accept")+'</button>'
+        +'<button type="button" class="mini-btn refuse" data-refuse-friend="'+esc(f.requester_id)+'">'+tr("Refuser","Decline")+'</button></div>';
+    });
+    outgoing.forEach(function(f){
+      var u=profileOf(f.addressee_id);
+      html+='<div class="request-row">'+avatarHtml(u.username,u.avatar,u)
+        +'<div class="pick-main"><span class="pick-name">'+styledNameHtml(u)+'</span>'
+        +'<span class="pick-sub">'+esc(friendCodeDisplay(u))+' · '+tr("demande envoyée, en attente…","request sent, waiting…")+'</span></div></div>';
+    });
+    box.innerHTML=html;
+  }
+  function subscribeFriendships(){
+    if(friendChannel || !me) return;
+    friendChannel=sb.channel("friendships-"+me.id)
+      .on("postgres_changes",{event:"*",schema:"public",table:"friendships"},
+        function(payload){
+          var row=payload.new||payload.old||{};
+          if(row.requester_id!==me.id && row.addressee_id!==me.id) return;
+          loadFriendships().then(function(){
+            if(payload.eventType==="INSERT" && row.addressee_id===me.id){
+              toast(tr("Nouvelle demande d'ami de ","New friend request from ")+profileOf(row.requester_id).username+" !");
+            } else if(payload.eventType==="UPDATE" && row.status==="accepted"){
+              toast(tr("Vous êtes maintenant amis ! Vous pouvez vous envoyer des MP.","You are now friends! You can DM each other."));
+            }
+          }).catch(function(){});
+        })
+      .subscribe();
+  }
+  function findProfileByCode(raw){
+    var code=String(raw||"").trim().replace(/^#/,"").toUpperCase().replace(/\s+/g,"");
+    if(!/^[A-Z0-9]{4,12}$/.test(code)) return Promise.resolve(null);
+    return sb.from("profiles").select("*").in("friend_code",[code,"#"+code]).limit(1)
+      .then(function(res){
+        if(res.error) throw res.error;
+        var found=(res.data||[])[0]||null;
+        if(found){ profilesById[found.id]=found; return found; }
+        return sb.from("profiles").select("*").ilike("friend_code",code).limit(1)
+          .then(function(res2){
+            var f2=res2.data&&res2.data[0];
+            if(f2){ profilesById[f2.id]=f2; return f2; }
+            return sb.from("profiles").select("*").ilike("friend_code","#"+code).limit(1)
+              .then(function(res3){
+                var f3=res3.data&&res3.data[0];
+                if(f3) profilesById[f3.id]=f3;
+                return f3||null;
+              });
+          });
+      });
+  }
+  function sendFriendRequest(target){
+    if(!target) return Promise.reject(new Error("not-found"));
+    if(target.id===me.id) return Promise.reject(new Error("self"));
+    if(friendIds[target.id]) return Promise.reject(new Error("already-friends"));
+    var existing=friendships.filter(function(f){
+      return (f.requester_id===me.id&&f.addressee_id===target.id)
+          || (f.requester_id===target.id&&f.addressee_id===me.id);
+    })[0];
+    if(existing && existing.status==="pending"){
+      return Promise.reject(new Error(existing.requester_id===me.id?"already-sent":"they-asked"));
+    }
+    return sb.from("friendships")
+      .insert({requester_id:me.id,addressee_id:target.id,status:"pending"})
+      .then(function(res){
+        if(res.error) throw res.error;
+        return loadFriendships();
+      });
+  }
+  function friendRequestError(err,targetName){
+    var m=err&&err.message?String(err.message):"";
+    if(m==="not-found") return tr("Aucun compte avec cet identifiant. Vérifie le code (ex. : #A1B2C3D4), il est affiché sous le pseudo de ton ami.","No account with this ID. Check the code (e.g. #A1B2C3D4), shown under your friend's username.");
+    if(m==="self") return tr("C'est ton propre identifiant ! Demande celui de ton ami.","That's your own ID! Ask your friend for theirs.");
+    if(m==="already-friends") return tr("Vous êtes déjà amis : tu peux lui envoyer un MP ci-dessous.","You are already friends: you can DM them below.");
+    if(m==="already-sent") return tr("Demande déjà envoyée : attends que ton ami l'accepte.","Request already sent: wait for your friend to accept it.");
+    if(m==="they-asked") return tr("Cette personne t'a déjà envoyé une demande : accepte-la ci-dessus !","This person already sent you a request: accept it above!");
+    return friendlyError(err);
+  }
+  $("add-friend-btn").addEventListener("click",function(){
+    var raw=$("add-friend-code").value;
+    showBox("social-error","");
+    if(!raw.trim()){ showBox("social-error",tr("Entre l'identifiant de ton ami (ex. : #A1B2C3D4).","Enter your friend's ID (e.g. #A1B2C3D4).")); $("add-friend-code").focus(); return; }
+    $("add-friend-btn").disabled=true;
+    findProfileByCode(raw)
+      .then(function(target){ return sendFriendRequest(target).then(function(){ return target; }); })
+      .then(function(target){
+        $("add-friend-btn").disabled=false;
+        $("add-friend-code").value="";
+        toast(tr("Demande d'ami envoyée à ","Friend request sent to ")+target.username+" !");
+      })
+      .catch(function(err){
+        $("add-friend-btn").disabled=false;
+        showBox("social-error",friendRequestError(err));
+      });
+  });
+  $("add-friend-code").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"){ ev.preventDefault(); $("add-friend-btn").click(); }
+  });
+  $("friend-requests").addEventListener("click",function(ev){
+    var accept=ev.target.closest?ev.target.closest("[data-accept-friend]"):null;
+    var refuse=ev.target.closest?ev.target.closest("[data-refuse-friend]"):null;
+    if(accept){
+      var from=accept.getAttribute("data-accept-friend");
+      accept.disabled=true;
+      sb.from("friendships").update({status:"accepted"})
+        .eq("requester_id",from).eq("addressee_id",me.id).select()
+        .then(function(res){
+          if(res.error) throw res.error;
+          if(!res.data || !res.data.length) throw new Error(tr("Demande introuvable : recharge la page.","Request not found: reload the page."));
+          return loadFriendships();
+        })
+        .then(function(){ toast(tr("Ami accepté ! Vous pouvez maintenant vous envoyer des MP.","Friend accepted! You can now DM each other.")); })
+        .catch(function(err){ showBox("social-error",friendlyError(err)); });
+    } else if(refuse){
+      var from2=refuse.getAttribute("data-refuse-friend");
+      refuse.disabled=true;
+      sb.from("friendships").delete()
+        .eq("requester_id",from2).eq("addressee_id",me.id).select()
+        .then(function(res){
+          if(res.error) throw res.error;
+          if(!res.data || !res.data.length) throw new Error(tr("Demande introuvable : recharge la page.","Request not found: reload the page."));
+          return loadFriendships();
+        })
+        .then(function(){ toast(tr("Demande refusée.","Request declined.")); })
+        .catch(function(err){ showBox("social-error",friendlyError(err)); });
+    }
+  });
   function loadServers(){
     return sb.from("servers").select("id,name,invite_code,owner_id,created_at")
       .order("created_at",{ascending:true})
@@ -1964,16 +2842,6 @@
         if(res.error) throw res.error;
         servers=res.data||[];
         renderServerList();
-      });
-  }
-  function loadUsers(){
-    return sb.from("profiles").select("id,username,avatar,bio")
-      .neq("id",me.id).order("username",{ascending:true}).limit(100)
-      .then(function(res){
-        if(res.error) throw res.error;
-        users=res.data||[];
-        users.forEach(function(u){ profilesById[u.id]=u; });
-        renderDmList();
       });
   }
   function loadUnread(){
@@ -2001,22 +2869,27 @@
   }
   function renderDmList(){
     var box=$("dm-list");
+    if(!box) return;
     var q=$("dm-search").value.trim().toLowerCase();
-    var list=users.filter(function(u){ return !q || u.username.toLowerCase().indexOf(q)>-1; });
+    var list=users.filter(function(u){
+      return !q || u.username.toLowerCase().indexOf(q)>-1
+        || friendCodeDisplay(u).toLowerCase().indexOf(q)>-1;
+    });
     if(!users.length){
-      box.innerHTML='<p class="empty-note">Personne d\'autre n\'a encore de compte. Invite tes amis à en créer un !</p>';
+      box.innerHTML='<p class="empty-note">'+tr("Aucun ami pour l'instant. Ajoute ton premier ami avec son identifiant ci-dessus : les MP ne sont possibles qu'entre amis.","No friends yet. Add your first friend with their ID above: DMs are only possible between friends.")+'</p>';
       return;
     }
     if(!list.length){
-      box.innerHTML='<p class="empty-note">Aucun ami avec ce pseudo.</p>';
+      box.innerHTML='<p class="empty-note">'+tr("Aucun ami avec ce pseudo ou cet identifiant.","No friend with that username or ID.")+'</p>';
       return;
     }
     box.innerHTML=list.map(function(u){
       var current=view && view.type==="dm" && view.id===u.id;
       var n=unread[u.id]||0;
       return '<button type="button" class="pick" data-dm="'+esc(u.id)+'" aria-current="'+(current?"true":"false")+'">'
-        +avatarHtml(u.username,u.avatar)
-        +'<span class="pick-name">'+esc(u.username)+'</span>'
+        +avatarHtml(u.username,u.avatar,u)
+        +'<span class="pick-main"><span class="pick-name">'+styledNameHtml(u)+'</span>'
+        +'<span class="pick-sub">'+esc(friendCodeDisplay(u))+'</span></span>'
         +(n?'<span class="unread" aria-label="'+n+' messages non lus">'+n+'</span>':"")
         +'</button>';
     }).join("");
@@ -2032,7 +2905,8 @@
     var btn=ev.target.closest ? ev.target.closest("[data-dm]") : null;
     if(!btn) return;
     var u=users.filter(function(x){ return x.id===btn.getAttribute("data-dm"); })[0];
-    if(u) openDm(u);
+    if(u && friendIds[u.id]) openDm(u);
+    else if(u) showBox("social-error",tr("Vous n'êtes pas encore amis : envoie-lui d'abord une demande d'ami avec son identifiant.","You are not friends yet: send them a friend request with their ID first."));
   });
 
   $("create-server-btn").addEventListener("click",function(){
@@ -2051,18 +2925,23 @@
         $("new-server-name").value="";
         return loadServers().then(function(){
           var s=servers.filter(function(x){ return row && x.id===row.id; })[0]
+            || servers.filter(function(x){ return x.name===name; }).slice(-1)[0]
             || (row?{id:row.id,name:row.name,invite_code:row.invite_code}:null);
           if(s) openServer(s);
+          else showBox("social-error",tr("Serveur créé, mais il ne s'affiche pas encore : recharge la page.","Server created, but it is not showing yet: reload the page."));
           toast("Serveur « "+name+" » créé ! Partage son code d'invitation avec tes amis.");
         });
       })
       .catch(function(err){
         $("create-server-btn").disabled=false;
-        showBox("social-error",friendlyError(err));
+        var m=err&&err.message?String(err.message):"";
+        showBox("social-error",/function|create_server|schema cache/i.test(m)
+          ? tr("La création de serveur n'est pas encore activée en base. Réessaie dans un instant.","Server creation is not enabled in the database yet. Try again in a moment.")
+          : friendlyError(err));
       });
   });
   $("join-server-btn").addEventListener("click",function(){
-    var code=$("join-server-code").value.trim();
+    var code=$("join-server-code").value.trim().replace(/\s+/g,"");
     showBox("social-error","");
     if(!code){ showBox("social-error","Entre le code d'invitation du serveur."); $("join-server-code").focus(); return; }
     $("join-server-btn").disabled=true;
@@ -2071,11 +2950,12 @@
         $("join-server-btn").disabled=false;
         if(res.error) throw res.error;
         var row=Array.isArray(res.data)?res.data[0]:res.data;
-        if(!row) throw new Error("not found");
         $("join-server-code").value="";
         return loadServers().then(function(){
-          var s=servers.filter(function(x){ return x.id===row.id; })[0]
-            || {id:row.id,name:row.name,invite_code:row.invite_code};
+          var s=(row&&servers.filter(function(x){ return x.id===row.id; })[0])
+            || servers.filter(function(x){ return x.invite_code===code; })[0]
+            || (row?{id:row.id,name:row.name,invite_code:row.invite_code}:null);
+          if(!s) throw new Error("not found");
           openServer(s);
           toast("Tu as rejoint le serveur « "+s.name+" » !");
         });
@@ -2096,7 +2976,7 @@
   function ensureProfiles(ids){
     var missing=ids.filter(function(id){ return id && !profilesById[id]; });
     if(!missing.length) return Promise.resolve();
-    return sb.from("profiles").select("id,username,avatar,bio").in("id",missing)
+    return sb.from("profiles").select("*").in("id",missing)
       .then(function(res){
         (res.data||[]).forEach(function(u){ profilesById[u.id]=u; });
       })
@@ -2104,30 +2984,82 @@
   }
   function fmtTime(iso){
     var d=new Date(iso), now=new Date();
-    var hm=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-    if(d.toDateString()===now.toDateString()) return "aujourd'hui à "+hm;
-    return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" à "+hm;
+    var loc=window.__greedLang==="en"?"en-GB":"fr-FR";
+    var hm=d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"});
+    if(d.toDateString()===now.toDateString()) return tr("aujourd'hui à ","today at ")+hm;
+    return d.toLocaleDateString(loc,{day:"numeric",month:"short"})+tr(" à "," at ")+hm;
+  }
+  function validAttachment(m){
+    return m && typeof m.attachment==="string" && m.attachment.length<4000000
+      && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(m.attachment);
   }
   function messageHtml(m){
     var author=profileOf(m.sender_id);
     var mine=me && m.sender_id===me.id;
+    var isDm=view && view.type==="dm";
+    var pinBtn=isDm
+      ? '<span class="msg-actions"><button type="button" class="pin-btn" data-pin="'+esc(m.id)+'" aria-pressed="'+(m.pinned?"true":"false")+'" title="'+(m.pinned?tr("Désépingler","Unpin"):tr("Épingler","Pin"))+'">📌 '+(m.pinned?tr("Épinglé","Pinned"):tr("Épingler","Pin"))+'</button></span>'
+      : "";
+    var attach=validAttachment(m)
+      ? '<img class="msg-attachment" data-attachment="1" alt="'+(m.attachment_type==="gif"?"GIF":"Image")+'" src="'+esc(m.attachment)+'" />'
+      : "";
     return '<div class="msg'+(mine?" mine":"")+'" data-msg="'+esc(m.id)+'">'
-      +avatarHtml(author.username,author.avatar)
+      +avatarHtml(author.username,author.avatar,author)
       +'<div class="msg-body"><div class="msg-meta">'
-      +'<span class="msg-author">'+esc(mine?"Toi":author.username)+'</span>'
-      +'<span class="msg-time">'+esc(fmtTime(m.created_at))+'</span></div>'
-      +'<div class="msg-text">'+esc(m.content)+'</div></div></div>';
+      +'<span class="msg-author">'+styledNameHtml(author,mine?tr("Toi","You"):author.username)+'</span>'
+      +'<span class="msg-time">'+esc(fmtTime(m.created_at))+'</span>'+pinBtn+'</div>'
+      +(m.content?'<div class="msg-text">'+esc(m.content)+'</div>':"")
+      +attach+'</div></div>';
   }
   var currentMessages=[];
+  function renderPinned(){
+    var box=$("pinned-box"), list=$("pinned-list");
+    var pinned=(view && view.type==="dm") ? currentMessages.filter(function(m){ return m.pinned; }) : [];
+    if(!pinned.length){ box.classList.add("hidden"); list.innerHTML=""; return; }
+    box.classList.remove("hidden");
+    list.innerHTML=pinned.map(function(m){
+      var author=profileOf(m.sender_id);
+      var mine=me && m.sender_id===me.id;
+      return '<div class="pinned-item"><strong>'+styledNameHtml(author,mine?tr("Toi","You"):author.username)+'</strong> '
+        +'<span class="msg-time">'+esc(fmtTime(m.created_at))+'</span>'
+        +(m.content?'<div>'+esc(m.content)+'</div>':"")
+        +(validAttachment(m)?'<img alt="'+(m.attachment_type==="gif"?"GIF":"Image épinglée")+'" src="'+esc(m.attachment)+'" />':"")
+        +'</div>';
+    }).join("");
+  }
   function renderMessages(){
     var box=$("messages");
+    renderPinned();
     if(!currentMessages.length){
-      box.innerHTML='<p class="empty-note">Aucun message pour l\'instant. Écris le premier !</p>';
+      box.innerHTML='<p class="empty-note">'+tr("Aucun message pour l'instant. Écris le premier !","No messages yet. Write the first one!")+'</p>';
       return;
     }
     box.innerHTML=currentMessages.map(messageHtml).join("");
     box.scrollTop=box.scrollHeight;
   }
+  $("messages").addEventListener("click",function(ev){
+    var img=ev.target.closest?ev.target.closest("[data-attachment]"):null;
+    if(img){ img.classList.toggle("big"); return; }
+    var btn=ev.target.closest?ev.target.closest("[data-pin]"):null;
+    if(!btn || !view || view.type!=="dm") return;
+    var id=btn.getAttribute("data-pin");
+    var msg=currentMessages.filter(function(m){ return String(m.id)===String(id); })[0];
+    if(!msg) return;
+    btn.disabled=true;
+    sb.from("direct_messages").update({pinned:!msg.pinned}).eq("id",msg.id).select()
+      .then(function(res){
+        btn.disabled=false;
+        if(res.error) throw res.error;
+        if(!res.data || !res.data.length) throw new Error(tr("Épinglage refusé pour ce message.","Pinning refused for this message."));
+        msg.pinned=!msg.pinned;
+        renderMessages();
+        toast(msg.pinned?tr("Message épinglé 📌","Message pinned 📌"):tr("Message désépinglé.","Message unpinned."));
+      })
+      .catch(function(err){
+        btn.disabled=false;
+        showBox("social-error",friendlyError(err));
+      });
+  });
   function renderMessagesAuthors(){ if(view) renderMessages(); }
   function appendMessage(m){
     if(!m || shownMsgIds[m.id]) return;
@@ -2142,11 +3074,14 @@
   }
   function resetConversation(){
     currentMessages=[]; shownMsgIds={};
+    $("pinned-box").classList.add("hidden"); $("pinned-list").innerHTML="";
     $("messages").innerHTML='<p class="empty-note">Chargement des messages…</p>';
     if(viewChannel){ sb.removeChannel(viewChannel); viewChannel=null; }
   }
   function openServer(s){
     view={type:"server",id:s.id,name:s.name,invite_code:s.invite_code};
+    pendingAttachment=null; renderAttachPreview();
+    $("attach-btn").classList.add("hidden");
     renderServerList(); renderDmList();
     resetConversation();
     setChatHead(s.name,"Code d'invitation : "+s.invite_code+" — donne-le à tes amis pour qu'ils rejoignent ce serveur.");
@@ -2185,19 +3120,28 @@
           if(!view || view.type!=="server" || view.id!==serverId) return;
           var names=res.data.map(function(r){
             var p=profileOf(r.user_id);
-            return (me && r.user_id===me.id ? "Toi" : p.username)+(r.role==="owner"?" (créateur)":"");
+            var label=(me && r.user_id===me.id ? tr("Toi","You") : p.username);
+            return styledNameHtml(p,label)+' <span class="pick-sub" style="display:inline">'+esc(friendCodeDisplay(p))+'</span>'
+              +(r.role==="owner"?" ("+tr("créateur","owner")+")":"");
           });
-          line.textContent="Membres ("+names.length+") : "+names.join(", ");
+          line.innerHTML=tr("Membres","Members")+" ("+names.length+") : "+names.join(", ");
           line.classList.remove("hidden");
         });
       })
       .catch(function(){});
   }
   function openDm(u){
+    if(!friendIds[u.id]){
+      showBox("social-error",tr("Vous n'êtes pas encore amis : les MP ne sont possibles qu'entre amis acceptés. Envoie-lui une demande avec son identifiant "+friendCodeDisplay(u)+".","You are not friends yet: DMs are only possible between accepted friends. Send them a request with their ID "+friendCodeDisplay(u)+"."));
+      return;
+    }
     view={type:"dm",id:u.id,username:u.username};
+    pendingAttachment=null; renderAttachPreview();
     renderServerList(); renderDmList();
     resetConversation();
-    setChatHead(u.username,u.bio?u.bio:"Message privé — seuls vous deux voyez cette conversation.");
+    $("attach-btn").classList.remove("hidden");
+    setChatHead(u.username,friendCodeDisplay(u)+(u.bio?" · "+u.bio:"")+" — "+tr("message privé, sauvegardé : seuls vous deux voyez cette conversation.","private message, saved: only you two see this conversation."));
+    $("chat-title").innerHTML=styledNameHtml(u);
     $("chat-actions").classList.add("hidden");
     $("chat-members").classList.add("hidden");
     unread[u.id]=0; renderDmList();
@@ -2229,6 +3173,16 @@
             appendMessage(payload.new);
           }
         })
+      .on("postgres_changes",
+        {event:"UPDATE",schema:"public",table:"direct_messages"},
+        function(payload){
+          if(!view || view.type!=="dm" || view.id!==u.id) return;
+          var row=payload.new;
+          var mine=(row.sender_id===me.id&&row.recipient_id===u.id)||(row.sender_id===u.id&&row.recipient_id===me.id);
+          if(!mine) return;
+          var msg=currentMessages.filter(function(m){ return String(m.id)===String(row.id); })[0];
+          if(msg && msg.pinned!==row.pinned){ msg.pinned=row.pinned; renderMessages(); }
+        })
       .subscribe();
     $("composer-input").focus();
   }
@@ -2245,6 +3199,11 @@
         function(payload){
           var from=payload.new.sender_id;
           if(view && view.type==="dm" && view.id===from) return;
+          if(!friendIds[from]){
+            loadFriendships().catch(function(){});
+            toast(tr("MP reçu d'une personne qui n'est pas ton ami : ajoute-la avec son identifiant pour discuter.","DM received from someone who is not your friend: add them with their ID to chat."));
+            return;
+          }
           unread[from]=(unread[from]||0)+1;
           if(!profilesById[from]){
             ensureProfiles([from]).then(function(){
@@ -2261,27 +3220,109 @@
       .subscribe();
   }
 
+  function renderAttachPreview(){
+    var box=$("attach-preview");
+    if(!box) return;
+    if(!pendingAttachment){ box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    $("attach-preview-img").src=pendingAttachment.dataUrl;
+    $("attach-preview-text").textContent=(pendingAttachment.type==="gif"?"GIF":"Image")
+      +" prêt à envoyer : "+pendingAttachment.name
+      +tr(" — ajoute une légende si tu veux, puis Envoyer."," — add a caption if you like, then Send.");
+  }
+  $("attach-btn").addEventListener("click",function(){ $("attach-input").click(); });
+  $("attach-remove").addEventListener("click",function(){
+    pendingAttachment=null; $("attach-input").value=""; renderAttachPreview();
+  });
+  $("attach-input").addEventListener("change",function(){
+    var file=this.files && this.files[0];
+    if(!file) return;
+    showBox("social-error","");
+    if(!/^image\//.test(file.type)){
+      showBox("social-error",tr("Ce fichier n'est pas une image. Choisis une image ou un GIF.","This file is not an image. Choose an image or a GIF."));
+      return;
+    }
+    if(file.type==="image/gif"){
+      if(file.size>2000000){
+        showBox("social-error",tr("Ce GIF est trop gros : 2 Mo maximum en MP. Choisis-en un plus léger.","This GIF is too big: 2 MB maximum in DMs. Choose a lighter one."));
+        this.value=""; return;
+      }
+      var reader=new FileReader();
+      reader.onload=function(){
+        pendingAttachment={dataUrl:String(reader.result||""),type:"gif",name:file.name};
+        renderAttachPreview();
+        $("composer-input").focus();
+      };
+      reader.onerror=function(){ showBox("social-error",tr("Impossible de lire ce GIF. Essaie-en un autre.","Could not read this GIF. Try another one.")); };
+      reader.readAsDataURL(file);
+      return;
+    }
+    // Image fixe : redimensionnée/compressée dans le navigateur.
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      var max=1280;
+      var scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      var canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(url);
+      var dataUrl=canvas.toDataURL("image/jpeg",0.82);
+      if(dataUrl.length>2500000){
+        showBox("social-error",tr("Cette image reste trop lourde même compressée. Choisis-en une plus petite.","This image is still too heavy even compressed. Choose a smaller one."));
+        return;
+      }
+      pendingAttachment={dataUrl:dataUrl,type:"image",name:file.name};
+      renderAttachPreview();
+      $("composer-input").focus();
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); showBox("social-error",tr("Impossible de lire cette image. Essaie-en une autre.","Could not read this image. Try another one.")); };
+    img.src=url;
+  });
+
   function sendMessage(){
     if(!view || !me) return;
     var input=$("composer-input");
     var content=input.value.trim();
-    if(!content) return;
+    var attachment=(view.type==="dm")?pendingAttachment:null;
+    if(!content && !attachment) return;
     if(content.length>2000){ showBox("social-error","Ton message est trop long (2000 caractères maximum)."); return; }
+    if(view.type==="dm" && !friendIds[view.id]){
+      showBox("social-error",tr("Vous n'êtes pas encore amis : les MP ne sont possibles qu'entre amis acceptés. Envoie-lui d'abord une demande d'ami avec son identifiant.","You are not friends yet: DMs are only possible between accepted friends. Send them a friend request with their ID first."));
+      return;
+    }
     showBox("social-error","");
     $("composer-send").disabled=true;
-    var query = view.type==="server"
-      ? sb.from("server_messages").insert({server_id:view.id,sender_id:me.id,content:content}).select().single()
-      : sb.from("direct_messages").insert({sender_id:me.id,recipient_id:view.id,content:content}).select().single();
+    var query;
+    if(view.type==="server"){
+      query=sb.from("server_messages").insert({server_id:view.id,sender_id:me.id,content:content}).select().single();
+    } else {
+      var row={sender_id:me.id,recipient_id:view.id,content:content};
+      if(attachment){ row.attachment=attachment.dataUrl; row.attachment_type=attachment.type; }
+      query=sb.from("direct_messages").insert(row).select().single();
+    }
     query.then(function(res){
         $("composer-send").disabled=false;
         if(res.error) throw res.error;
         input.value="";
+        if(attachment){ pendingAttachment=null; $("attach-input").value=""; renderAttachPreview(); }
         appendMessage(res.data);
         input.focus();
+        if(/\*grawr\*/i.test(content) && window.__openDinoGame) window.__openDinoGame();
       })
       .catch(function(err){
         $("composer-send").disabled=false;
-        showBox("social-error",friendlyError(err));
+        var m=err&&err.message?String(err.message):"";
+        if(attachment && /attachment|column/i.test(m)){
+          showBox("social-error",tr("L'envoi d'images n'est pas encore activé en base. Réessaie dans un instant, ou envoie ton message sans image.","Image sending is not enabled in the database yet. Try again in a moment, or send your message without an image."));
+        } else if(/row-level security|permission denied/i.test(m) && view.type==="dm"){
+          showBox("social-error",tr("Envoi refusé : vous devez être amis acceptés pour vous envoyer des MP.","Sending refused: you must be accepted friends to DM each other."));
+        } else if(/row-level security|permission denied/i.test(m) && view.type==="server"){
+          showBox("social-error",tr("Envoi refusé : tu n'es peut-être plus membre de ce serveur. Rejoins-le avec son code d'invitation.","Sending refused: you may no longer be a member of this server. Rejoin it with its invite code."));
+        } else {
+          showBox("social-error",friendlyError(err));
+        }
       });
   }
   $("composer-send").addEventListener("click",sendMessage);
