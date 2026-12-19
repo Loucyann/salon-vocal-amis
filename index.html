@@ -349,7 +349,179 @@
   .fav-row[aria-current="true"]{border-color:var(--accent)}
   .fav-name{flex:1 1 auto;min-width:0;font-weight:700;overflow-wrap:anywhere}
   .fav-name small{display:block;color:var(--muted);font-weight:500;font-size:.85rem;overflow-wrap:anywhere}
-  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+  /* --- Navigation pendant l'appel : barre persistante --- */
+  .call-bar{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:60;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+    max-width:calc(100vw - 24px);padding:10px 12px;border-radius:22px;
+    background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);
+    border:2px solid var(--ring);box-shadow:0 14px 40px rgba(0,0,0,.6);
+  }
+  .call-bar button{
+    appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:13px;font:inherit;font-weight:800;font-size:.9rem;padding:9px 12px;min-height:44px;cursor:pointer;
+  }
+  .call-bar button[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
+  .call-bar .bar-room{background:color-mix(in srgb,var(--ring) 20%,var(--card2));border-color:var(--ring)}
+  .call-bar .bar-leave{background:var(--bad);border-color:var(--bad);color:#fff}
+  #bar-names{color:var(--muted);font-weight:700;font-size:.88rem;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:759px){
+    .call-bar{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(100vw - 16px)}
+    #bar-names{display:none}
+    .call-bar button{padding:8px 9px;font-size:.84rem}
+    body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body.in-call{padding-bottom:calc(190px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .toast{bottom:calc(200px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media(min-width:760px){ body.in-call{padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))} }
+
+  /* --- Liens rapides : côté sur ordinateur, bas sur téléphone --- */
+  #quick-links{
+    position:fixed;z-index:65;display:flex;gap:10px;align-items:center;
+    background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);
+    border:1px solid var(--line);box-shadow:var(--shadow);padding:10px;
+  }
+  #quick-list{display:flex;gap:10px;align-items:center}
+  .quick-link{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--card2);border:2px solid var(--line);overflow:hidden;text-decoration:none;
+    color:var(--ink);font-weight:900;font-size:1.05rem;
+  }
+  .quick-link img{width:30px;height:30px;display:block}
+  .quick-link:hover{border-color:var(--ring)}
+  #quick-star{
+    width:46px;height:46px;border-radius:14px;flex:0 0 auto;cursor:pointer;font-size:1.3rem;
+    background:color-mix(in srgb,var(--yellow) 22%,var(--card2));border:2px dashed var(--yellow);color:var(--yellow);
+  }
+  @media(min-width:760px){
+    #quick-links{left:12px;top:50%;transform:translateY(-50%);flex-direction:column;border-radius:22px;max-height:86dvh;overflow-y:auto}
+    #quick-list{flex-direction:column}
+    body{padding-left:78px}
+  }
+  @media(max-width:759px){
+    #quick-list{flex-wrap:wrap;justify-content:center}
+    #quick-links{left:0;right:0;bottom:0;border-left:0;border-right:0;border-bottom:0;
+      justify-content:center;flex-wrap:wrap;
+      padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  .quick-card{max-width:520px;width:100%;background:var(--card);border:2px solid var(--yellow);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .quick-card h2{margin:0 0 6px}
+  .quick-manage-row{display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-top:8px}
+  .quick-manage-row img{width:26px;height:26px}
+  .quick-manage-row .grow{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+
+  /* --- Recherche Greed + mini-jeux --- */
+  .greed-search{margin-top:14px}
+  .greed-search input{background:rgba(0,0,0,.45);border-color:rgba(74,222,128,.55);color:#eaffef}
+  .greed-search input::placeholder{color:#9fc7aa}
+  .game-card{max-width:640px;width:100%;background:linear-gradient(160deg,#052e16,#000);border:2px solid var(--ring);border-radius:26px;padding:20px;box-shadow:0 0 60px rgba(34,255,136,.3)}
+  .game-card h2{margin:0 0 4px;font-size:1.7rem}
+  .games-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .games-menu button{
+    appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;
+    border-radius:16px;font:inherit;font-weight:850;padding:14px 10px;min-height:64px;font-size:1rem;
+  }
+  .games-menu button:hover{border-color:var(--ring)}
+  .games-menu button small{display:block;color:var(--muted);font-weight:600;margin-top:3px}
+  #game-area{min-height:60px;text-align:center}
+  #game-area canvas{max-width:100%;height:auto;background:#021207;border:1px solid var(--line);border-radius:16px;touch-action:none}
+  .game-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .game-score{font-weight:950;color:var(--ring);margin-right:auto;font-size:1.05rem}
+  .dpad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin-top:12px}
+  .dpad button{appearance:none;border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:13px;font:inherit;font-weight:900;min-height:50px;cursor:pointer;font-size:1.15rem}
+  .reaction-box{width:100%;min-height:230px;border-radius:18px;border:2px solid var(--line);display:grid;place-items:center;font-size:1.35rem;font-weight:950;cursor:pointer;padding:20px;text-align:center;background:#3a1620;color:#fecaca}
+  .reaction-box.ready{background:#14532d;color:#bbf7d0;border-color:var(--ring)}
+  .reaction-box.done{background:var(--card2);color:var(--ink)}
+  .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:0 auto}
+  .memory-card{appearance:none;border:2px solid var(--line);background:var(--card2);border-radius:14px;min-height:64px;font-size:1.7rem;cursor:pointer;color:var(--ink)}
+  .memory-card.flipped{border-color:var(--ring);background:color-mix(in srgb,var(--ring) 16%,var(--card2))}
+  .memory-card.won{opacity:.45}
+  .mole-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:0 auto}
+  .mole-hole{appearance:none;border:2px solid var(--line);background:radial-gradient(circle at 50% 72%,#000 0 34%,var(--card2) 36%);border-radius:18px;min-height:86px;font-size:2.2rem;cursor:pointer}
+  .rps-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .rps-row button{appearance:none;border:2px solid var(--line);background:var(--card2);border-radius:18px;font-size:2.2rem;padding:16px 20px;cursor:pointer;min-height:76px}
+
+  /* --- Décorations de profil --- */
+  .avatar{position:relative}
+  .avatar img{border-radius:50%}
+  .avatar[class*="deco-"]{overflow:visible}
+  .avatar.deco-neon{border-color:var(--ring);box-shadow:0 0 0 3px rgba(34,255,136,.55),0 0 22px rgba(34,255,136,.85)}
+  .avatar.deco-gold{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.5),0 0 20px rgba(250,204,21,.75)}
+  .avatar.deco-ice{border-color:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.5),0 0 20px rgba(125,211,252,.8)}
+  .avatar.deco-rainbow{border-color:#f472b6;animation:deco-rainbow 2.4s linear infinite}
+  @keyframes deco-rainbow{
+    0%{box-shadow:0 0 0 3px #f87171,0 0 20px #f87171}
+    33%{box-shadow:0 0 0 3px #facc15,0 0 20px #4ade80}
+    66%{box-shadow:0 0 0 3px #38bdf8,0 0 20px #a855f7}
+    100%{box-shadow:0 0 0 3px #f87171,0 0 20px #f87171}
+  }
+  .avatar.deco-crown::before{content:"👑";position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-10deg);font-size:1.45rem;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+  .avatar.deco-flames{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.5),0 0 24px rgba(249,115,22,.9)}
+  .avatar.deco-flames::after{content:"🔥";position:absolute;bottom:-14px;right:-10px;font-size:1.25rem;z-index:2}
+  .avatar.deco-stars{border-color:#fde68a;box-shadow:0 0 16px rgba(253,230,138,.8)}
+  .avatar.deco-stars::before{content:"✨";position:absolute;top:-14px;left:-12px;font-size:1.15rem;z-index:2}
+  .avatar.deco-stars::after{content:"⭐";position:absolute;bottom:-12px;right:-12px;font-size:1.05rem;z-index:2}
+  .avatar.deco-devil::before{content:"😈";position:absolute;top:-22px;right:-14px;font-size:1.3rem;z-index:2}
+  .avatar.deco-devil{border-color:#ef4444;box-shadow:0 0 20px rgba(239,68,68,.8)}
+  .avatar.deco-cat::before{content:"🐱";position:absolute;top:-22px;left:-12px;font-size:1.3rem;z-index:2}
+  .avatar.deco-cat{border-color:#f9a8d4;box-shadow:0 0 18px rgba(249,168,212,.8)}
+  .tile{overflow:visible}
+  .msg .avatar,.pick .avatar,.request-row .avatar{flex:0 0 auto}
+
+  /* --- Admin du salon --- */
+  .badge.admin{background:color-mix(in srgb,var(--yellow) 28%,transparent);color:var(--yellow)}
+  .admin-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+  .admin-btn{appearance:none;border:2px solid var(--yellow);background:color-mix(in srgb,var(--yellow) 16%,var(--card2));color:var(--yellow);border-radius:10px;font:inherit;font-weight:850;font-size:.8rem;padding:6px 9px;min-height:36px;cursor:pointer}
+  .admin-btn.kick{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+
+  /* --- SoundCloud : volume --- */
+  .music-volume{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+  .music-volume label{font-weight:850;display:flex;gap:8px;align-items:center}
+  .music-volume input[type="range"]{flex:1 1 160px;width:auto}
+  .music-volume .vol-val{font-weight:900;color:var(--ring);min-width:48px;text-align:right}
+
+  /* --- GIF Tenor / Klipy --- */
+  .gif-panel{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:14px;margin-bottom:10px}
+  .gif-panel h4{margin:0 0 6px}
+  .gif-panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .gif-panel input{flex:1 1 200px;width:auto;min-width:0}
+  .gif-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .gif-chips button{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-weight:750;padding:7px 12px;min-height:38px;cursor:pointer}
+
+  /* --- Animation « eat » --- */
+  .eat-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(0,0,0,.72);padding:18px;pointer-events:none}
+  .eat-stage{text-align:center}
+  .eat-actors{display:flex;align-items:center;justify-content:center;gap:8px;min-height:170px}
+  .eat-ava .avatar{width:118px;height:118px;font-size:2.6rem;border-width:4px}
+  .eat-ava.prey .avatar{width:86px;height:86px;font-size:2rem}
+  .eat-ava.eater{animation:eat-chomp 2.6s ease-in-out forwards;z-index:2}
+  .eat-ava.prey{animation:eat-prey 2.6s ease-in-out forwards}
+  .eat-mouth{font-size:3rem;animation:eat-mouth 2.6s ease-in-out forwards}
+  @keyframes eat-chomp{
+    0%{transform:translateX(0) scale(1) rotate(0)}
+    25%{transform:translateX(26px) scale(1.14) rotate(-5deg)}
+    45%{transform:translateX(58px) scale(1.3) rotate(4deg)}
+    62%{transform:translateX(74px) scale(1.42) rotate(-3deg)}
+    80%{transform:translateX(60px) scale(1.34) rotate(2deg)}
+    100%{transform:translateX(46px) scale(1.26) rotate(0)}
+  }
+  @keyframes eat-prey{
+    0%{transform:translateX(0) scale(1) rotate(0);opacity:1}
+    35%{transform:translateX(-16px) scale(.92) rotate(7deg);opacity:1}
+    55%{transform:translateX(-44px) scale(.66) rotate(-12deg);opacity:.9}
+    72%{transform:translateX(-72px) scale(.34) rotate(18deg);opacity:.45}
+    86%,100%{transform:translateX(-88px) scale(.05) rotate(30deg);opacity:0}
+  }
+  @keyframes eat-mouth{
+    0%,30%{transform:scale(.7);opacity:.4}
+    50%,72%{transform:scale(1.25);opacity:1}
+    100%{transform:scale(1);opacity:.85}
+  }
+  .eat-text{font-size:1.5rem;font-weight:950;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8);margin-top:8px}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -364,6 +536,10 @@
       <div class="head-actions">
         <button type="button" class="ghost-btn" id="settings-btn" aria-expanded="false">⚙ Paramètres</button>
         <button type="button" class="ghost-btn" id="music-btn">🎵 SoundCloud</button>
+        <button type="button" class="ghost-btn" id="games-btn">🎮 Mini-jeux</button>
+      </div>
+      <div class="greed-search">
+        <input type="text" id="greed-search" autocomplete="off" placeholder="🔎 Chercher dans Greed… (essaie « game »)" aria-label="Chercher dans Greed" />
       </div>
     </header>
 
@@ -549,6 +725,21 @@
                 </select>
               </label>
             </div>
+            <label class="field">
+              <span>Décoration de profil <small>(autour de ta photo)</small></span>
+              <select id="profile-decoration">
+                <option value="none">Aucune</option>
+                <option value="neon">💚 Néon vert</option>
+                <option value="crown">👑 Couronne</option>
+                <option value="flames">🔥 Flammes</option>
+                <option value="stars">✨ Étoiles</option>
+                <option value="rainbow">🌈 Arc-en-ciel</option>
+                <option value="gold">🏆 Or</option>
+                <option value="ice">❄️ Glace</option>
+                <option value="devil">😈 Diablotin</option>
+                <option value="cat">🐱 Chat</option>
+              </select>
+            </label>
             <div class="custom-row hidden" id="gradient-colors-row">
               <label class="field">
                 <span>Couleur 1 du dégradé</span>
@@ -582,7 +773,7 @@
       <!-- Serveurs et MP -->
       <div class="card hidden" id="social-card">
         <h2 class="section-title" id="social-title">Tes serveurs et tes MP</h2>
-        <p class="section-sub">Crée un serveur pour ton groupe, invite tes amis avec son code, ajoute tes amis avec leur identifiant et écris-leur en privé. Astuce : écris <strong>*grawr*</strong> dans un message…</p>
+        <p class="section-sub">Crée un serveur pour ton groupe, invite tes amis avec son code, ajoute tes amis avec leur identifiant et écris-leur en privé. Astuces : écris <strong>*grawr*</strong> ou <strong>eat</strong> dans un message, et cherche <strong>game</strong> en haut pour les mini-jeux…</p>
         <div id="social-error" class="alert error hidden" role="alert"></div>
         <div class="social-layout">
           <div>
@@ -647,8 +838,23 @@
               <div class="grow" id="attach-preview-text"></div>
               <button type="button" class="mini-btn refuse" id="attach-remove">Retirer</button>
             </div>
+            <div class="gif-panel hidden" id="gif-panel">
+              <h4>🎞 GIF — Tenor / Klipy</h4>
+              <p class="empty-note">Cherche un GIF sur Tenor ou Klipy, fais un clic droit dessus (ou appui long sur téléphone) → « Copier l'adresse de l'image », puis colle-la ici pour l'envoyer dans la conversation.</p>
+              <div class="row">
+                <input type="text" id="gif-search" placeholder="Chercher un GIF… (ex. : chat qui danse)" aria-label="Chercher un GIF" />
+                <button type="button" class="ghost-btn" id="gif-tenor-btn">Tenor ↗</button>
+                <button type="button" class="ghost-btn" id="gif-klipy-btn">Klipy ↗</button>
+              </div>
+              <div class="gif-chips" id="gif-chips"></div>
+              <div class="row">
+                <input type="text" id="gif-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Colle le lien du GIF Tenor / Klipy…" aria-label="Lien du GIF" />
+                <button type="button" class="send-btn" id="gif-send-btn">Envoyer le GIF</button>
+              </div>
+            </div>
             <div class="composer hidden" id="composer">
               <button type="button" class="ghost-btn hidden" id="attach-btn" title="Joindre une image ou un GIF (MP uniquement)">🖼 Image / GIF</button>
+              <button type="button" class="ghost-btn hidden" id="gif-btn" title="Envoyer un GIF Tenor ou Klipy">🎞 GIF</button>
               <input type="file" id="attach-input" accept="image/*,.gif" class="hidden" />
               <textarea id="composer-input" maxlength="2000" placeholder="Écris ton message…" aria-label="Écris ton message"></textarea>
               <button type="button" class="send-btn" id="composer-send">Envoyer</button>
@@ -763,6 +969,7 @@
       </button>
     </div>
     <p class="hint" id="call-hint">Envoie le lien de cette page et le code à tes amis pour qu'ils te rejoignent.</p>
+    <p class="hint"><button type="button" class="ghost-btn" id="browse-greed-btn">🧭 Se balader dans Greed (l'appel continue)</button></p>
   </section>
 
   <!-- Musique SoundCloud : hors des écrans accueil/appel, donc utilisable
@@ -777,6 +984,13 @@
              aria-label="Lien SoundCloud" />
       <button type="submit" class="send-btn" id="music-play-btn">Écouter</button>
     </form>
+    <div class="music-volume">
+      <label for="music-volume">🔊 Volume</label>
+      <input type="range" id="music-volume" min="0" max="100" step="1" value="80" aria-label="Volume SoundCloud" />
+      <span class="vol-val" id="music-volume-val">80%</span>
+      <button type="button" class="ghost-btn" id="music-mute-btn" aria-pressed="false">🔇 Muet</button>
+      <button type="button" class="ghost-btn hidden" id="music-toggle-btn">⏸ Pause</button>
+    </div>
     <div id="music-player" class="music-player hidden"></div>
     <div class="music-actions hidden" id="music-actions">
       <a class="ghost-btn" id="music-open" href="https://soundcloud.com" target="_blank" rel="noopener noreferrer">Ouvrir sur SoundCloud</a>
@@ -806,6 +1020,55 @@
       <button type="button" class="mini-btn" id="dino-jump-btn">Sauter</button>
       <button type="button" class="mini-btn" id="dino-restart-btn">Rejouer</button>
       <button type="button" class="mini-btn refuse" id="dino-close-btn">Fermer</button>
+    </div>
+  </div>
+</div>
+<div class="call-bar hidden" id="call-bar" role="region" aria-label="Appel vocal en cours">
+  <button type="button" class="bar-room" id="bar-room" title="Retourner au salon vocal">📞 <span id="bar-participants">1 / 5</span></button>
+  <span id="bar-names"></span>
+  <button type="button" id="bar-mute" aria-pressed="false">Micro</button>
+  <button type="button" id="bar-deafen" aria-pressed="false">Sourdine</button>
+  <button type="button" id="bar-share" aria-pressed="false">Écran</button>
+  <button type="button" id="bar-browse">🧭 Greed</button>
+  <button type="button" class="bar-leave" id="bar-leave">Quitter</button>
+</div>
+<nav id="quick-links" aria-label="Liens rapides">
+  <div id="quick-list"></div>
+  <button type="button" id="quick-star" title="Ajouter un lien rapide" aria-label="Ajouter un lien rapide">⭐</button>
+</nav>
+<div class="overlay hidden" id="quick-overlay" role="dialog" aria-label="Ajouter un lien rapide">
+  <div class="quick-card">
+    <h2>⭐ Lien rapide</h2>
+    <p class="section-sub">Colle le lien du site voulu : seul son logo s'affichera dans la barre de liens rapides (sur le côté sur ordinateur, tout en bas sur téléphone). Un clic sur le logo ouvre le site.</p>
+    <div id="quick-error" class="alert error hidden" role="alert"></div>
+    <label class="field">
+      <span>Lien du site</span>
+      <input type="text" id="quick-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Colle le lien ici… (ex. https://www.youtube.com)" />
+    </label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="send-btn" id="quick-add-btn">⭐ Ajouter ce lien</button>
+      <button type="button" class="ghost-btn" id="quick-close-btn">Fermer</button>
+    </div>
+    <div id="quick-manage"></div>
+  </div>
+</div>
+<div class="overlay hidden" id="games-overlay" role="dialog" aria-label="Mini-jeux Greed">
+  <div class="game-card">
+    <h2>🎮 Mini-jeux Greed</h2>
+    <p class="sub" style="color:var(--muted);margin:0">Des jeux bêtes mais sympas. Choisis-en un !</p>
+    <div class="games-menu" id="games-menu">
+      <button type="button" data-game="dino">🦖 Dinosaure<small>*grawr* ! Saute les cactus</small></button>
+      <button type="button" data-game="snake">🐍 Snake<small>Mange les pommes, grandis</small></button>
+      <button type="button" data-game="reaction">⚡ Réaction<small>Clique dès que c'est vert</small></button>
+      <button type="button" data-game="memory">🧠 Mémoire<small>Retrouve les paires</small></button>
+      <button type="button" data-game="mole">🔨 Tape-la-taupe<small>30 secondes, tape vite !</small></button>
+      <button type="button" data-game="rps">✂️ Pierre-feuille-ciseaux<small>Contre Greed</small></button>
+    </div>
+    <div id="game-area"></div>
+    <div class="game-bar">
+      <span class="game-score" id="game-score"></span>
+      <button type="button" class="mini-btn hidden" id="game-restart-btn">Rejouer</button>
+      <button type="button" class="mini-btn refuse" id="games-close-btn">Fermer</button>
     </div>
   </div>
 </div>
@@ -839,6 +1102,21 @@
   var localStream = null, hasMic = false;
   var screenStream = null, sharing = false, sharePending = false;
   var muted = false, deafened = false;
+  // Admin du salon vocal : le compte avec cet identifiant peut rendre
+  // muet, mettre en sourdine et expulser les participants.
+  var ADMIN_CODE = "726F5658";
+  var myFriendCode = "";       // identifiant du compte connecté ("" en invité)
+  var myDecoration = "none";   // décoration de profil
+  var adminMuted = false, adminDeafened = false; // imposés par l'admin
+  // Preuve admin : déclarer l'identifiant ne suffit pas. Le participant
+  // qui se dit admin doit prouver qu'il contrôle le compte Supabase
+  // 726F5658 en écrivant une valeur-défi dans son profil (seul le
+  // propriétaire du compte peut le modifier), vérifiée en base par
+  // chaque participant avant d'obéir à un ordre admin.
+  var adminProofChain = Promise.resolve();
+  function isAdmin(){ return myFriendCode===ADMIN_CODE; }
+  var DECORATIONS=["none","neon","crown","flames","stars","rainbow","gold","ice","devil","cat"];
+  function decoClass(d){ return DECORATIONS.indexOf(d)>0 ? " deco-"+d : ""; }
   var inCall = false, joining = false;
   var peers = {};                // slot -> {pseudo, avatar, muted, deafened, conn, call, audio, analyser, speaking}
   var pendingData = {};          // slot -> timestamp de tentative
@@ -1022,6 +1300,11 @@
   $("mic-skip").addEventListener("click",function(){ start(true); });
 
   function start(skipMic){
+    if(inCall){
+      toast("Tu es déjà en appel ! La barre 📞 en bas te permet de te balader dans Greed sans quitter l'appel.");
+      callEl.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
     if(joining) return;
     hideError();
     myPseudo=$("pseudo").value.trim().slice(0,20);
@@ -1163,15 +1446,22 @@
 
   function enterCall(){
     inCall=true; muted=!hasMic; deafened=false;
-    homeEl.classList.add("hidden");
+    adminMuted=false; adminDeafened=false;
+    // On peut se balader dans tout Greed pendant l'appel : l'accueil
+    // reste visible et la barre d'appel suit partout.
+    homeEl.classList.remove("hidden");
     callEl.classList.remove("hidden");
+    $("call-bar").classList.remove("hidden");
+    document.body.classList.add("in-call");
     $("room-code").textContent=myCode;
     callAlert(hasMic ? "" : "Tu es entré sans micro : tu entends tes amis, mais ils ne t'entendent pas.");
     updateControls();
     renderGrid();
     renderStage();
-    window.scrollTo(0,0);
-    toast(mode==="create" ? "Salon ouvert ! Envoie le lien de la page et le code à tes amis." : "Tu es dans l'appel !");
+    callEl.scrollIntoView({block:"start"});
+    toast((mode==="create" ? "Salon ouvert ! " : "Tu es dans l'appel ! ")
+      +"Tu peux te balader dans Greed : la barre 📞 en bas garde l'appel sous la main."
+      +(isAdmin() ? " 👑 Tu es l'admin du salon." : ""));
     discover();
     discoveryTimer=setInterval(discover,3000);
     speakTimer=setInterval(updateSpeaking,140);
@@ -1198,7 +1488,7 @@
 
   function ensurePeer(slot){
     if(!peers[slot]){
-      peers[slot]={pseudo:"",avatar:"",muted:false,deafened:false,sharing:false,conn:null,call:null,pendingCall:null,audio:null,analyser:null,speaking:false,known:false,authed:false,screenCallIn:null,screenCallOut:null,pendingScreenCall:null,screenStream:null,screenRetries:0};
+      peers[slot]={pseudo:"",avatar:"",muted:false,deafened:false,sharing:false,conn:null,call:null,pendingCall:null,audio:null,analyser:null,speaking:false,known:false,authed:false,screenCallIn:null,screenCallOut:null,pendingScreenCall:null,screenStream:null,screenRetries:0,friendCode:"",decoration:"none",verifiedAdmin:false,adminChallenge:"",adminChallengeAt:0,pendingAdminActions:[]};
     }
     return peers[slot];
   }
@@ -1222,7 +1512,8 @@
 
   function myProfile(){
     return {type:"profile",pseudo:myPseudo,avatar:myAvatar,muted:muted,deafened:deafened,hasMic:hasMic,sharing:sharing,
-      avatarStyle:myAvatarStyle,nameStyle:myNameStyle};
+      avatarStyle:myAvatarStyle,nameStyle:myNameStyle,
+      friendCode:myFriendCode,decoration:myDecoration};
   }
   function sendHello(conn){ try{ conn.send(myProfile()); }catch(e){} }
   function broadcast(msg){
@@ -1265,10 +1556,27 @@
       if(data.nameStyle && typeof data.nameStyle==="object"){
         entry.nameStyle={gradient:String(data.nameStyle.gradient||"greed").slice(0,20),font:String(data.nameStyle.font||"rounded").slice(0,20)};
       }
+      entry.friendCode=String(data.friendCode||"").replace(/^#/,"").toUpperCase().slice(0,12);
+      entry.decoration=DECORATIONS.indexOf(data.decoration)>0?data.decoration:"none";
       var first=!entry.known;
       entry.known=true;
       renderGrid();
       if(first && inCall) toast(entry.pseudo+" a rejoint l'appel");
+      if(entry.friendCode===ADMIN_CODE && !entry.verifiedAdmin) challengeAdmin(slot);
+    } else if(data.type==="admin-challenge"){
+      answerAdminChallenge(slot,String(data.challenge||""),String(data.who||""));
+    } else if(data.type==="admin-proof"){
+      verifyAdminProof(slot,String(data.challenge||""));
+    } else if(data.type==="admin"){
+      // Ordres appliqués seulement si l'identité admin est vérifiée
+      // en base (preuve de contrôle du compte 726F5658).
+      if(entry.verifiedAdmin){
+        applyAdminAction(String(data.action||""));
+      } else if(entry.friendCode===ADMIN_CODE){
+        entry.pendingAdminActions.push(String(data.action||""));
+        challengeAdmin(slot);
+        toast("👑 Ordre admin reçu : vérification de l'identité de l'admin…");
+      }
     } else if(data.type==="bye"){
       var name=entry.pseudo;
       dropPeer(slot,null,true);
@@ -1563,13 +1871,122 @@
   }
 
   /* ---------- Affichage des participants ---------- */
-  function avatarHtml(slot,name,avatar,style){
-    if(avatar) return '<div class="avatar"><img alt="" style="'+avatarTransform(style)+'" src="'+esc(avatar)+'" /></div>';
-    return '<div class="avatar" style="background:linear-gradient(135deg,hsl('+hueFor(slot)+',70%,55%),hsl('+((hueFor(slot)+50)%360)+',80%,45%))">'+esc(initialOf(name))+'</div>';
+  function avatarHtml(slot,name,avatar,style,decoration){
+    var deco=decoClass(decoration);
+    if(avatar) return '<div class="avatar'+deco+'"><img alt="" style="'+avatarTransform(style)+'" src="'+esc(avatar)+'" /></div>';
+    return '<div class="avatar'+deco+'" style="background:linear-gradient(135deg,hsl('+hueFor(slot)+',70%,55%),hsl('+((hueFor(slot)+50)%360)+',80%,45%))">'+esc(initialOf(name))+'</div>';
   }
-  function badgesHtml(isMe,isMuted,isDeafened,noMic,isSharing){
+  function challengeAdmin(slot){
+    var entry=peers[slot];
+    if(!entry || entry.verifiedAdmin || !entry.conn || !entry.conn.open) return;
+    var now=Date.now();
+    if(entry.adminChallenge && now-entry.adminChallengeAt<20000) return;
+    var challenge="";
+    var chars="0123456789abcdef";
+    for(var i=0;i<12;i++) challenge+=chars.charAt(Math.floor(Math.random()*16));
+    entry.adminChallenge=challenge;
+    entry.adminChallengeAt=now;
+    try{
+      // « who » lie la preuve à ma place numérotée dans le salon :
+      // un relais depuis une autre place ne peut pas la satisfaire.
+      entry.conn.send({type:"admin-challenge",challenge:challenge,
+        who:mySlot+":"+(myFriendCode||myPseudo)});
+    }catch(e){}
+  }
+  function adminProofValue(challenge,who){
+    return sha256Hex("greed-admin|"+challenge+"|"+who)
+      .then(function(h){ return h.slice(0,6); });
+  }
+  function answerAdminChallenge(slot,challenge,who){
+    if(!isAdmin() || !/^[0-9a-f]{12}$/.test(challenge)) return;
+    var entry=peers[slot];
+    if(!entry) return;
+    // Le défi est lié à la place numérotée ET à l'identité du
+    // demandeur, telles que je les vois sur sa connexion : relayer le
+    // défi d'un autre participant échoue, car sa place diffère de la
+    // mienne vue par l'admin.
+    var senderId=entry.friendCode||entry.pseudo;
+    if(!who || who!==slot+":"+senderId) return;
+    if(!window.__adminWriteProof) return;
+    adminProofChain=adminProofChain.then(function(){
+      return adminProofValue(challenge,who).then(function(proof){
+        return window.__adminWriteProof(proof);
+      }).then(function(){
+        var e2=peers[slot];
+        if(e2 && e2.conn && e2.conn.open){
+          try{ e2.conn.send({type:"admin-proof",challenge:challenge}); }catch(err){}
+        }
+        // Laisser le temps de vérifier en base avant restauration.
+        return new Promise(function(r){ setTimeout(r,3500); });
+      }).catch(function(){});
+    });
+  }
+  function verifyAdminProof(slot,challenge){
+    var entry=peers[slot];
+    if(!entry || entry.verifiedAdmin) return;
+    if(!challenge || challenge!==entry.adminChallenge) return;
+    if(!window.__adminCheckProof) return;
+    adminProofValue(challenge,mySlot+":"+(myFriendCode||myPseudo)).then(function(proof){
+      return window.__adminCheckProof(proof);
+    }).then(function(ok){
+      var e2=peers[slot];
+      if(!e2 || e2.verifiedAdmin) return;
+      if(ok){
+        e2.verifiedAdmin=true;
+        e2.adminChallenge="";
+        renderGrid();
+        toast("👑 "+(e2.pseudo||"L'admin")+" est l'admin vérifié du salon.");
+        var queued=e2.pendingAdminActions; e2.pendingAdminActions=[];
+        queued.forEach(function(a){ applyAdminAction(a); });
+      } else {
+        e2.adminChallenge="";
+        e2.pendingAdminActions=[];
+        toast("⚠️ Identité admin non vérifiée : ordres refusés.");
+      }
+    }).catch(function(){});
+  }
+  function adminAction(slot,action){
+    if(!isAdmin()) return;
+    var entry=peers[slot];
+    if(!entry || !entry.conn || !entry.conn.open){ toast("Connexion à ce participant pas encore prête, réessaie."); return; }
+    try{ entry.conn.send({type:"admin",action:action}); }catch(e){ return; }
+    var name=entry.pseudo||"Ce participant";
+    if(action==="mute") toast("🔇 "+name+" est rendu muet.");
+    else if(action==="unmute") toast("🎙 "+name+" peut reparler.");
+    else if(action==="deafen") toast("🎧 "+name+" est mis en sourdine.");
+    else if(action==="undeafen") toast("🎧 "+name+" peut réentendre.");
+    else if(action==="kick") toast("👢 "+name+" est expulsé du salon.");
+  }
+  function applyAdminAction(action){
+    if(action==="mute"){
+      adminMuted=true; muted=true; applyMute();
+      toast("👑 L'admin a coupé ton micro.");
+    } else if(action==="unmute"){
+      adminMuted=false;
+      if(hasMic && !deafened){ muted=false; applyMute(); }
+      toast("👑 L'admin t'autorise à reparler.");
+    } else if(action==="deafen"){
+      adminDeafened=true; deafened=true; muted=true;
+      applyDeafenToMedia(); applyMute();
+      toast("👑 L'admin t'a mis en sourdine.");
+    } else if(action==="undeafen"){
+      adminDeafened=false; deafened=false;
+      if(hasMic && !adminMuted) muted=false;
+      applyDeafenToMedia(); applyMute();
+      toast("👑 L'admin a retiré ta sourdine.");
+    } else if(action==="kick"){
+      leave("Tu as été expulsé du salon par l'admin 👑");
+    }
+  }
+  gridEl.addEventListener("click",function(ev){
+    var btn=ev.target && ev.target.closest ? ev.target.closest("[data-admin]") : null;
+    if(!btn) return;
+    adminAction(Number(btn.getAttribute("data-slot-admin")),btn.getAttribute("data-admin"));
+  });
+  function badgesHtml(isMe,isMuted,isDeafened,noMic,isSharing,isAdminUser){
     var out="";
     if(isMe) out+='<span class="badge">Toi</span>';
+    if(isAdminUser) out+='<span class="badge admin">👑 Admin</span>';
     if(isSharing) out+='<span class="badge talk">'+ICONS.screen.replace("<svg",'<svg width="13" height="13"')+'Partage son écran</span>';
     if(noMic) out+='<span class="badge off">'+ICONS.micOff.replace("<svg",'<svg width="13" height="13"')+'Sans micro</span>';
     else if(isMuted) out+='<span class="badge off">'+ICONS.micOff.replace("<svg",'<svg width="13" height="13"')+'Muet</span>';
@@ -1581,14 +1998,25 @@
     var count=1;
     for(var slot=1; slot<=MAX_PEOPLE; slot++){
       if(slot===mySlot){
-        html+='<div class="tile" data-slot="'+slot+'">'+avatarHtml(slot,myPseudo,myAvatar,myAvatarStyle)
+        html+='<div class="tile" data-slot="'+slot+'">'+avatarHtml(slot,myPseudo,myAvatar,myAvatarStyle,myDecoration)
           +'<div class="name">'+voiceNameHtml(myPseudo,myNameStyle)+'</div>'
-          +'<div class="badges">'+badgesHtml(true,muted,deafened,!hasMic,sharing)+'</div></div>';
+          +(myFriendCode?'<div class="friend-code" style="justify-content:center"><code>#'+esc(myFriendCode)+'</code></div>':"")
+          +'<div class="badges">'+badgesHtml(true,muted,deafened,!hasMic,sharing,isAdmin())+'</div></div>';
       } else if(peers[slot] && peers[slot].known){
         var p=peers[slot]; count++;
-        html+='<div class="tile'+(p.speaking?" speaking":"")+'" data-slot="'+slot+'">'+avatarHtml(slot,p.pseudo,p.avatar,p.avatarStyle)
+        var adminBtns="";
+        if(isAdmin()){
+          adminBtns='<div class="admin-actions">'
+            +'<button type="button" class="admin-btn" data-admin="'+(p.muted?"unmute":"mute")+'" data-slot-admin="'+slot+'">'+(p.muted?"🎙 Réactiver":"🔇 Muet")+'</button>'
+            +'<button type="button" class="admin-btn" data-admin="'+(p.deafened?"undeafen":"deafen")+'" data-slot-admin="'+slot+'">'+(p.deafened?"🎧 Réentendre":"🎧 Sourdine")+'</button>'
+            +'<button type="button" class="admin-btn kick" data-admin="kick" data-slot-admin="'+slot+'">👢 Expulser</button>'
+            +'</div>';
+        }
+        html+='<div class="tile'+(p.speaking?" speaking":"")+'" data-slot="'+slot+'">'+avatarHtml(slot,p.pseudo,p.avatar,p.avatarStyle,p.decoration)
           +'<div class="name">'+voiceNameHtml(p.pseudo,p.nameStyle)+'</div>'
-          +'<div class="badges">'+badgesHtml(false,p.muted,p.deafened,p.hasMic===false,p.sharing||!!p.screenStream)+'</div></div>';
+          +(p.friendCode?'<div class="friend-code" style="justify-content:center"><code>#'+esc(p.friendCode)+'</code></div>':"")
+          +'<div class="badges">'+badgesHtml(false,p.muted,p.deafened,p.hasMic===false,p.sharing||!!p.screenStream,p.verifiedAdmin)+'</div>'
+          +adminBtns+'</div>';
       } else {
         html+='<div class="tile empty"><div class="avatar" style="background:transparent;border-style:dashed;color:var(--muted)">+</div>'
           +'<div class="name">Place libre</div><div class="badges"></div></div>';
@@ -1596,6 +2024,11 @@
     }
     gridEl.innerHTML=html;
     $("status-count").textContent=count+" / "+MAX_PEOPLE;
+    $("bar-participants").textContent=count+" / "+MAX_PEOPLE;
+    var names=[myPseudo||"Toi"];
+    Object.keys(peers).forEach(function(k){ if(peers[k].known) names.push(peers[k].pseudo); });
+    $("bar-names").textContent=names.join(", ");
+    $("bar-names").title=names.join(", ");
     $("status-dot").className="dot"+(count>1?"":" wait");
     $("status-text").textContent = count>1
       ? (count===MAX_PEOPLE ? "Salon plein, tout le monde est là !" : "Vous êtes en appel")
@@ -1622,6 +2055,12 @@
     $("btn-share").setAttribute("aria-pressed", sharing ? "true":"false");
     $("btn-share").setAttribute("aria-label", sharing ? "Arrêter le partage d'écran" : "Partager mon écran");
     $("btn-share").disabled = sharePending;
+    $("bar-mute").textContent = !hasMic ? "Sans micro" : (muted ? "🔇 Muet" : "🎙 Micro");
+    $("bar-mute").setAttribute("aria-pressed", muted ? "true":"false");
+    $("bar-deafen").textContent = deafened ? "🎧 Sourdine" : "🎧 Écoute";
+    $("bar-deafen").setAttribute("aria-pressed", deafened ? "true":"false");
+    $("bar-share").textContent = sharePending ? "Choisis…" : (sharing ? "Arrêter l'écran" : "🖥 Écran");
+    $("bar-share").setAttribute("aria-pressed", sharing ? "true":"false");
   }
   function applyDeafenToMedia(){
     Object.keys(peers).forEach(function(k){ if(peers[k].audio) peers[k].audio.muted=deafened; });
@@ -1636,6 +2075,7 @@
     broadcast(myProfile());
   }
   $("btn-mute").addEventListener("click",function(){
+    if(muted && adminMuted){ toast("👑 L'admin t'a rendu muet : seul lui peut réactiver ton micro."); return; }
     if(!hasMic){
       // On retente d'obtenir le micro en plein appel.
       getMic().then(function(stream){
@@ -1665,6 +2105,7 @@
     toast(muted ? "Micro coupé : on ne t'entend plus." : "Micro réactivé.");
   });
   $("btn-deafen").addEventListener("click",function(){
+    if(deafened && adminDeafened){ toast("👑 L'admin t'a mis en sourdine : seul lui peut la retirer."); return; }
     deafened=!deafened;
     if(deafened) muted=true;
     else if(hasMic) muted=false;
@@ -1673,8 +2114,19 @@
     toast(deafened ? "Sourdine : tu n'entends plus rien, et ton micro est coupé." : "Tu entends de nouveau tes amis.");
   });
   $("btn-share").addEventListener("click",startSharing);
-  $("btn-leave").addEventListener("click",leave);
-  function leave(){
+  $("btn-leave").addEventListener("click",function(){ leave(); });
+  $("bar-mute").addEventListener("click",function(){ $("btn-mute").click(); });
+  $("bar-deafen").addEventListener("click",function(){ $("btn-deafen").click(); });
+  $("bar-share").addEventListener("click",function(){ $("btn-share").click(); });
+  $("bar-leave").addEventListener("click",function(){ leave(); });
+  $("bar-room").addEventListener("click",function(){ callEl.scrollIntoView({behavior:"smooth",block:"start"}); });
+  function browseGreed(){
+    homeEl.scrollIntoView({behavior:"smooth",block:"start"});
+    toast("Balade-toi dans Greed : l'appel continue, la barre 📞 te suit partout.");
+  }
+  $("bar-browse").addEventListener("click",browseGreed);
+  $("browse-greed-btn").addEventListener("click",browseGreed);
+  function leave(kickedMsg){
     if(!inCall) return;
     broadcast({type:"bye"});
     stopSharing(true);
@@ -1685,10 +2137,18 @@
     if(peer){ try{peer.destroy();}catch(e){} peer=null; }
     stopLocalStream();
     localAnalyser=null; mySlot=0; roomPrefix=""; myAuthProof="";
+    adminMuted=false; adminDeafened=false;
     callEl.classList.add("hidden");
     homeEl.classList.remove("hidden");
-    window.scrollTo(0,0);
-    toast("Tu as quitté l'appel.");
+    $("call-bar").classList.add("hidden");
+    document.body.classList.remove("in-call");
+    if(typeof kickedMsg==="string" && kickedMsg){
+      showError(kickedMsg);
+      toast(kickedMsg);
+    } else {
+      $("voice-card").scrollIntoView({block:"start"});
+      toast("Tu as quitté l'appel.");
+    }
   }
   function stopLocalStream(){
     if(localStream){ localStream.getTracks().forEach(function(t){t.stop();}); localStream=null; }
@@ -1740,8 +2200,17 @@
     if(style && typeof style==="object"){
       myAvatarStyle={scale:Number(style.scale)||1,x:Number(style.x)||0,y:Number(style.y)||0};
       myNameStyle={gradient:String(style.gradient||"greed"),font:String(style.font||"rounded")};
+      myFriendCode=String(style.friendCode||"").replace(/^#/,"").toUpperCase();
+      myDecoration=DECORATIONS.indexOf(style.decoration)>0?style.decoration:"none";
     }
     renderAvatarPreview();
+    var preview=$("avatar-preview");
+    preview.className="avatar"+decoClass(myDecoration);
+    if(inCall){
+      if(pseudo) myPseudo=String(pseudo).slice(0,20);
+      broadcast(myProfile());
+      renderGrid();
+    }
     if(myAvatar) $("photo-remove").classList.remove("hidden");
     else $("photo-remove").classList.add("hidden");
   };
@@ -1751,7 +2220,7 @@
   updateControls();
 })();
 </script>
-
+<script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 (function(){
   "use strict";
@@ -2054,6 +2523,38 @@
   /* ----- Musique : lecteur SoundCloud officiel intégré ----- */
   var musicFavs=[];      // [{url,label}] écoutes récentes, sur cet appareil
   var musicCurrent="";   // URL en cours de lecture
+  var scWidget=null;     // lecteur SoundCloud piloté par l'API widget
+  var musicVolume=80, musicMuted=false, musicPrevVolume=80;
+  try{
+    var savedVol=Number(localStorage.getItem("greed-soundcloud-volume"));
+    if(savedVol>=0 && savedVol<=100 && localStorage.getItem("greed-soundcloud-volume")!==null) musicVolume=savedVol;
+  }catch(e){}
+  function applyMusicVolume(){
+    var v=musicMuted?0:musicVolume;
+    $("music-volume").value=musicVolume;
+    $("music-volume-val").textContent=(musicMuted?"0":musicVolume)+"%";
+    $("music-mute-btn").setAttribute("aria-pressed",musicMuted?"true":"false");
+    $("music-mute-btn").textContent=musicMuted?"🔊 Son":"🔇 Muet";
+    if(scWidget && scWidget.setVolume){
+      try{ scWidget.setVolume(v); }catch(e){}
+    }
+    try{ localStorage.setItem("greed-soundcloud-volume",String(musicVolume)); }catch(e){}
+  }
+  $("music-volume").addEventListener("input",function(){
+    musicVolume=Number(this.value)||0;
+    if(musicVolume>0) musicMuted=false;
+    applyMusicVolume();
+  });
+  $("music-mute-btn").addEventListener("click",function(){
+    if(musicMuted){ musicMuted=false; musicVolume=musicPrevVolume||80; }
+    else{ musicPrevVolume=musicVolume||80; musicMuted=true; }
+    applyMusicVolume();
+    toast(musicMuted?musicT("SoundCloud en muet 🔇","SoundCloud muted 🔇"):musicT("SoundCloud : volume "+musicVolume+"%","SoundCloud volume "+musicVolume+"%"));
+  });
+  $("music-toggle-btn").addEventListener("click",function(){
+    if(!scWidget) return;
+    try{ scWidget.toggle(); }catch(e){}
+  });
   try{
     var savedFavs=JSON.parse(localStorage.getItem("greed-soundcloud-favs")||"[]");
     if(Array.isArray(savedFavs)){
@@ -2076,8 +2577,9 @@
     if(embed){
       try{ s=decodeURIComponent(embed[1]); }catch(e){ return null; }
     }else{
-      var link=s.match(/https?:\/\/[^\s"'<>]+/i);
-      if(link) s=link[0];
+      var link=s.match(/(?:https?:\/\/)?(?:www\.|m\.|on\.)?soundcloud\.com\/[^\s"'<>]+/i)
+        || s.match(/https?:\/\/[^\s"'<>]+/i);
+      if(link) s=link[0].replace(/[).,!?;]+$/,"");
     }
     if(!/^https?:\/\//i.test(s)) s="https://"+s;
     var u;
@@ -2085,10 +2587,15 @@
     var host=u.hostname.toLowerCase();
     if(host!=="soundcloud.com" && host!=="www.soundcloud.com" &&
        host!=="m.soundcloud.com" && host!=="on.soundcloud.com" &&
-       host!=="api.soundcloud.com") return null;
-    if(!u.pathname || u.pathname==="/") return null; // accueil : rien à lire
+       host!=="api.soundcloud.com" && host!=="soundcloud.app.goo.gl") return null;
+    if((!u.pathname || u.pathname==="/") && host!=="api.soundcloud.com") return null; // accueil : rien à lire
     u.protocol="https:";
     u.hash="";
+    // On retire les paramètres de partage qui font parfois échouer le
+    // lecteur, mais on garde le jeton des titres privés.
+    ["si","utm_source","utm_medium","utm_campaign","utm_term","utm_content","ref","in"].forEach(function(k){
+      u.searchParams.delete(k);
+    });
     return u.toString();
   }
   function musicLabel(url){
@@ -2120,14 +2627,39 @@
       +"&show_user=true&show_reposts=false&show_teaser=false&visual=false";
     var box=$("music-player");
     box.innerHTML="";
+    scWidget=null;
     var frame=document.createElement("iframe");
+    frame.id="sc-frame";
     frame.src=src;
     frame.height=playlist?300:166;
     frame.title="SoundCloud";
-    frame.setAttribute("allow","autoplay");
+    frame.setAttribute("allow","autoplay; encrypted-media");
     frame.setAttribute("scrolling","no");
     frame.setAttribute("frameborder","no");
     box.appendChild(frame);
+    // API widget SoundCloud : volume, muet, lecture/pause depuis Greed.
+    if(window.SC && SC.Widget){
+      try{
+        scWidget=SC.Widget(frame);
+        scWidget.bind(SC.Widget.Events.READY,function(){
+          applyMusicVolume();
+          try{ scWidget.play(); }catch(e){}
+        });
+        scWidget.bind(SC.Widget.Events.PLAY,function(){
+          applyMusicVolume();
+          $("music-toggle-btn").classList.remove("hidden");
+          $("music-toggle-btn").textContent="⏸ Pause";
+        });
+        scWidget.bind(SC.Widget.Events.PAUSE,function(){
+          $("music-toggle-btn").textContent="▶ Lecture";
+        });
+        scWidget.bind(SC.Widget.Events.ERROR,function(){
+          showMusicError(musicT(
+            "SoundCloud n'a pas pu lire ce lien ici (titre privé, supprimé ou bloqué dans ton pays). Essaie « Ouvrir sur SoundCloud », ou colle un autre lien.",
+            "SoundCloud could not play this link here (private, deleted or region-blocked track). Try “Open on SoundCloud”, or paste another link."));
+        });
+      }catch(e){ scWidget=null; }
+    }
     box.classList.remove("hidden");
     $("music-actions").classList.remove("hidden");
     $("music-open").href=url;
@@ -2140,10 +2672,12 @@
   }
   function stopMusic(){
     musicCurrent="";
+    if(scWidget){ try{ scWidget.pause(); }catch(e){} scWidget=null; }
     var box=$("music-player");
     box.innerHTML="";
     box.classList.add("hidden");
     $("music-actions").classList.add("hidden");
+    $("music-toggle-btn").classList.add("hidden");
     renderMusicFavs();
   }
   function renderMusicFavs(){
@@ -2205,6 +2739,392 @@
 
   applyTheme();
   applyLanguage();
+  applyMusicVolume();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){ return document.getElementById(id); };
+  function toast(msg){ if(window.__voiceToast) window.__voiceToast(msg); }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ----- Liens rapides (logos seulement) ----- */
+  var quickLinks=[];
+  try{
+    var savedQ=JSON.parse(localStorage.getItem("greed-quick-links")||"[]");
+    if(Array.isArray(savedQ)) quickLinks=savedQ.filter(function(q){
+      return q && typeof q.url==="string" && /^https?:\/\//i.test(q.url);
+    }).slice(0,12);
+  }catch(e){}
+  function saveQuick(){ try{ localStorage.setItem("greed-quick-links",JSON.stringify(quickLinks)); }catch(e){} }
+  function hostOf(url){ try{ return new URL(url).hostname.replace(/^www\./,""); }catch(e){ return url; } }
+  function faviconUrl(url){
+    return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(hostOf(url))+"&sz=64";
+  }
+  function renderQuick(){
+    var list=$("quick-list");
+    list.innerHTML="";
+    quickLinks.forEach(function(q){
+      var a=document.createElement("a");
+      a.className="quick-link";
+      a.href=q.url; a.target="_blank"; a.rel="noopener noreferrer";
+      a.title=hostOf(q.url);
+      a.setAttribute("aria-label","Ouvrir "+hostOf(q.url));
+      var img=document.createElement("img");
+      img.src=faviconUrl(q.url); img.alt=""; img.loading="lazy";
+      img.onerror=function(){ img.remove(); a.textContent=(hostOf(q.url).charAt(0)||"?").toUpperCase(); };
+      a.appendChild(img);
+      list.appendChild(a);
+    });
+    var manage=$("quick-manage");
+    manage.innerHTML=quickLinks.length
+      ? '<h3 class="side-title" style="margin-top:18px">Tes liens rapides</h3>'
+      : '<p class="empty-note" style="margin-top:14px">Aucun lien rapide pour l\'instant : colle ton premier lien ci-dessus ⭐</p>';
+    quickLinks.forEach(function(q,i){
+      var row=document.createElement("div");
+      row.className="quick-manage-row";
+      row.innerHTML='<img alt="" src="'+esc(faviconUrl(q.url))+'" /><span class="grow">'+esc(hostOf(q.url))+'</span>';
+      var rm=document.createElement("button");
+      rm.type="button"; rm.className="mini-btn refuse"; rm.textContent="Retirer";
+      rm.addEventListener("click",function(){
+        quickLinks.splice(i,1); saveQuick(); renderQuick();
+        toast("Lien rapide retiré.");
+      });
+      row.appendChild(rm);
+      manage.appendChild(row);
+    });
+  }
+  function parseQuickUrl(raw){
+    var s=String(raw||"").trim();
+    if(!s) return null;
+    var link=s.match(/https?:\/\/[^\s"'<>]+/i);
+    if(link) s=link[0].replace(/[).,!?;]+$/,"");
+    if(!/^https?:\/\//i.test(s)) s="https://"+s;
+    var u;
+    try{ u=new URL(s); }catch(e){ return null; }
+    if(u.protocol!=="http:" && u.protocol!=="https:") return null;
+    if(u.hostname.indexOf(".")<0 && u.hostname!=="localhost") return null;
+    return u.toString();
+  }
+  function openQuick(){
+    $("quick-overlay").classList.remove("hidden");
+    $("quick-error").classList.add("hidden");
+    renderQuick();
+    $("quick-url").focus();
+  }
+  function closeQuick(){ $("quick-overlay").classList.add("hidden"); }
+  $("quick-star").addEventListener("click",openQuick);
+  $("quick-close-btn").addEventListener("click",closeQuick);
+  $("quick-overlay").addEventListener("click",function(ev){ if(ev.target===this) closeQuick(); });
+  function addQuick(){
+    var url=parseQuickUrl($("quick-url").value);
+    var err=$("quick-error");
+    if(!url){
+      err.textContent="Ce lien ne semble pas valide. Colle le lien complet du site (ex. https://www.youtube.com).";
+      err.classList.remove("hidden");
+      $("quick-url").focus();
+      return;
+    }
+    if(quickLinks.some(function(q){ return q.url===url; })){
+      err.textContent="Ce site est déjà dans tes liens rapides ⭐";
+      err.classList.remove("hidden");
+      return;
+    }
+    if(quickLinks.length>=12){
+      err.textContent="Maximum 12 liens rapides : retire-en un ci-dessous pour en ajouter un autre.";
+      err.classList.remove("hidden");
+      return;
+    }
+    err.classList.add("hidden");
+    quickLinks.push({url:url});
+    saveQuick(); renderQuick();
+    $("quick-url").value="";
+    toast("⭐ "+hostOf(url)+" ajouté à tes liens rapides !");
+  }
+  $("quick-add-btn").addEventListener("click",addQuick);
+  $("quick-url").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"){ ev.preventDefault(); addQuick(); }
+  });
+  renderQuick();
+
+  /* ----- Mini-jeux ----- */
+  var gameTimers=[], gameKeyHandler=null, currentGame="";
+  function clearGame(){
+    gameTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); });
+    gameTimers=[];
+    if(gameKeyHandler){ document.removeEventListener("keydown",gameKeyHandler); gameKeyHandler=null; }
+  }
+  function setScore(t){ $("game-score").textContent=t||""; }
+  window.__openGames=function(){
+    $("games-overlay").classList.remove("hidden");
+    if(!currentGame) setScore("Choisis un jeu ci-dessus 🎮");
+  };
+  function closeGames(){
+    clearGame(); currentGame="";
+    $("game-area").innerHTML="";
+    $("game-restart-btn").classList.add("hidden");
+    $("games-overlay").classList.add("hidden");
+  }
+  $("games-close-btn").addEventListener("click",closeGames);
+  $("games-overlay").addEventListener("click",function(ev){ if(ev.target===this) closeGames(); });
+  $("games-btn").addEventListener("click",window.__openGames);
+  $("game-restart-btn").addEventListener("click",function(){ if(currentGame) startGame(currentGame); });
+  $("games-menu").addEventListener("click",function(ev){
+    var btn=ev.target.closest?ev.target.closest("[data-game]"):null;
+    if(!btn) return;
+    startGame(btn.getAttribute("data-game"));
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key!=="Escape") return;
+    if(!$("games-overlay").classList.contains("hidden")) closeGames();
+    if(!$("quick-overlay").classList.contains("hidden")) closeQuick();
+  });
+
+  // Recherche Greed : « game » ouvre les mini-jeux
+  var searchWasGame=false;
+  $("greed-search").addEventListener("input",function(){
+    var q=this.value.trim().toLowerCase();
+    var isGame=/game|jeu|mini/.test(q);
+    if(isGame && !searchWasGame) window.__openGames();
+    searchWasGame=isGame;
+  });
+  $("greed-search").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter" && /game|jeu|mini/.test(this.value.toLowerCase())){
+      ev.preventDefault(); window.__openGames();
+    }
+  });
+
+  function startGame(name){
+    clearGame();
+    currentGame=name;
+    $("game-restart-btn").classList.toggle("hidden",name==="dino");
+    if(name==="dino"){
+      closeGames();
+      if(window.__openDinoGame) window.__openDinoGame();
+      return;
+    }
+    if(name==="snake") gameSnake();
+    else if(name==="reaction") gameReaction();
+    else if(name==="memory") gameMemory();
+    else if(name==="mole") gameMole();
+    else if(name==="rps") gameRps();
+    setTimeout(function(){
+      $("game-area").scrollIntoView({behavior:"smooth",block:"nearest"});
+    },60);
+  }
+
+  function gameSnake(){
+    var area=$("game-area");
+    area.innerHTML='<canvas id="snake-canvas" width="360" height="360"></canvas>'
+      +'<div class="dpad"><span></span><button type="button" data-dir="up" aria-label="Haut">↑</button><span></span>'
+      +'<button type="button" data-dir="left" aria-label="Gauche">←</button><button type="button" data-dir="down" aria-label="Bas">↓</button>'
+      +'<button type="button" data-dir="right" aria-label="Droite">→</button></div>'
+      +'<p class="empty-note">Flèches du clavier, boutons ou glisser sur le plateau.</p>';
+    var cv=$("snake-canvas"), ctx=cv.getContext("2d");
+    var N=18, cell=360/N;
+    var snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}], dir={x:1,y:0}, nextDir={x:1,y:0};
+    var food=placeFood(), score=0, over=false;
+    function placeFood(){
+      while(true){
+        var f={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};
+        if(!snake.some(function(s){ return s.x===f.x&&s.y===f.y; })) return f;
+      }
+    }
+    function draw(){
+      ctx.fillStyle="#021207"; ctx.fillRect(0,0,360,360);
+      ctx.font="18px system-ui"; ctx.fillText("🍎",food.x*cell+1,food.y*cell+17);
+      snake.forEach(function(s,i){
+        ctx.fillStyle=i===0?"#22ff88":"#16a34a";
+        ctx.beginPath();
+        ctx.arc(s.x*cell+cell/2,s.y*cell+cell/2,cell/2-1.5,0,Math.PI*2);
+        ctx.fill();
+      });
+      if(over){
+        ctx.fillStyle="rgba(0,0,0,.65)"; ctx.fillRect(0,0,360,360);
+        ctx.fillStyle="#f87171"; ctx.font="900 34px system-ui"; ctx.textAlign="center";
+        ctx.fillText("PERDU ! 🐍",180,175);
+        ctx.fillStyle="#eaffef"; ctx.font="700 18px system-ui";
+        ctx.fillText("Score : "+score+" — touche Rejouer",180,208);
+        ctx.textAlign="left";
+      }
+      setScore("🐍 Score : "+score);
+    }
+    function setDir(x,y){ if(dir.x!==-x||dir.y!==-y) nextDir={x:x,y:y}; }
+    var timer=setInterval(function(){
+      if(over) return;
+      dir=nextDir;
+      var head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+      if(head.x<0||head.y<0||head.x>=N||head.y>=N
+        || snake.some(function(s){ return s.x===head.x&&s.y===head.y; })){
+        over=true; draw(); return;
+      }
+      snake.unshift(head);
+      if(head.x===food.x&&head.y===food.y){ score++; food=placeFood(); }
+      else snake.pop();
+      draw();
+    },135);
+    gameTimers.push(timer);
+    gameKeyHandler=function(ev){
+      var k=ev.key;
+      if(k==="ArrowUp"){ ev.preventDefault(); setDir(0,-1); }
+      else if(k==="ArrowDown"){ ev.preventDefault(); setDir(0,1); }
+      else if(k==="ArrowLeft"){ ev.preventDefault(); setDir(-1,0); }
+      else if(k==="ArrowRight"){ ev.preventDefault(); setDir(1,0); }
+    };
+    document.addEventListener("keydown",gameKeyHandler);
+    area.querySelectorAll("[data-dir]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var d=b.getAttribute("data-dir");
+        if(d==="up") setDir(0,-1); else if(d==="down") setDir(0,1);
+        else if(d==="left") setDir(-1,0); else setDir(1,0);
+      });
+    });
+    var tx=0,ty=0;
+    cv.addEventListener("touchstart",function(ev){
+      tx=ev.touches[0].clientX; ty=ev.touches[0].clientY;
+    },{passive:true});
+    cv.addEventListener("touchmove",function(ev){
+      ev.preventDefault();
+      var dx=ev.touches[0].clientX-tx, dy=ev.touches[0].clientY-ty;
+      if(Math.abs(dx)<24&&Math.abs(dy)<24) return;
+      if(Math.abs(dx)>Math.abs(dy)) setDir(dx>0?1:-1,0); else setDir(0,dy>0?1:-1);
+      tx=ev.touches[0].clientX; ty=ev.touches[0].clientY;
+    },{passive:false});
+    draw();
+  }
+
+  function gameReaction(){
+    var area=$("game-area");
+    area.innerHTML='<button type="button" class="reaction-box" id="reaction-box">Clique ici pour commencer…<br />puis attends le vert !</button>';
+    var box=$("reaction-box"), state="idle", t0=0, timeout=null;
+    var best=0;
+    try{ best=Number(localStorage.getItem("greed-reaction-best")||0)||0; }catch(e){}
+    setScore(best?"⚡ Record : "+best+" ms":"⚡ Pas encore de record");
+    box.addEventListener("click",function(){
+      if(state==="idle"||state==="done"){
+        state="waiting";
+        box.className="reaction-box";
+        box.innerHTML="Attends le vert… 🟥<br /><small>Ne clique pas trop tôt !</small>";
+        timeout=setTimeout(function(){
+          state="ready"; t0=Date.now();
+          box.className="reaction-box ready";
+          box.textContent="CLIQUE ! 🟩";
+        },1200+Math.random()*2600);
+        gameTimers.push(timeout);
+      } else if(state==="waiting"){
+        clearTimeout(timeout); state="idle";
+        box.className="reaction-box done";
+        box.innerHTML="Trop tôt ! 😅<br /><small>Clique pour réessayer</small>";
+      } else if(state==="ready"){
+        var ms=Date.now()-t0; state="done";
+        if(!best||ms<best){ best=ms; try{ localStorage.setItem("greed-reaction-best",String(ms)); }catch(e){} }
+        box.className="reaction-box done";
+        box.innerHTML="⚡ "+ms+" ms !<br /><small>Record : "+best+" ms — clique pour rejouer</small>";
+        setScore("⚡ Dernier : "+ms+" ms · Record : "+best+" ms");
+      }
+    });
+  }
+
+  function gameMemory(){
+    var emojis=["🦖","🎵","👑","🔥","⭐","🐱","🍎","🎮"];
+    var cards=emojis.concat(emojis).sort(function(){ return Math.random()-.5; });
+    var area=$("game-area");
+    area.innerHTML='<div class="memory-grid">'+cards.map(function(e,i){
+      return '<button type="button" class="memory-card" data-i="'+i+'" aria-label="Carte '+(i+1)+'">❓</button>';
+    }).join("")+'</div>';
+    var open=[], won=0, moves=0, lock=false;
+    setScore("🧠 Paires : 0 / 8");
+    area.querySelectorAll(".memory-card").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(lock||btn.classList.contains("flipped")) return;
+        var i=Number(btn.getAttribute("data-i"));
+        btn.textContent=cards[i];
+        btn.classList.add("flipped");
+        open.push({btn:btn,val:cards[i]});
+        if(open.length<2) return;
+        moves++;
+        if(open[0].val===open[1].val){
+          open.forEach(function(o){ o.btn.classList.add("won"); });
+          open=[]; won++;
+          setScore("🧠 Paires : "+won+" / 8 · Coups : "+moves);
+          if(won===8) setScore("🎉 Gagné en "+moves+" coups ! Touche Rejouer pour recommencer.");
+        } else {
+          lock=true;
+          var pair=open; open=[];
+          var t=setTimeout(function(){
+            pair.forEach(function(o){ o.btn.textContent="❓"; o.btn.classList.remove("flipped"); });
+            lock=false;
+          },750);
+          gameTimers.push(t);
+          setScore("🧠 Paires : "+won+" / 8 · Coups : "+moves);
+        }
+      });
+    });
+  }
+
+  function gameMole(){
+    var area=$("game-area");
+    area.innerHTML='<div class="mole-grid">'+Array.from({length:9},function(_,i){
+      return '<button type="button" class="mole-hole" data-hole="'+i+'" aria-label="Trou '+(i+1)+'"></button>';
+    }).join("")+'</div><p class="empty-note">Tape la taupe 🐹 quand elle sort !</p>';
+    var holes=area.querySelectorAll(".mole-hole");
+    var score=0, timeLeft=30, moleAt=-1, finished=false;
+    function show(){
+      holes.forEach(function(h){ h.textContent=""; });
+      if(finished) return;
+      moleAt=Math.floor(Math.random()*9);
+      holes[moleAt].textContent="🐹";
+    }
+    function update(){ setScore("🔨 Score : "+score+" · ⏱ "+timeLeft+" s"); }
+    holes.forEach(function(h,i){
+      h.addEventListener("click",function(){
+        if(finished) return;
+        if(i===moleAt){ score++; moleAt=-1; show(); }
+        else score=Math.max(0,score-1);
+        update();
+      });
+    });
+    show(); update();
+    gameTimers.push(setInterval(show,780));
+    gameTimers.push(setInterval(function(){
+      timeLeft--; update();
+      if(timeLeft<=0){
+        finished=true;
+        holes.forEach(function(h){ h.textContent=""; });
+        setScore("🏁 Fini ! Score : "+score+" taupes — touche Rejouer");
+        clearGame();
+      }
+    },1000));
+  }
+
+  function gameRps(){
+    var area=$("game-area");
+    area.innerHTML='<p class="empty-note" style="margin-bottom:12px">Choisis ton arme :</p>'
+      +'<div class="rps-row"><button type="button" data-rps="pierre" aria-label="Pierre">✊</button>'
+      +'<button type="button" data-rps="feuille" aria-label="Feuille">✋</button>'
+      +'<button type="button" data-rps="ciseaux" aria-label="Ciseaux">✌️</button></div>'
+      +'<p id="rps-result" style="font-weight:900;font-size:1.15rem;min-height:30px"></p>';
+    var wins=0, losses=0, draws=0;
+    var icons={pierre:"✊",feuille:"✋",ciseaux:"✌️"};
+    var beats={pierre:"ciseaux",feuille:"pierre",ciseaux:"feuille"};
+    setScore("✂️ Toi 0 — 0 Greed");
+    area.querySelectorAll("[data-rps]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var mine=b.getAttribute("data-rps");
+        var choices=["pierre","feuille","ciseaux"];
+        var cpu=choices[Math.floor(Math.random()*3)];
+        var txt;
+        if(mine===cpu){ draws++; txt="Égalité ! "+icons[mine]+" contre "+icons[cpu]; }
+        else if(beats[mine]===cpu){ wins++; txt="Tu gagnes ! 🎉 "+icons[mine]+" bat "+icons[cpu]; }
+        else { losses++; txt="Greed gagne 😈 "+icons[cpu]+" bat "+icons[mine]; }
+        $("rps-result").textContent=txt;
+        setScore("✂️ Toi "+wins+" — "+losses+" Greed · Nuls : "+draws);
+      });
+    });
+  }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -2259,9 +3179,15 @@
     var y=Math.min(40,Math.max(-40,Number(profile.avatar_y)||0));
     return "transform:translate("+x+"%,"+y+"%) scale("+sc+")";
   }
+  var DECORATIONS=["none","neon","crown","flames","stars","rainbow","gold","ice","devil","cat"];
+  function decoClassOf(profile){
+    var d=profile&&profile.decoration;
+    return DECORATIONS.indexOf(d)>0 ? " deco-"+d : "";
+  }
   function avatarHtml(name,avatar,profile){
-    if(validAvatar(avatar)) return '<div class="avatar"><img alt="" style="'+avatarTransformOf(profile)+'" src="'+esc(avatar)+'" /></div>';
-    return '<div class="avatar">'+esc(initialOf(name))+'</div>';
+    var deco=decoClassOf(profile);
+    if(validAvatar(avatar)) return '<div class="avatar'+deco+'"><img alt="" style="'+avatarTransformOf(profile)+'" src="'+esc(avatar)+'" /></div>';
+    return '<div class="avatar'+deco+'">'+esc(initialOf(name))+'</div>';
   }
   function friendCodeDisplay(profile){
     var code=profile&&profile.friend_code?String(profile.friend_code).replace(/^#/,"").toUpperCase():"";
@@ -2323,6 +3249,7 @@
   var view=null;        // {type:"server",id,name,invite_code} | {type:"dm",id,username,avatar,bio}
   var viewChannel=null, dmChannel=null, friendChannel=null;
   var shownMsgIds={};
+  var serverMemberIds=[]; // membres du serveur ouvert (animation « eat »)
   var draftAvatar=null; // photo en cours d'édition (data URL, "" ou null = inchangée)
   var completeAvatar=""; // photo choisie à la création du profil
   var busy=false;       // une opération compte est en cours (évite les doubles traitements)
@@ -2710,13 +3637,16 @@
     $("social-card").classList.toggle("hidden",!(me && myProfile && !recovering));
     if(me && myProfile){
       $("me-avatar").outerHTML=avatarHtml(myProfile.username,myProfile.avatar,myProfile).replace('class="avatar"','class="avatar" id="me-avatar"');
-      $("me-name").innerHTML=styledNameHtml(myProfile);
+      $("me-name").innerHTML=styledNameHtml(myProfile)
+        +(String(myProfile.friend_code||"").replace(/^#/,"").toUpperCase()==="726F5658"
+          ? ' <span class="badge admin">👑 Admin du salon vocal</span>' : "");
       $("me-friend-code").textContent=friendCodeDisplay(myProfile);
       $("me-bio").textContent=myProfile.bio||"";
       if(window.__voiceSetProfile){
         window.__voiceSetProfile(myProfile.username,validAvatar(myProfile.avatar)?myProfile.avatar:"",
           {scale:myProfile.avatar_scale,x:myProfile.avatar_x,y:myProfile.avatar_y,
-           gradient:myProfile.gradient,font:myProfile.font});
+           gradient:myProfile.gradient,font:myProfile.font,
+           friendCode:myProfile.friend_code||"",decoration:myProfile.decoration||"none"});
       }
     }
   }
@@ -2736,6 +3666,7 @@
       $("profile-gradient-1").value=pair[0];
       $("profile-gradient-2").value=pair[1];
       $("profile-font").value=FONTS[myProfile.font]?myProfile.font:"rounded";
+      $("profile-decoration").value=DECORATIONS.indexOf(myProfile.decoration)>0?myProfile.decoration:"none";
       $("profile-avatar-scale").value=Math.min(2.5,Math.max(1,Number(myProfile.avatar_scale)||1));
       $("profile-avatar-x").value=Math.min(40,Math.max(-40,Number(myProfile.avatar_x)||0));
       $("profile-avatar-y").value=Math.min(40,Math.max(-40,Number(myProfile.avatar_y)||0));
@@ -2750,6 +3681,7 @@
       username:$("profile-username").value||(myProfile&&myProfile.username)||"Ton pseudo",
       gradient:preset==="custom" ? ($("profile-gradient-1").value+"|"+$("profile-gradient-2").value) : preset,
       font:$("profile-font").value,
+      decoration:$("profile-decoration").value,
       avatar_scale:Number($("profile-avatar-scale").value)||1,
       avatar_x:Number($("profile-avatar-x").value)||0,
       avatar_y:Number($("profile-avatar-y").value)||0
@@ -2761,8 +3693,9 @@
     $("gradient-colors-row").classList.toggle("hidden",$("profile-gradient-preset").value!=="custom");
     var img=$("profile-avatar-preview").querySelector("img");
     if(img) img.setAttribute("style",avatarTransformOf(draft));
+    $("profile-avatar-preview").className="avatar"+decoClassOf(draft);
   }
-  ["profile-gradient-preset","profile-font","profile-gradient-1","profile-gradient-2",
+  ["profile-gradient-preset","profile-font","profile-decoration","profile-gradient-1","profile-gradient-2",
    "profile-avatar-scale","profile-avatar-x","profile-avatar-y","profile-username"]
    .forEach(function(id){
      $(id).addEventListener("input",renderCustomPreview);
@@ -2822,6 +3755,7 @@
     }
     var draft=currentDraftProfile();
     var patch={username:username,bio:bio,gradient:draft.gradient,font:draft.font,
+      decoration:draft.decoration,
       avatar_scale:draft.avatar_scale,avatar_x:draft.avatar_x,avatar_y:draft.avatar_y};
     if(draftAvatar!==null) patch.avatar=draftAvatar||null;
     $("profile-save-btn").disabled=true;
@@ -2838,7 +3772,26 @@
       .catch(function(err){
         // Repli : si les colonnes de personnalisation manquent encore en
         // base, on sauvegarde au moins pseudo/bio/photo.
-        if(/gradient|font|avatar_scale|avatar_x|avatar_y|column/i.test(err&&err.message||"")){
+        if(/decoration/i.test(err&&err.message||"") && !/gradient|font|avatar_scale/i.test(err.message||"")){
+          var noDeco={username:username,bio:bio,gradient:draft.gradient,font:draft.font,
+            avatar_scale:draft.avatar_scale,avatar_x:draft.avatar_x,avatar_y:draft.avatar_y};
+          if(draftAvatar!==null) noDeco.avatar=draftAvatar||null;
+          return sb.from("profiles").update(noDeco).eq("id",me.id).select().single()
+            .then(function(res2){
+              $("profile-save-btn").disabled=false;
+              if(res2.error) throw res2.error;
+              myProfile=res2.data; myProfile.decoration=draft.decoration;
+              profilesById[me.id]=myProfile;
+              $("edit-profile").classList.add("hidden");
+              renderAuth(); renderDmList(); renderMessagesAuthors();
+              toast("Profil enregistré ! (décoration visible sur cet appareil)");
+            })
+            .catch(function(err2){
+              $("profile-save-btn").disabled=false;
+              showBox("profile-error",friendlyError(err2));
+            });
+        }
+        if(/gradient|font|decoration|avatar_scale|avatar_x|avatar_y|column/i.test(err&&err.message||"")){
           var basic={username:username,bio:bio};
           if(draftAvatar!==null) basic.avatar=draftAvatar||null;
           return sb.from("profiles").update(basic).eq("id",me.id).select().single()
@@ -3190,6 +4143,18 @@
     return m && typeof m.attachment==="string" && m.attachment.length<4000000
       && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(m.attachment);
   }
+  function gifUrlIn(content){
+    var m=String(content||"").match(/https?:\/\/[^\s"'<>]+/gi)||[];
+    for(var i=0;i<m.length;i++){
+      var url=m[i].replace(/[).,!?;]+$/,"");
+      var host="";
+      try{ host=new URL(url).hostname.toLowerCase(); }catch(e){ continue; }
+      if(/\.gif(\?|$)/i.test(url)
+        || host==="media.tenor.com" || host==="c.tenor.com" || host==="media1.tenor.com"
+        || /(^|\.)klipy\.com$/.test(host)) return url;
+    }
+    return "";
+  }
   function messageHtml(m){
     var author=profileOf(m.sender_id);
     var mine=me && m.sender_id===me.id;
@@ -3197,9 +4162,12 @@
     var pinBtn=isDm
       ? '<span class="msg-actions"><button type="button" class="pin-btn" data-pin="'+esc(m.id)+'" aria-pressed="'+(m.pinned?"true":"false")+'" title="'+(m.pinned?tr("Désépingler","Unpin"):tr("Épingler","Pin"))+'">📌 '+(m.pinned?tr("Épinglé","Pinned"):tr("Épingler","Pin"))+'</button></span>'
       : "";
+    var gifUrl=validAttachment(m)?"":gifUrlIn(m.content);
     var attach=validAttachment(m)
       ? '<img class="msg-attachment" data-attachment="1" alt="'+(m.attachment_type==="gif"?"GIF":"Image")+'" src="'+esc(m.attachment)+'" />'
-      : "";
+      : (gifUrl
+          ? '<img class="msg-attachment" data-attachment="1" alt="GIF" loading="lazy" referrerpolicy="no-referrer" src="'+esc(gifUrl)+'" />'
+          : "");
     return '<div class="msg'+(mine?" mine":"")+'" data-msg="'+esc(m.id)+'">'
       +avatarHtml(author.username,author.avatar,author)
       +'<div class="msg-body"><div class="msg-meta">'
@@ -3258,11 +4226,44 @@
       });
   });
   function renderMessagesAuthors(){ if(view) renderMessages(); }
+  function playEatAnimation(eater,prey,iAmEater){
+    var old=document.querySelector(".eat-overlay");
+    if(old) old.remove();
+    var ov=document.createElement("div");
+    ov.className="eat-overlay";
+    ov.setAttribute("aria-hidden","true");
+    ov.innerHTML='<div class="eat-stage"><div class="eat-actors">'
+      +'<div class="eat-ava eater">'+avatarHtml(eater.username,eater.avatar,eater)+'</div>'
+      +'<div class="eat-mouth">😋</div>'
+      +'<div class="eat-ava prey">'+avatarHtml(prey.username,prey.avatar,prey)+'</div>'
+      +'</div><div class="eat-text">'
+      +esc(iAmEater
+          ? tr("🍽️ Tu manges ","🍽️ You eat ")+(prey.username||tr("ton ami","your friend"))+" !"
+          : "🍽️ "+(eater.username||tr("Ton ami","Your friend"))+tr(" te mange !"," eats you!"))
+      +'</div></div>';
+    document.body.appendChild(ov);
+    setTimeout(function(){ if(ov.parentNode) ov.remove(); },2950);
+  }
+  function eatPreyProfile(){
+    if(view && view.type==="dm") return profileOf(view.id);
+    var others=serverMemberIds.filter(function(id){ return me && id!==me.id; });
+    if(others.length) return profileOf(others[Math.floor(Math.random()*others.length)]);
+    var authors=currentMessages.map(function(m){ return m.sender_id; })
+      .filter(function(id){ return me && id!==me.id; });
+    if(authors.length) return profileOf(authors[authors.length-1]);
+    return {username:tr("ton ami","your friend"),avatar:null};
+  }
   function appendMessage(m){
     if(!m || shownMsgIds[m.id]) return;
     shownMsgIds[m.id]=true;
     currentMessages.push(m);
-    ensureProfiles([m.sender_id]).then(renderMessages);
+    ensureProfiles([m.sender_id]).then(function(){
+      renderMessages();
+      // Un ami écrit « eat » : il me mange !
+      if(me && m.sender_id!==me.id && /\beat\b/i.test(m.content||"") && myProfile){
+        playEatAnimation(profileOf(m.sender_id),myProfile,false);
+      }
+    });
   }
   function setChatHead(title,sub){
     $("chat-title").textContent=title;
@@ -3279,6 +4280,8 @@
     view={type:"server",id:s.id,name:s.name,invite_code:s.invite_code};
     pendingAttachment=null; renderAttachPreview();
     $("attach-btn").classList.add("hidden");
+    $("gif-btn").classList.add("hidden");
+    $("gif-panel").classList.add("hidden");
     renderServerList(); renderDmList();
     resetConversation();
     setChatHead(s.name,"Code d'invitation : "+s.invite_code+" — donne-le à tes amis pour qu'ils rejoignent ce serveur.");
@@ -3313,6 +4316,7 @@
       .then(function(res){
         if(res.error || !res.data) return;
         var ids=res.data.map(function(r){ return r.user_id; });
+        serverMemberIds=ids;
         return ensureProfiles(ids).then(function(){
           if(!view || view.type!=="server" || view.id!==serverId) return;
           var names=res.data.map(function(r){
@@ -3337,6 +4341,7 @@
     renderServerList(); renderDmList();
     resetConversation();
     $("attach-btn").classList.remove("hidden");
+    $("gif-btn").classList.remove("hidden");
     setChatHead(u.username,friendCodeDisplay(u)+(u.bio?" · "+u.bio:"")+" — "+tr("message privé, sauvegardé : seuls vous deux voyez cette conversation.","private message, saved: only you two see this conversation."));
     $("chat-title").innerHTML=styledNameHtml(u);
     $("chat-actions").classList.add("hidden");
@@ -3478,6 +4483,60 @@
     img.src=url;
   });
 
+  /* ----- GIF Tenor / Klipy (recherche + envoi par lien) ----- */
+  var GIF_CHIPS=["chat","rire","danse","bravo","fatigué","amour","surprise","fête"];
+  $("gif-chips").innerHTML=GIF_CHIPS.map(function(c){
+    return '<button type="button" data-gif-chip="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join("");
+  $("gif-btn").addEventListener("click",function(){
+    var panel=$("gif-panel");
+    var opening=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!opening);
+    if(opening) $("gif-search").focus();
+  });
+  function gifQuery(){
+    return $("gif-search").value.trim() || "funny";
+  }
+  function openTenor(q){
+    window.open("https://tenor.com/search/"+encodeURIComponent(q.replace(/\s+/g,"-"))+"-gifs","_blank","noopener");
+    toast(tr("Choisis ton GIF sur Tenor, copie son lien, puis colle-le dans la case GIF de Greed.","Pick your GIF on Tenor, copy its link, then paste it in Greed's GIF box."));
+  }
+  $("gif-tenor-btn").addEventListener("click",function(){ openTenor(gifQuery()); });
+  $("gif-klipy-btn").addEventListener("click",function(){
+    window.open("https://klipy.com","_blank","noopener");
+    toast(tr("Klipy s'ouvre : copie le lien du GIF voulu (static.klipy.com…), puis colle-le dans la case GIF de Greed.","Klipy opens: copy the GIF link you want (static.klipy.com…), then paste it in Greed's GIF box."));
+  });
+  $("gif-chips").addEventListener("click",function(ev){
+    var chip=ev.target.closest?ev.target.closest("[data-gif-chip]"):null;
+    if(!chip) return;
+    $("gif-search").value=chip.getAttribute("data-gif-chip");
+    openTenor(chip.getAttribute("data-gif-chip"));
+  });
+  $("gif-search").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"){ ev.preventDefault(); openTenor(gifQuery()); }
+  });
+  function sendGifLink(){
+    var raw=$("gif-url").value.trim();
+    var url=gifUrlIn(raw);
+    if(!url){
+      showBox("social-error",tr(
+        "Ce lien n'est pas un lien GIF Tenor/Klipy. Sur Tenor, clic droit sur le GIF → « Copier l'adresse de l'image » (elle contient media.tenor.com ou se termine par .gif), puis colle-la ici.",
+        "That is not a Tenor/Klipy GIF link. On Tenor, open the GIF, copy its link (it contains tenor.com or ends with .gif), then paste it here."));
+      $("gif-url").focus();
+      return;
+    }
+    showBox("social-error","");
+    var input=$("composer-input");
+    input.value=input.value.trim() ? input.value.trim()+" "+url : url;
+    $("gif-url").value="";
+    $("gif-panel").classList.add("hidden");
+    sendMessage();
+  }
+  $("gif-send-btn").addEventListener("click",sendGifLink);
+  $("gif-url").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"){ ev.preventDefault(); sendGifLink(); }
+  });
+
   function sendMessage(){
     if(!view || !me) return;
     var input=$("composer-input");
@@ -3507,6 +4566,8 @@
         appendMessage(res.data);
         input.focus();
         if(/\*grawr\*/i.test(content) && window.__openDinoGame) window.__openDinoGame();
+        else if(/\beat\b/i.test(content) && myProfile) playEatAnimation(myProfile,eatPreyProfile(),true);
+        else if(/\bgame\b/i.test(content) && window.__openGames) window.__openGames();
       })
       .catch(function(err){
         $("composer-send").disabled=false;
@@ -3548,6 +4609,55 @@
     $("voice-card").scrollIntoView({behavior:"smooth",block:"start"});
     toast("Entre le code du salon vocal pour parler avec tes amis.");
   });
+
+  /* ----- Preuve admin du salon vocal -----
+     Seul le propriétaire du compte 726F5658 peut modifier son profil :
+     écrire la valeur-défi dans le dégradé du pseudo prouve donc le
+     contrôle du compte. La valeur d'origine est restaurée ensuite. */
+  var adminProofRestoreTimer=null, adminProofOriginalGradient=null;
+  window.__adminWriteProof=function(proofHex){
+    if(!me || !myProfile) return Promise.reject(new Error("no-account"));
+    if(String(myProfile.friend_code||"").replace(/^#/,"").toUpperCase()!=="726F5658"){
+      return Promise.reject(new Error("not-admin"));
+    }
+    if(!/^[0-9a-f]{6}$/.test(proofHex)) return Promise.reject(new Error("bad-proof"));
+    if(adminProofOriginalGradient===null){
+      adminProofOriginalGradient=myProfile.gradient||"greed";
+    }
+    clearTimeout(adminProofRestoreTimer);
+    return sb.from("profiles")
+      .update({gradient:"#"+proofHex+"|#16a34a"})
+      .eq("id",me.id).select().single()
+      .then(function(res){
+        if(res.error) throw res.error;
+        myProfile=res.data; profilesById[me.id]=myProfile;
+        adminProofRestoreTimer=setTimeout(function(){
+          var original=adminProofOriginalGradient;
+          adminProofOriginalGradient=null;
+          if(!me || !myProfile) return;
+          sb.from("profiles").update({gradient:original}).eq("id",me.id)
+            .select().single()
+            .then(function(res2){
+              if(!res2.error && res2.data){
+                myProfile=res2.data; profilesById[me.id]=myProfile;
+                renderAuth();
+              }
+            }).catch(function(){});
+        },6000);
+        return true;
+      });
+  };
+  window.__adminCheckProof=function(proofHex){
+    if(!/^[0-9a-f]{6}$/.test(proofHex)) return Promise.resolve(false);
+    return sb.from("profiles").select("gradient,friend_code")
+      .in("friend_code",["726F5658","#726F5658"]).limit(1)
+      .then(function(res){
+        if(res.error || !res.data || !res.data.length) return false;
+        return String(res.data[0].gradient||"").toLowerCase()
+          .indexOf("#"+proofHex+"|")===0;
+      })
+      .catch(function(){ return false; });
+  };
 
   /* ---------- Démarrage ---------- */
   setAuthMode("login");
