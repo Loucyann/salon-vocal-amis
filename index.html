@@ -561,6 +561,85 @@
   .notif-dot.on{display:inline-block}
   .toast.notif{cursor:pointer;pointer-events:auto;font-weight:750}
 
+  /* --- Téléphone : Greed moins compact, plus aéré (PC inchangé) --- */
+  @media(max-width:759px){
+    html{font-size:17px}
+    main{padding:26px 16px 56px}
+    .greed-head{padding:32px 22px 26px;margin-bottom:24px;border-radius:28px}
+    .greed-head .lede{margin:14px 0 20px;font-size:1.08rem;line-height:1.6}
+    .head-actions{gap:12px}
+    .head-actions .ghost-btn{flex:1 1 42%;min-height:56px}
+    .greed-search{margin-top:18px}
+    .card{padding:26px 20px;border-radius:26px}
+    .stack{gap:24px;margin-bottom:24px}
+    .section-title{font-size:1.42rem;margin-bottom:6px}
+    .section-sub{font-size:1.02rem;line-height:1.55;margin-bottom:20px}
+    .side-title{font-size:.98rem;margin-bottom:12px}
+    .side-block{margin-bottom:24px}
+    .settings-grid{gap:18px}
+    label.field{margin-bottom:22px}
+    label.field span{margin-bottom:9px}
+    input[type="text"],input[type="tel"],input[type="email"],input[type="password"],
+    textarea,select,input[type="color"]{min-height:58px;padding:15px 16px;border-radius:16px}
+    input[type="range"]{min-height:44px}
+    .tabs{gap:8px;padding:8px;margin-bottom:24px;border-radius:18px}
+    .tabs button{min-height:56px;font-size:1.02rem;padding:14px 8px}
+    .big-btn{min-height:66px;font-size:1.18rem;padding:18px;border-radius:18px}
+    .ghost-btn{min-height:54px;padding:14px 18px;border-radius:16px}
+    .send-btn{min-height:58px;padding:14px 22px;border-radius:16px}
+    .mini-btn{min-height:48px;padding:11px 14px}
+    .link-btn{min-height:44px;padding:10px 6px}
+    .alert{padding:18px;margin-bottom:22px;line-height:1.6}
+    .alert .row{gap:12px;margin-top:14px}
+    .alert .row .ghost-btn{flex:1 1 auto}
+    .profile-row{gap:18px;margin-bottom:22px}
+    .steps{gap:14px;margin-top:24px}
+    .step{padding:18px;font-size:1rem;line-height:1.55}
+    .pick-list{gap:10px;max-height:340px}
+    .pick{min-height:60px;padding:12px 14px;gap:13px;border-radius:16px}
+    .pick .avatar,.pick .server-ico{width:44px;height:44px}
+    .request-row{padding:14px;gap:12px;margin-bottom:12px;border-radius:16px}
+    .request-row .avatar{width:44px;height:44px}
+    .fav-row,.quick-manage-row{padding:14px;gap:12px;margin-bottom:12px}
+    .chat-pane{min-height:460px}
+    .chat-head{padding-bottom:16px;margin-bottom:16px}
+    .chat-head .row{gap:10px;margin-top:12px}
+    .messages{gap:18px;padding-bottom:16px}
+    .msg{gap:13px}
+    .msg .avatar{width:44px;height:44px}
+    .msg-text{line-height:1.6}
+    .composer{gap:12px;padding-top:16px}
+    .composer textarea{min-height:58px}
+    .me-row{gap:18px}
+    .me-actions{gap:10px}
+    .inline-form{gap:12px}
+    .music-row{gap:12px}
+    .music-actions{gap:10px;margin-top:14px}
+    .grid{gap:14px;margin-bottom:22px}
+    .tile{padding:24px 12px 20px;min-height:188px;gap:10px;border-radius:22px}
+    .tile .avatar{width:84px;height:84px}
+    .controls{gap:12px;padding:16px;border-radius:26px;
+      bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .ctl{width:calc(50% - 6px);max-width:150px;min-height:88px;font-size:1rem;border-radius:20px}
+    .call-top{gap:14px;margin-bottom:20px}
+    .hint{margin-top:18px;line-height:1.6}
+    .quick-card,.confirm-card,.game-card,.dino-card{padding:24px 20px}
+    .games-menu{gap:12px}
+    .games-menu button{min-height:72px;padding:18px 12px}
+    /* Barres du bas plus grandes, toujours utilisables */
+    .quick-link,#quick-star{width:50px;height:50px;border-radius:16px}
+    .quick-link img{width:32px;height:32px}
+    #quick-links{padding:12px;gap:12px;
+      padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #quick-list{gap:12px}
+    body{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .call-bar{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      padding:12px;gap:10px;border-radius:24px}
+    .call-bar button{min-height:52px;padding:11px 13px;font-size:.92rem;border-radius:15px}
+    body.in-call{padding-bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .toast{bottom:calc(244px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:14px 22px}
+  }
+
   @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -631,6 +710,26 @@
           <p class="empty-note" id="notif-status" style="margin-top:8px"></p>
         </div>
       </div>
+      <h3 class="side-title" style="margin-top:20px" id="sound-title">🔊 Sons</h3>
+      <p class="section-sub" id="sound-sub">Un petit bruit, comme sur Discord, quand tu reçois une notification, quand quelqu'un rejoint l'appel ou quand il le quitte — même quand Greed est en arrière-plan.</p>
+      <div class="settings-grid">
+        <label class="field" style="margin-bottom:0">
+          <span id="sound-label">Sons de Greed</span>
+          <select id="sound-select">
+            <option value="on">Activés</option>
+            <option value="off">Coupés</option>
+          </select>
+        </label>
+        <div class="field" style="margin-bottom:0">
+          <span id="sound-volume-label" style="display:block;font-weight:700;margin-bottom:7px">Volume des sons</span>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="range" id="sound-volume" min="0" max="100" step="1" value="70" aria-label="Volume des sons" style="flex:1 1 auto" />
+            <span id="sound-volume-val" style="font-weight:900;color:var(--ring);min-width:48px;text-align:right">70%</span>
+          </div>
+          <button type="button" class="ghost-btn" id="sound-test-btn" style="margin-top:8px">🔔 Tester le son</button>
+        </div>
+      </div>
+      <p class="hint" id="bg-hint" style="text-align:left">📞 En arrière-plan : l'appel continue quand tu changes d'onglet ou d'application, et Greed te prévient avant de fermer la page pendant un appel. Si tu fermes quand même, l'appel se termine — mais à la réouverture, Greed te proposera d'y revenir en un clic.</p>
     </div>
 
     <div class="stack">
@@ -958,6 +1057,13 @@
     <div class="card" id="voice-card">
       <h2 class="section-title" id="voice-title">Salon vocal</h2>
       <p class="section-sub">Jusqu'à 5 personnes, avec partage d'écran. Seuls ceux qui ont le lien de cette page <strong>et</strong> le code du salon peuvent entrer — compte ou invité, tout le monde peut venir.</p>
+      <div class="alert success hidden" id="rejoin-banner" role="status">
+        <span id="rejoin-text">Tu étais en appel tout à l'heure.</span>
+        <div class="row">
+          <button type="button" class="ghost-btn" id="rejoin-btn">📞 Revenir dans l'appel</button>
+          <button type="button" class="ghost-btn" id="rejoin-dismiss">Non merci</button>
+        </div>
+      </div>
       <div class="tabs" role="tablist" aria-label="Créer ou rejoindre un salon">
         <button type="button" id="tab-create" role="tab" aria-selected="true">Créer le salon</button>
         <button type="button" id="tab-join" role="tab" aria-selected="false">Rejoindre</button>
@@ -1240,6 +1346,43 @@
   var pendingData = {};          // slot -> timestamp de tentative
   var discoveryTimer = null, speakTimer = null, audioCtx = null, localAnalyser = null;
   var toastTimer = null;
+  // Arrière-plan : minuteur « worker » non ralenti par le navigateur,
+  // départs annoncés avec un petit délai (reconnexion = pas de bruit),
+  // verrou d'écran et retour en un clic après fermeture de la page.
+  var keepaliveWorker = null, wakeLock = null, lastAutoRejoin = 0;
+  var pendingLeave = {};         // slot -> {name, timer}
+  var CALL_STATE_KEY = "greed-call-state";
+  function playSound(kind){
+    if(deafened) return; // en sourdine, on n'entend rien, comme sur Discord
+    if(window.__greedPlaySound) window.__greedPlaySound(kind);
+  }
+  function announceJoin(name){
+    toast(name+" a rejoint l'appel");
+    playSound("join");
+  }
+  function announceLeave(name){
+    toast(name+" a quitté l'appel");
+    playSound("leave");
+  }
+  function scheduleLeaveAnnounce(slot,name){
+    cancelLeaveAnnounce(slot);
+    pendingLeave[slot]={name:name,timer:setTimeout(function(){
+      delete pendingLeave[slot];
+      if(inCall) announceLeave(name);
+    },4000)};
+  }
+  function cancelLeaveAnnounce(slot){
+    if(pendingLeave[slot]){ clearTimeout(pendingLeave[slot].timer); delete pendingLeave[slot]; return true; }
+    return false;
+  }
+  function saveCallState(){
+    try{
+      localStorage.setItem(CALL_STATE_KEY,JSON.stringify({pseudo:myPseudo,code:myCode,at:Date.now()}));
+    }catch(e){}
+  }
+  function clearCallState(){
+    try{ localStorage.removeItem(CALL_STATE_KEY); }catch(e){}
+  }
 
   var ICONS = {
     mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
@@ -1542,9 +1685,20 @@
         try{ peer.reconnect(); }catch(e){}
       }
     });
+    peer.on("open",function(){
+      // Reconnexion réussie (souvent après un passage en arrière-plan) :
+      // on relance tout de suite la recherche des amis.
+      if(inCall){ callAlert(hasMic ? "" : "Tu es entré sans micro : tu entends tes amis, mais ils ne t'entendent pas."); discover(); }
+    });
     peer.on("error",function(err){
       if(!err) return;
       if(err.type==="peer-unavailable") return; // place libre : normal pendant la recherche d'amis
+      if(err.type==="unavailable-id" && inCall){
+        // Notre place a été reprise pendant une coupure : on revient
+        // automatiquement dans l'appel, à une autre place libre.
+        autoRejoin();
+        return;
+      }
       if(err.type==="network"||err.type==="server-error"||err.type==="socket-error"){
         if(inCall) callAlert("La connexion a un souci. Vérifie ton internet : l'appel reprendra tout seul si ça revient.");
       }
@@ -1584,6 +1738,111 @@
     discover();
     discoveryTimer=setInterval(discover,3000);
     speakTimer=setInterval(updateSpeaking,140);
+    // Arrière-plan : état sauvegardé (retour en un clic si la page est
+    // fermée), minuteur non ralenti, écran gardé éveillé pendant
+    // l'appel et contrôles média du téléphone.
+    saveCallState();
+    $("rejoin-banner").classList.add("hidden");
+    startKeepalive();
+    requestWakeLock();
+    updateMediaSession();
+    playSound("join");
+  }
+
+  /* ---------- Arrière-plan : garder l'appel vivant ----------
+     Les minuteurs d'une page en arrière-plan sont ralentis par le
+     navigateur ; ceux d'un petit worker intégré continuent. Il
+     relance la recherche d'amis, la reconnexion et la lecture audio
+     même onglet caché ou autre application au premier plan. */
+  function startKeepalive(){
+    if(keepaliveWorker) return;
+    try{
+      var code="setInterval(function(){postMessage('tick');},2000);";
+      keepaliveWorker=new Worker(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
+      keepaliveWorker.onmessage=function(){ keepaliveTick(); };
+    }catch(e){ keepaliveWorker=null; }
+  }
+  function stopKeepalive(){
+    if(keepaliveWorker){ try{ keepaliveWorker.terminate(); }catch(e){} keepaliveWorker=null; }
+  }
+  function keepaliveTick(){
+    if(!inCall) return;
+    if(peer && !peer.destroyed && peer.disconnected){
+      try{ peer.reconnect(); }catch(e){}
+    }
+    discover();
+    if(audioCtx && audioCtx.state==="suspended" && !document.hidden){
+      try{ audioCtx.resume(); }catch(e){}
+    }
+    Object.keys(peers).forEach(function(k){
+      var a=peers[k].audio;
+      if(a && a.paused && a.srcObject && !deafened){
+        var p=a.play(); if(p&&p.catch)p.catch(function(){});
+      }
+    });
+  }
+  function requestWakeLock(){
+    if(!inCall || document.hidden) return;
+    if(navigator.wakeLock && navigator.wakeLock.request && !wakeLock){
+      navigator.wakeLock.request("screen").then(function(lock){
+        wakeLock=lock;
+        lock.addEventListener("release",function(){ wakeLock=null; });
+      }).catch(function(){ wakeLock=null; });
+    }
+  }
+  function releaseWakeLock(){
+    if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock=null; }
+  }
+  // Contrôles média du téléphone / de l'ordinateur pendant l'appel.
+  var mediaSessionCount = -1;
+  function updateMediaSession(){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      if(!inCall){
+        navigator.mediaSession.metadata=null;
+        navigator.mediaSession.playbackState="none";
+        mediaSessionCount=-1;
+        return;
+      }
+      var names=[myPseudo||"Toi"];
+      Object.keys(peers).forEach(function(k){ if(peers[k].known) names.push(peers[k].pseudo); });
+      if(names.length!==mediaSessionCount){
+        mediaSessionCount=names.length;
+        navigator.mediaSession.metadata=new MediaMetadata({
+          title:"Appel vocal Greed",
+          artist:names.join(", "),
+          album:"Greed"
+        });
+      }
+      navigator.mediaSession.playbackState=deafened ? "paused" : "playing";
+      navigator.mediaSession.setActionHandler("play",function(){
+        if(inCall && deafened) $("btn-deafen").click();
+      });
+      navigator.mediaSession.setActionHandler("pause",function(){
+        if(inCall && !deafened) $("btn-deafen").click();
+      });
+      navigator.mediaSession.setActionHandler("stop",function(){
+        if(inCall) leave();
+      });
+    }catch(e){}
+  }
+  // Retour automatique dans l'appel après une coupure (place reprise,
+  // connexion perdue en arrière-plan…) : une fois par 30 secondes au
+  // maximum, sinon on propose le retour en un clic.
+  function autoRejoin(){
+    var now=Date.now();
+    if(now-lastAutoRejoin<30000){
+      callAlert("La connexion a été perdue. Quitte puis reviens dans l'appel, ou recharge la page : Greed te proposera d'y revenir en un clic.");
+      return;
+    }
+    lastAutoRejoin=now;
+    var pseudo=myPseudo, code=myCode, noMic=!hasMic;
+    leave(null,true);
+    $("pseudo").value=pseudo;
+    $("code").value=code;
+    setMode("join");
+    toast("Connexion perdue, on te remet dans l'appel…");
+    start(noMic);
   }
 
   // La place au plus petit numéro appelle les places au-dessus d'elle :
@@ -1681,7 +1940,11 @@
       var first=!entry.known;
       entry.known=true;
       renderGrid();
-      if(first && inCall) toast(entry.pseudo+" a rejoint l'appel");
+      if(first && inCall){
+        // Si un départ était en attente pour cette place, c'était une
+        // simple reconnexion : pas de bruit d'arrivée.
+        if(!cancelLeaveAnnounce(slot)) announceJoin(entry.pseudo);
+      }
       if(claimsAdmin(entry) && entry.friendCode && !entry.verifiedAdmin) challengeAdmin(slot);
     } else if(data.type==="admin-challenge"){
       answerAdminChallenge(slot,String(data.challenge||""),String(data.who||""),String(data.code||""));
@@ -1702,8 +1965,9 @@
       }
     } else if(data.type==="bye"){
       var name=entry.pseudo;
-      dropPeer(slot,null,true);
-      if(name) toast(name+" a quitté l'appel");
+      cancelLeaveAnnounce(slot);
+      dropPeer(slot,null,true,true);
+      if(name && inCall) announceLeave(name);
     }
   }
 
@@ -1748,6 +2012,22 @@
       }
     });
     call.on("error",function(){});
+    // Coupure réseau (souvent en arrière-plan sur téléphone) : si la
+    // connexion audio tombe vraiment, on la relance toute seule.
+    if(call.peerConnection){
+      call.peerConnection.oniceconnectionstatechange=function(){
+        var st=call.peerConnection.iceConnectionState;
+        if(st==="failed"){
+          try{ call.close(); }catch(e){}
+        } else if(st==="disconnected"){
+          setTimeout(function(){
+            if(call.peerConnection && call.peerConnection.iceConnectionState==="disconnected"){
+              try{ call.close(); }catch(e){}
+            }
+          },6000);
+        }
+      };
+    }
   }
 
   /* ---------- Partage d'écran ----------
@@ -1925,10 +2205,11 @@
     }catch(e){}
   });
 
-  function dropPeer(slot,conn,force){
+  function dropPeer(slot,conn,force,quiet){
     var entry=peers[slot];
     if(!entry) return;
     if(conn && entry.conn && entry.conn!==conn && !force) return;
+    var wasKnown=entry.known, goneName=entry.pseudo;
     if(entry.call){ try{entry.call.close();}catch(e){} }
     if(entry.screenCallIn){ try{entry.screenCallIn.close();}catch(e){} }
     if(entry.screenCallOut){ try{entry.screenCallOut.close();}catch(e){} }
@@ -1940,6 +2221,12 @@
     delete pendingData[slot];
     renderStage();
     if(inCall) renderGrid();
+    if(wasKnown && inCall && !quiet && goneName){
+      // Départ sans annonce (page fermée, coupure…) : on attend
+      // quelques secondes au cas où ce serait une reconnexion.
+      scheduleLeaveAnnounce(slot,goneName);
+      discover();
+    }
   }
 
   /* ---------- Qui parle ? ---------- */
@@ -2179,6 +2466,7 @@
           ? "Le cercle vert montre qui parle. Touche « Écran » pour partager ton écran avec tes amis."
           : "Le cercle vert montre qui parle. Pour partager ton écran, ouvre cette page sur un ordinateur ; ici, tu peux regarder celui d'un ami.")
       : "Envoie le lien de cette page et le code à tes amis pour qu'ils te rejoignent. Si tu rejoins un salon déjà ouvert, laisse quelques secondes à la connexion.";
+    updateMediaSession();
   }
 
   /* ---------- Boutons de l'appel ---------- */
@@ -2267,13 +2555,16 @@
   }
   $("bar-browse").addEventListener("click",browseGreed);
   $("browse-greed-btn").addEventListener("click",browseGreed);
-  function leave(kickedMsg){
+  function leave(kickedMsg,silent){
     if(!inCall) return;
     broadcast({type:"bye"});
     stopSharing(true);
     inCall=false;
     clearInterval(discoveryTimer); clearInterval(speakTimer);
-    Object.keys(peers).forEach(function(k){ dropPeer(Number(k),null,true); });
+    stopKeepalive();
+    releaseWakeLock();
+    Object.keys(pendingLeave).forEach(function(k){ cancelLeaveAnnounce(Number(k)); });
+    Object.keys(peers).forEach(function(k){ dropPeer(Number(k),null,true,true); });
     peers={}; pendingData={};
     if(peer){ try{peer.destroy();}catch(e){} peer=null; }
     stopLocalStream();
@@ -2283,6 +2574,10 @@
     homeEl.classList.remove("hidden");
     $("call-bar").classList.add("hidden");
     document.body.classList.remove("in-call");
+    updateMediaSession();
+    if(silent) return; // reconnexion automatique en cours
+    clearCallState();
+    playSound("leave");
     if(typeof kickedMsg==="string" && kickedMsg){
       showError(kickedMsg);
       toast(kickedMsg);
@@ -2294,8 +2589,77 @@
   function stopLocalStream(){
     if(localStream){ localStream.getTracks().forEach(function(t){t.stop();}); localStream=null; }
   }
-  window.addEventListener("beforeunload",function(){
-    if(inCall) broadcast({type:"bye"});
+  // Fermeture pendant un appel : on prévient d'abord, pour ne pas
+  // quitter par accident. Le « bye » ne part que si la page se ferme
+  // vraiment (pagehide), pas si l'utilisateur annule.
+  window.addEventListener("beforeunload",function(ev){
+    if(inCall){
+      saveCallState();
+      ev.preventDefault();
+      ev.returnValue="Tu es en appel vocal sur Greed : fermer la page te fera quitter l'appel.";
+      return ev.returnValue;
+    }
+  });
+  window.addEventListener("pagehide",function(){
+    if(inCall){
+      saveCallState();
+      broadcast({type:"bye"});
+    }
+  });
+  // Retour au premier plan / réseau retrouvé : on relance tout ce qui
+  // a pu s'endormir en arrière-plan.
+  function wakeUp(){
+    if(!inCall) return;
+    requestWakeLock();
+    if(peer && !peer.destroyed && peer.disconnected){
+      try{ peer.reconnect(); }catch(e){}
+    }
+    discover();
+    keepaliveTick();
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden) wakeUp();
+  });
+  window.addEventListener("online",wakeUp);
+  window.addEventListener("focus",wakeUp);
+  window.addEventListener("pageshow",function(ev){
+    if(ev.persisted && inCall){
+      // Page restaurée depuis le cache du navigateur : les connexions
+      // sont mortes, on propose le retour en un clic.
+      leave(null,true);
+      showRejoinBanner();
+    } else {
+      wakeUp();
+    }
+  });
+  // Retour en un clic : si la page a été fermée pendant un appel, on
+  // propose de revenir avec le même pseudo et le même code.
+  function showRejoinBanner(){
+    var state=null;
+    try{ state=JSON.parse(localStorage.getItem(CALL_STATE_KEY)||"null"); }catch(e){}
+    if(!state || !state.pseudo || !state.code) return;
+    if(Date.now()-(state.at||0)>2*60*60*1000){ clearCallState(); return; }
+    var en=window.__greedLang==="en";
+    $("rejoin-text").textContent=en
+      ? "You were in a voice call as "+state.pseudo+". Want to go back?"
+      : "Tu étais en appel vocal avec le pseudo "+state.pseudo+". Tu veux y revenir ?";
+    $("rejoin-btn").textContent=en?"📞 Back to the call":"📞 Revenir dans l'appel";
+    $("rejoin-dismiss").textContent=en?"No thanks":"Non merci";
+    $("rejoin-banner").classList.remove("hidden");
+  }
+  $("rejoin-btn").addEventListener("click",function(){
+    var state=null;
+    try{ state=JSON.parse(localStorage.getItem(CALL_STATE_KEY)||"null"); }catch(e){}
+    $("rejoin-banner").classList.add("hidden");
+    if(!state) return;
+    $("pseudo").value=String(state.pseudo||"").slice(0,20);
+    $("code").value=String(state.code||"");
+    setMode("join");
+    start(false);
+  });
+  $("rejoin-dismiss").addEventListener("click",function(){
+    clearCallState();
+    $("rejoin-banner").classList.add("hidden");
   });
   document.addEventListener("click",function(){
     if(audioCtx && audioCtx.state==="suspended") audioCtx.resume();
@@ -2360,6 +2724,7 @@
 
   setMode("create");
   updateControls();
+  showRejoinBanner();
 })();
 </script>
 <script src="https://w.soundcloud.com/player/api.js"></script>
@@ -2367,7 +2732,7 @@
 (function(){
   "use strict";
   var $=function(id){ return document.getElementById(id); };
-  var settings={lang:"fr",theme:"dark",accent:"#22c55e",bg:"#020805",notif:true};
+  var settings={lang:"fr",theme:"dark",accent:"#22c55e",bg:"#020805",notif:true,sound:true,soundVolume:70};
   try{
     var saved=JSON.parse(localStorage.getItem("greed-settings")||"null");
     if(saved && typeof saved==="object"){
@@ -2376,6 +2741,10 @@
       if(/^#[0-9a-f]{6}$/i.test(saved.accent||"")) settings.accent=saved.accent;
       if(/^#[0-9a-f]{6}$/i.test(saved.bg||"")) settings.bg=saved.bg;
       if(saved.notif===false) settings.notif=false;
+      if(saved.sound===false) settings.sound=false;
+      if(typeof saved.soundVolume==="number" && saved.soundVolume>=0 && saved.soundVolume<=100){
+        settings.soundVolume=Math.round(saved.soundVolume);
+      }
     }
   }catch(e){}
   window.__greedLang=settings.lang;
@@ -2440,6 +2809,12 @@
     ["#notif-label","Notifications dans Greed","Notifications in Greed"],
     ["#notif-browser-label","Notifications du navigateur","Browser notifications"],
     ["#notif-permission-btn","Activer les notifications du navigateur","Enable browser notifications"],
+    ["#sound-title","🔊 Sons","🔊 Sounds"],
+    ["#sound-sub","Un petit bruit, comme sur Discord, quand tu reçois une notification, quand quelqu'un rejoint l'appel ou quand il le quitte — même quand Greed est en arrière-plan.","A little sound, like on Discord, when you get a notification, when someone joins the call or leaves it — even when Greed is in the background."],
+    ["#sound-label","Sons de Greed","Greed sounds"],
+    ["#sound-volume-label","Volume des sons","Sound volume"],
+    ["#sound-test-btn","🔔 Tester le son","🔔 Test the sound"],
+    ["#bg-hint","📞 En arrière-plan : l'appel continue quand tu changes d'onglet ou d'application, et Greed te prévient avant de fermer la page pendant un appel. Si tu fermes quand même, l'appel se termine — mais à la réouverture, Greed te proposera d'y revenir en un clic.","📞 In the background: the call keeps going when you switch tab or app, and Greed warns you before closing the page during a call. If you close it anyway, the call ends — but when you reopen Greed, it will offer to bring you back in one tap."],
     ["#edit-server-btn","✏️ Modifier le profil du serveur","✏️ Edit server profile"]
   ];
   var I18N_HTML=[
@@ -2483,6 +2858,11 @@
     if(notifSel && notifSel.options.length>=2){
       notifSel.options[0].text=en?"On":"Activées";
       notifSel.options[1].text=en?"Off":"Coupées";
+    }
+    var soundSel=$("sound-select");
+    if(soundSel && soundSel.options.length>=2){
+      soundSel.options[0].text=en?"On":"Activés";
+      soundSel.options[1].text=en?"Off":"Coupés";
     }
     updateNotifStatus();
     updateDinoScore();
@@ -2547,6 +2927,93 @@
     updateNotifStatus();
   });
   updateNotifStatus();
+
+  /* ----- Sons façon Discord (synthétisés, aucun fichier) -----
+     Trois petits bruits différents : notification reçue, arrivée
+     dans l'appel (notes qui montent), départ (notes qui
+     descendent). Ils jouent aussi quand Greed est en arrière-plan,
+     tant que le navigateur laisse la page vivre. */
+  var soundCtx=null, lastSoundAt={};
+  function ensureSoundCtx(){
+    if(!soundCtx){
+      try{ soundCtx=new (window.AudioContext||window.webkitAudioContext)(); }
+      catch(e){ soundCtx=null; }
+    }
+    if(soundCtx && soundCtx.state==="suspended"){
+      try{ soundCtx.resume(); }catch(e){}
+    }
+    return soundCtx;
+  }
+  // Les navigateurs n'autorisent le son qu'après un geste : on
+  // prépare le contexte dès le premier toucher / clic / touche.
+  document.addEventListener("pointerdown",ensureSoundCtx);
+  document.addEventListener("keydown",ensureSoundCtx);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden) ensureSoundCtx();
+  });
+  function playTone(freq,start,dur,vol){
+    var osc=soundCtx.createOscillator(), gain=soundCtx.createGain();
+    osc.type="triangle";
+    osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(vol,start+0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+    osc.connect(gain); gain.connect(soundCtx.destination);
+    osc.start(start); osc.stop(start+dur+0.05);
+  }
+  window.__greedPlaySound=function(kind){
+    if(settings.sound===false) return;
+    var vol=(settings.soundVolume/100)*0.45;
+    if(vol<=0) return;
+    var now=Date.now();
+    if(lastSoundAt[kind] && now-lastSoundAt[kind]<300) return;
+    lastSoundAt[kind]=now;
+    if(!ensureSoundCtx()) return;
+    var t=soundCtx.currentTime+0.01;
+    if(kind==="join"){
+      playTone(523.25,t,0.16,vol);
+      playTone(659.25,t+0.08,0.16,vol);
+      playTone(783.99,t+0.16,0.24,vol);
+    } else if(kind==="leave"){
+      playTone(783.99,t,0.16,vol);
+      playTone(659.25,t+0.08,0.16,vol);
+      playTone(523.25,t+0.16,0.24,vol);
+    } else {
+      // Notification : deux notes douces qui montent, esprit Discord.
+      playTone(987.77,t,0.14,vol);
+      playTone(1318.51,t+0.09,0.22,vol);
+    }
+  };
+  $("sound-select").value=settings.sound===false?"off":"on";
+  $("sound-select").addEventListener("change",function(){
+    settings.sound=this.value!=="off"; save();
+    toast(settings.sound
+      ? (settings.lang==="en"?"Sounds on 🔊":"Sons activés 🔊")
+      : (settings.lang==="en"?"Sounds off 🔇":"Sons coupés 🔇"));
+    if(settings.sound) window.__greedPlaySound("notif");
+  });
+  function updateSoundVolumeLabel(){
+    $("sound-volume-val").textContent=settings.soundVolume+"%";
+  }
+  $("sound-volume").value=settings.soundVolume;
+  updateSoundVolumeLabel();
+  $("sound-volume").addEventListener("input",function(){
+    settings.soundVolume=Math.round(Number(this.value)||0);
+    updateSoundVolumeLabel(); save();
+  });
+  $("sound-volume").addEventListener("change",function(){
+    window.__greedPlaySound("notif");
+  });
+  $("sound-test-btn").addEventListener("click",function(){
+    ensureSoundCtx();
+    if(settings.sound===false){
+      toast(settings.lang==="en"?"Sounds are off: turn them on above to hear the test.":"Les sons sont coupés : active-les juste au-dessus pour entendre le test.");
+      return;
+    }
+    window.__greedPlaySound("notif");
+    setTimeout(function(){ window.__greedPlaySound("join"); },450);
+    setTimeout(function(){ window.__greedPlaySound("leave"); },1100);
+  });
 
   /* ----- Thèmes ----- */
   var CUSTOM_VARS=["--bg","--bg2","--card","--card2","--accent","--cyan","--ring","--line","--tile","--ink","--muted"];
@@ -4085,6 +4552,9 @@
   function notify(title,body){
     updateNotifBadges();
     if(!notifEnabled()) return;
+    // Petit bruit façon Discord, même page en arrière-plan
+    // (réglable dans les Paramètres, section Sons).
+    if(window.__greedPlaySound) window.__greedPlaySound("notif");
     toast(body?title+" — "+body:title);
     if("Notification" in window && Notification.permission==="granted" && document.hidden){
       try{
@@ -4098,6 +4568,47 @@
     if(m && m.attachment) return m.attachment_type==="gif"?"🎞 GIF":"🖼 Image";
     return "";
   }
+  // Arrière-plan : si un canal temps réel tombe (onglet endormi,
+  // réseau coupé…), on le rouvre tout seul quelques secondes plus
+  // tard pour continuer à recevoir MP et notifications.
+  function watchChannel(getCh,setCh,resubscribe){
+    return function(status){
+      if(status!=="CHANNEL_ERROR" && status!=="TIMED_OUT") return;
+      var ch=getCh();
+      setTimeout(function(){
+        if(!me || getCh()!==ch) return;
+        if(ch){ try{ sb.removeChannel(ch); }catch(e){} setCh(null); }
+        resubscribe();
+      },3000);
+    };
+  }
+  function reviveChannels(){
+    if(!me) return;
+    try{
+      if(sb.realtime && sb.realtime.isConnected && !sb.realtime.isConnected()){
+        sb.realtime.connect();
+      }
+    }catch(e){}
+    [[function(){return friendChannel;},function(v){friendChannel=v;},subscribeFriendships],
+     [function(){return serversChannel;},function(v){serversChannel=v;},subscribeServers],
+     [function(){return serverMsgChannel;},function(v){serverMsgChannel=v;},subscribeServerNotifications],
+     [function(){return dmChannel;},function(v){dmChannel=v;},subscribeDmNotifications]
+    ].forEach(function(row){
+      var ch=row[0]();
+      if(!ch){ row[2](); return; }
+      if(ch.state==="closed" || ch.state==="errored"){
+        try{ sb.removeChannel(ch); }catch(e){}
+        row[1](null);
+        row[2]();
+      }
+    });
+    // Rafraîchit aussi la session si elle a expiré en arrière-plan.
+    try{ sb.auth.getSession().catch(function(){}); }catch(e){}
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden) reviveChannels();
+  });
+  window.addEventListener("online",reviveChannels);
 
   /* ---------- Confirmation ---------- */
   var confirmResolve=null;
@@ -4445,7 +4956,10 @@
             }
           }).catch(function(){});
         })
-      .subscribe();
+      .subscribe(watchChannel(
+        function(){return friendChannel;},
+        function(v){friendChannel=v;},
+        subscribeFriendships));
   }
   function findProfileByCode(raw){
     var code=String(raw||"").trim().replace(/^#/,"").toUpperCase().replace(/\s+/g,"");
@@ -4590,7 +5104,10 @@
           renderServerList();
           if(view && view.type==="server" && view.id===s.id) renderServerHead(s);
         })
-      .subscribe();
+      .subscribe(watchChannel(
+        function(){return serversChannel;},
+        function(v){serversChannel=v;},
+        subscribeServers));
   }
   // Nouveau message dans un serveur dont je suis membre (hors serveur
   // ouvert) : badge de non-lus + notification.
@@ -4610,7 +5127,10 @@
             notify("💬 "+s.name,profileOf(m.sender_id).username+" : "+msgPreview(m));
           });
         })
-      .subscribe();
+      .subscribe(watchChannel(
+        function(){return serverMsgChannel;},
+        function(v){serverMsgChannel=v;},
+        subscribeServerNotifications));
   }
   function loadUnread(){
     return sb.from("direct_messages").select("sender_id")
@@ -5060,7 +5580,10 @@
             notify("💬 "+u.username,msgPreview(payload.new));
           });
         })
-      .subscribe();
+      .subscribe(watchChannel(
+        function(){return dmChannel;},
+        function(v){dmChannel=v;},
+        subscribeDmNotifications));
   }
 
   function renderAttachPreview(){
