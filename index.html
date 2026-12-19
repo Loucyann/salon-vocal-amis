@@ -97,6 +97,12 @@
   .ghost-btn svg{width:18px;height:18px}
   .alert{border-radius:14px;padding:14px 16px;line-height:1.5;margin:0 0 18px;font-size:.98rem}
   .alert.error{background:var(--bad-bg);color:var(--bad);font-weight:600}
+  .alert.success{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good);font-weight:700;border:2px solid color-mix(in srgb,var(--good) 45%,transparent)}
+  .alert .notice-close{float:right;background:none;border:0;color:inherit;font:inherit;font-weight:900;cursor:pointer;padding:2px 6px;min-height:32px}
+  .auth-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:92px}
+  .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;padding:8px 10px;min-height:40px;cursor:pointer}
   .alert.warn{background:var(--warn-bg);color:var(--warn-ink)}
   .alert .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .steps{display:grid;gap:10px;margin-top:20px}
@@ -285,6 +291,7 @@
     <div class="stack">
       <!-- Compte / profil -->
       <div class="card" id="auth-card">
+        <div id="account-notice" class="alert success hidden" role="status"></div>
         <div id="auth-loading">
           <h2 class="section-title">Ton compte</h2>
           <p class="section-sub">On vérifie si tu es déjà connecté…</p>
@@ -308,9 +315,16 @@
           </label>
           <label class="field">
             <span>Mot de passe <small id="password-help"></small></span>
-            <input type="password" id="auth-password" autocomplete="current-password" placeholder="••••••••" />
+            <span class="pw-wrap">
+              <input type="password" id="auth-password" autocomplete="current-password" placeholder="••••••••" />
+              <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Afficher le mot de passe">Afficher</button>
+            </span>
           </label>
           <button type="button" class="big-btn" id="auth-btn"><span id="auth-btn-label">Se connecter</span></button>
+          <div class="auth-links">
+            <button type="button" class="link-btn" id="forgot-btn">Mot de passe oublié ?</button>
+            <button type="button" class="link-btn" id="switch-mode-btn">Pas encore de compte ? Crée-en un</button>
+          </div>
           <div class="guest-note">
             <div><strong>Pas de compte ? Mode invité :</strong> descends jusqu'au salon vocal,
             choisis un pseudo et entre le code du salon. Les serveurs et les MP demandent un compte.</div>
@@ -318,15 +332,44 @@
         </div>
 
         <div id="auth-complete" class="hidden">
-          <h2 class="section-title">Presque fini !</h2>
-          <p class="section-sub">Choisis le pseudonyme de ton profil pour terminer la création de ton compte.</p>
+          <h2 class="section-title" id="complete-title">Presque fini !</h2>
+          <p class="section-sub" id="complete-sub">Ton compte existe bien. Il manque juste ton profil : choisis ton pseudonyme pour terminer.</p>
           <div id="complete-error" class="alert error hidden" role="alert"></div>
+          <div class="profile-row">
+            <div class="avatar-pick">
+              <div class="avatar" id="complete-avatar-preview" aria-hidden="true"><span>?</span></div>
+              <label for="complete-photo-input" title="Choisir une photo de profil" aria-label="Choisir une photo de profil">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </label>
+              <input type="file" id="complete-photo-input" accept="image/*" />
+            </div>
+            <div class="profile-help">
+              <strong>Ta photo de profil <small>(facultatif)</small></strong>
+              Tu pourras la changer plus tard dans « Modifier mon profil ».
+              <br /><button type="button" class="link-btn hidden" id="complete-photo-remove">Retirer la photo</button>
+            </div>
+          </div>
           <label class="field">
             <span>Ton pseudonyme <small>(2 à 24 caractères, il doit être unique)</small></span>
             <input type="text" id="complete-username" maxlength="24" autocomplete="username" placeholder="Ex. : Nova, Pixel, Capitaine…" />
           </label>
+          <label class="field">
+            <span>Bio <small>(quelques mots sur toi, facultatif)</small></span>
+            <textarea id="complete-bio" maxlength="160" placeholder="Ex. : Toujours partant pour une partie !"></textarea>
+          </label>
           <button type="button" class="big-btn" id="complete-btn"><span>Créer mon profil</span></button>
           <p class="hint"><button type="button" class="link-btn" id="complete-logout">Se déconnecter</button></p>
+        </div>
+
+        <div id="auth-recovery" class="hidden">
+          <h2 class="section-title">Nouveau mot de passe</h2>
+          <p class="section-sub">Choisis un nouveau mot de passe pour ton compte (6 caractères minimum).</p>
+          <div id="recovery-error" class="alert error hidden" role="alert"></div>
+          <label class="field">
+            <span>Nouveau mot de passe</span>
+            <input type="password" id="recovery-password" autocomplete="new-password" placeholder="••••••••" />
+          </label>
+          <button type="button" class="big-btn" id="recovery-btn"><span>Enregistrer le nouveau mot de passe</span></button>
         </div>
 
         <div id="auth-me" class="hidden">
@@ -1449,21 +1492,35 @@
   }
   function friendlyError(err){
     var m=(err && err.message) ? String(err.message) : "";
-    if(/invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect. Vérifie et réessaie.";
-    if(/user already registered|already been registered/i.test(m)) return "Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.";
-    if(/password/i.test(m) && /least|short|characters/i.test(m)) return "Ton mot de passe est trop court : 6 caractères minimum.";
-    if(/invalid email|unable to validate email/i.test(m)) return "Cette adresse e-mail ne semble pas valide.";
-    if(/duplicate|unique/i.test(m)) return "Ce pseudonyme est déjà pris. Choisis-en un autre.";
-    if(/fetch|network/i.test(m)) return "La connexion au service de comptes a échoué. Vérifie ton internet et réessaie.";
+    if(/invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect. Vérifie l'adresse et le mot de passe, puis réessaie — ou touche « Mot de passe oublié ? ».";
+    if(/email not confirmed|not confirmed/i.test(m)) return "Ton compte existe, mais l'e-mail n'est pas encore confirmé. Ouvre le lien de confirmation reçu par e-mail, puis connecte-toi.";
+    if(/user already registered|already been registered|already exists/i.test(m)) return "Un compte existe déjà avec cet e-mail.";
+    if(/password/i.test(m) && /least|short|characters|weak/i.test(m)) return "Ton mot de passe est trop court ou trop simple : 6 caractères minimum.";
+    if(/invalid email|unable to validate email|email address.*invalid/i.test(m)) return "Cette adresse e-mail ne semble pas valide. Vérifie-la (ex. : ton@email.fr).";
+    if(/duplicate username|profiles_username|username.*unique|unique.*username/i.test(m)) return "Ce pseudonyme est déjà pris par quelqu'un d'autre. Choisis-en un autre.";
+    if(/duplicate|unique|already exists/i.test(m)) return "Ce pseudonyme est déjà pris, ou ton profil existe déjà. Réessaie : si ton profil existe, il se chargera tout seul.";
+    if(/rate limit|too many|over_email_send_rate_limit/i.test(m)) return "Trop de tentatives d'un coup. Attends une minute, puis réessaie.";
+    if(/permission denied|row-level security|rls/i.test(m)) return "Le service de comptes a refusé l'opération (permissions). Réessaie dans un instant ; si ça continue, signale-le avec ce message : "+m;
+    if(/fetch|network|failed to fetch/i.test(m)) return "La connexion au service de comptes a échoué. Vérifie ton internet et réessaie.";
+    if(m) return "Quelque chose n'a pas marché : "+m;
     return "Quelque chose n'a pas marché. Réessaie dans un instant.";
   }
   function validUsername(u){ return /^[\p{L}\p{N}_.\- ]{2,24}$/u.test(u); }
+  function setNotice(msg){
+    var e=$("account-notice");
+    if(!msg){ e.classList.add("hidden"); e.innerHTML=""; return; }
+    e.innerHTML='<button type="button" class="notice-close" aria-label="Fermer ce message">✕</button>'+esc(msg);
+    e.classList.remove("hidden");
+    e.querySelector(".notice-close").addEventListener("click",function(){ setNotice(""); });
+  }
 
   if(typeof supabase==="undefined" || !supabase.createClient){
     $("auth-loading").innerHTML='<h2 class="section-title">Ton compte</h2><p class="section-sub">Le service de comptes n\'a pas pu se charger. Tu peux quand même entrer en invité dans le salon vocal ci-dessous, ou recharger la page.</p>';
     return;
   }
-  var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
 
   var authMode="login"; // "login" | "signup"
   var me=null;          // utilisateur auth
@@ -1476,7 +1533,9 @@
   var viewChannel=null, dmChannel=null;
   var shownMsgIds={};
   var draftAvatar=null; // photo en cours d'édition (data URL, "" ou null = inchangée)
-  var busy=false;
+  var completeAvatar=""; // photo choisie à la création du profil
+  var busy=false;       // une opération compte est en cours (évite les doubles traitements)
+  var recovering=false; // écran « nouveau mot de passe » affiché
 
   /* ---------- Onglets connexion / inscription ---------- */
   function setAuthMode(m){
@@ -1487,70 +1546,194 @@
     $("auth-btn-label").textContent=m==="signup"?"Créer mon compte":"Se connecter";
     $("password-help").textContent=m==="signup"?"(6 caractères minimum)":"";
     $("auth-password").setAttribute("autocomplete",m==="signup"?"new-password":"current-password");
+    $("forgot-btn").classList.toggle("hidden",m!=="login");
+    $("switch-mode-btn").textContent=m==="signup"?"Déjà un compte ? Connecte-toi":"Pas encore de compte ? Crée-en un";
     showBox("auth-error","");
   }
   $("tab-login").addEventListener("click",function(){ setAuthMode("login"); });
   $("tab-signup").addEventListener("click",function(){ setAuthMode("signup"); });
+  $("switch-mode-btn").addEventListener("click",function(){
+    setAuthMode(authMode==="signup"?"login":"signup");
+    $(authMode==="signup"?"auth-username":"auth-email").focus();
+  });
+  $("pw-toggle").addEventListener("click",function(){
+    var input=$("auth-password");
+    var show=input.type==="password";
+    input.type=show?"text":"password";
+    this.textContent=show?"Cacher":"Afficher";
+    this.setAttribute("aria-label",show?"Cacher le mot de passe":"Afficher le mot de passe");
+    input.focus();
+  });
 
   function setBusy(on,label){
     busy=on;
     $("auth-btn").disabled=on;
+    $("forgot-btn").disabled=on;
     if(label) $("auth-btn-label").textContent=label;
     else setAuthMode(authMode);
   }
 
+  /* ---------- Profil : charger ou créer, sans jamais bloquer ---------- */
+  function fetchMyProfile(){
+    return sb.from("profiles").select("*").eq("id",me.id).maybeSingle()
+      .then(function(res){
+        if(res.error) throw res.error;
+        return res.data||null;
+      });
+  }
+  function adoptProfile(profile){
+    myProfile=profile;
+    if(profile) profilesById[me.id]=profile;
+    renderAuth();
+  }
+  // Crée le profil s'il n'existe pas ; s'il existe déjà (double essai,
+  // compte créé lors d'une tentative précédente…), le charge sans erreur.
+  function ensureProfile(username,avatar,bio){
+    return fetchMyProfile().then(function(existing){
+      if(existing){ adoptProfile(existing); return existing; }
+      return sb.from("profiles")
+        .insert({id:me.id,username:username,avatar:avatar||null,bio:bio||""})
+        .select().single()
+        .then(function(res){
+          if(!res.error){ adoptProfile(res.data); return res.data; }
+          // Conflit : soit le profil vient d'être créé (on le recharge),
+          // soit le pseudo est pris par quelqu'un d'autre (vraie erreur).
+          return fetchMyProfile().then(function(again){
+            if(again){ adoptProfile(again); return again; }
+            throw res.error;
+          });
+        });
+    });
+  }
+  function finishEntry(notice){
+    renderAuth();
+    if(myProfile){
+      if(notice) setNotice(notice);
+      return loadSocial().catch(function(err){ showBox("social-error",friendlyError(err)); });
+    }
+    return Promise.resolve();
+  }
+  // Point d'entrée unique après inscription ou connexion réussie.
+  // opts : {username, isNew, existed} — username = pseudo saisi à l'inscription.
+  function afterAuth(user,opts){
+    opts=opts||{};
+    me=user;
+    return fetchMyProfile().then(function(existing){
+      if(existing){
+        adoptProfile(existing);
+        var msg = opts.existed
+          ? "Tu avais déjà un compte avec cet e-mail : te voilà connecté, "+existing.username+" !"
+          : (opts.isNew
+              ? "Ton compte est bien créé ! Bienvenue, "+existing.username+" !"
+              : (opts.quiet ? "" : "Tu es bien connecté ! Bienvenue, "+existing.username+" !"));
+        return finishEntry(msg);
+      }
+      var wanted=(opts.username||"").trim()
+        || ((user.user_metadata&&user.user_metadata.username)||"").trim();
+      if(wanted && validUsername(wanted)){
+        return ensureProfile(wanted,"","").then(function(profile){
+          var msg = opts.existed
+            ? "Ton compte existait déjà : ton profil est maintenant terminé. Bienvenue, "+profile.username+" !"
+            : "Ton compte est bien créé ! Bienvenue, "+profile.username+" !";
+          return finishEntry(msg);
+        }).catch(function(err){
+          // Pseudo pris ou autre souci : on propose l'écran de profil
+          // au lieu d'échouer — le compte, lui, existe bien.
+          myProfile=null;
+          renderAuth();
+          $("complete-username").value=wanted;
+          showBox("complete-error",friendlyError(err));
+          $("complete-username").focus();
+        });
+      }
+      // Compte sans profil : on demande le pseudo tout de suite.
+      myProfile=null;
+      renderAuth();
+      if(wanted) $("complete-username").value=wanted;
+      if(!opts.quiet) setNotice("Tu es bien connecté ! Il ne manque que ton profil : choisis ton pseudonyme ci-dessous.");
+      $("complete-username").focus();
+    });
+  }
+
+  /* ---------- Inscription / connexion ---------- */
+  function trySignIn(email,password){
+    return sb.auth.signInWithPassword({email:email,password:password})
+      .then(function(res){
+        if(res.error) throw res.error;
+        return res.data.user;
+      });
+  }
   $("auth-btn").addEventListener("click",function(){
     if(busy) return;
-    var email=$("auth-email").value.trim();
+    var email=$("auth-email").value.trim().toLowerCase();
     var password=$("auth-password").value;
     var username=$("auth-username").value.trim();
-    showBox("auth-error","");
+    showBox("auth-error",""); setNotice("");
     if(!email || email.indexOf("@")<1){ showBox("auth-error","Entre ton adresse e-mail."); $("auth-email").focus(); return; }
     if(!password){ showBox("auth-error","Entre ton mot de passe."); $("auth-password").focus(); return; }
+
     if(authMode==="signup"){
       if(!validUsername(username)){
         showBox("auth-error","Choisis un pseudonyme de 2 à 24 caractères (lettres, chiffres, tirets, points ou espaces).");
         $("auth-username").focus(); return;
       }
       if(password.length<6){ showBox("auth-error","Ton mot de passe est trop court : 6 caractères minimum."); $("auth-password").focus(); return; }
-      setBusy(true,"Création du compte…");
-      sb.from("profiles").select("id").eq("username",username).maybeSingle()
+      setBusy(true,"Création de ton compte…");
+      sb.auth.signUp({email:email,password:password,options:{data:{username:username}}})
         .then(function(res){
-          if(res.data) throw new Error("duplicate username");
-          return sb.auth.signUp({email:email,password:password});
-        })
-        .then(function(res){
-          if(res.error) throw res.error;
-          if(!res.data.session){
-            // Ne devrait pas arriver (confirmation e-mail désactivée), mais on reste honnête.
-            setBusy(false);
-            showBox("auth-error","Compte créé ! Vérifie ta boîte e-mail pour le confirmer, puis connecte-toi.");
-            setAuthMode("login");
-            return null;
+          if(res.error){
+            // Compte déjà créé lors d'un essai précédent : on connecte
+            // directement avec le mot de passe saisi et on termine le profil.
+            if(/already registered|already been registered|already exists/i.test(res.error.message||"")){
+              return trySignIn(email,password)
+                .then(function(user){ return afterAuth(user,{username:username,existed:true}); })
+                .catch(function(err2){
+                  setAuthMode("login");
+                  showBox("auth-error","Un compte existe déjà avec cet e-mail, mais ce mot de passe ne correspond pas. Connecte-toi avec le bon mot de passe, ou touche « Mot de passe oublié ? ».");
+                  $("auth-password").focus();
+                });
+            }
+            throw res.error;
           }
-          me=res.data.session.user;
-          return createProfile(username);
-        })
-        .then(function(){
-          setBusy(false);
-          if(me && myProfile) toast("Bienvenue, "+myProfile.username+" ! Ton compte est prêt.");
-        })
-        .catch(function(err){
-          setBusy(false);
-          showBox("auth-error",friendlyError(err));
-        });
-    } else {
-      setBusy(true,"Connexion…");
-      sb.auth.signInWithPassword({email:email,password:password})
-        .then(function(res){
-          if(res.error) throw res.error;
-          me=res.data.user;
-          return loadProfile();
+          if(res.data.session && res.data.session.user){
+            return afterAuth(res.data.session.user,{username:username,isNew:true});
+          }
+          // Pas de session : confirmation e-mail demandée, ou compte déjà
+          // existant renvoyé sans session. On tente la connexion directe.
+          return trySignIn(email,password)
+            .then(function(user){ return afterAuth(user,{username:username,existed:true}); })
+            .catch(function(){
+              setAuthMode("login");
+              setNotice("Ton compte est bien créé ! Vérifie ta boîte e-mail pour le confirmer, puis connecte-toi ici.");
+            });
         })
         .then(function(){ setBusy(false); })
         .catch(function(err){
           setBusy(false);
-          showBox("auth-error",friendlyError(err));
+          if(me && !myProfile){
+            // Connecté mais profil illisible : on montre l'écran profil
+            // avec la vraie cause plutôt que de rester bloqué.
+            renderAuth();
+            showBox("complete-error",friendlyError(err));
+          } else {
+            showBox("auth-error",friendlyError(err));
+          }
+        });
+    } else {
+      setBusy(true,"Connexion…");
+      trySignIn(email,password)
+        .then(function(user){ return afterAuth(user,{}); })
+        .then(function(){ setBusy(false); })
+        .catch(function(err){
+          setBusy(false);
+          if(me && !myProfile){
+            // Connecté mais profil illisible : on montre l'écran profil
+            // avec la vraie cause plutôt que de rester bloqué.
+            renderAuth();
+            showBox("complete-error",friendlyError(err));
+          } else {
+            showBox("auth-error",friendlyError(err));
+          }
         });
     }
   });
@@ -1560,68 +1743,131 @@
     });
   });
 
-  function createProfile(username){
-    return sb.from("profiles").insert({id:me.id,username:username,avatar:null,bio:""})
-      .select().single()
+  /* ---------- Mot de passe oublié ---------- */
+  $("forgot-btn").addEventListener("click",function(){
+    if(busy) return;
+    var email=$("auth-email").value.trim().toLowerCase();
+    showBox("auth-error",""); setNotice("");
+    if(!email || email.indexOf("@")<1){
+      showBox("auth-error","Entre d'abord ton adresse e-mail ci-dessus, puis touche « Mot de passe oublié ? ».");
+      $("auth-email").focus(); return;
+    }
+    setBusy(true,"Envoi de l'e-mail…");
+    sb.auth.resetPasswordForEmail(email)
       .then(function(res){
+        setBusy(false);
         if(res.error) throw res.error;
-        myProfile=res.data;
-        profilesById[me.id]=myProfile;
-        renderAuth();
-        return loadSocial();
+        setNotice("E-mail envoyé à "+email+" ! Ouvre le lien reçu pour choisir un nouveau mot de passe (regarde aussi dans les spams).");
+      })
+      .catch(function(err){
+        setBusy(false);
+        showBox("auth-error",friendlyError(err));
       });
-  }
+  });
+  $("recovery-btn").addEventListener("click",function(){
+    var password=$("recovery-password").value;
+    showBox("recovery-error","");
+    if(password.length<6){ showBox("recovery-error","Ton nouveau mot de passe est trop court : 6 caractères minimum."); $("recovery-password").focus(); return; }
+    $("recovery-btn").disabled=true;
+    sb.auth.updateUser({password:password})
+      .then(function(res){
+        $("recovery-btn").disabled=false;
+        if(res.error) throw res.error;
+        recovering=false;
+        $("recovery-password").value="";
+        return afterAuth(res.data.user,{}).then(function(){
+          setNotice("Ton nouveau mot de passe est bien enregistré, et tu es connecté !");
+        });
+      })
+      .catch(function(err){
+        $("recovery-btn").disabled=false;
+        showBox("recovery-error",friendlyError(err));
+      });
+  });
 
+  /* ---------- Terminer le profil (compte sans profil) ---------- */
+  function renderCompleteAvatar(){
+    var box=$("complete-avatar-preview");
+    if(completeAvatar) box.innerHTML='<img alt="" src="'+esc(completeAvatar)+'" />';
+    else box.innerHTML="<span>"+esc(initialOf($("complete-username").value))+"</span>";
+    $("complete-photo-remove").classList.toggle("hidden",!completeAvatar);
+  }
+  $("complete-username").addEventListener("input",function(){ if(!completeAvatar) renderCompleteAvatar(); });
+  $("complete-photo-input").addEventListener("change",function(){
+    var file=this.files && this.files[0];
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ showBox("complete-error","Ce fichier n'est pas une image. Choisis une photo."); return; }
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      var size=256,canvas=document.createElement("canvas");
+      canvas.width=size; canvas.height=size;
+      var ctx=canvas.getContext("2d");
+      var side=Math.min(img.naturalWidth,img.naturalHeight);
+      ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
+      URL.revokeObjectURL(url);
+      completeAvatar=canvas.toDataURL("image/jpeg",0.82);
+      renderCompleteAvatar();
+      showBox("complete-error","");
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); showBox("complete-error","Impossible de lire cette photo. Essaie-en une autre."); };
+    img.src=url;
+  });
+  $("complete-photo-remove").addEventListener("click",function(){
+    completeAvatar=""; $("complete-photo-input").value="";
+    renderCompleteAvatar();
+  });
   $("complete-btn").addEventListener("click",function(){
+    if(!me || busy) return;
     var username=$("complete-username").value.trim();
+    var bio=$("complete-bio").value.trim().slice(0,160);
     showBox("complete-error","");
     if(!validUsername(username)){
       showBox("complete-error","Choisis un pseudonyme de 2 à 24 caractères (lettres, chiffres, tirets, points ou espaces).");
-      return;
+      $("complete-username").focus(); return;
     }
+    busy=true;
     $("complete-btn").disabled=true;
-    createProfile(username)
-      .then(function(){ $("complete-btn").disabled=false; toast("Profil créé, bienvenue "+username+" !"); })
+    $("complete-btn").querySelector("span").textContent="Création de ton profil…";
+    ensureProfile(username,completeAvatar,bio)
+      .then(function(profile){
+        return finishEntry("Ton compte est bien créé ! Bienvenue, "+profile.username+" !");
+      })
       .catch(function(err){
-        $("complete-btn").disabled=false;
         showBox("complete-error",friendlyError(err));
+        $("complete-username").focus();
+      })
+      .then(function(){
+        busy=false;
+        $("complete-btn").disabled=false;
+        $("complete-btn").querySelector("span").textContent="Créer mon profil";
       });
   });
 
   function logout(){
-    sb.auth.signOut().then(function(){ onSignedOut(); });
+    setNotice("");
+    sb.auth.signOut().then(function(){ onSignedOut(); },function(){ onSignedOut(); });
   }
   $("logout-btn").addEventListener("click",logout);
   $("complete-logout").addEventListener("click",logout);
 
   function onSignedOut(){
-    me=null; myProfile=null; servers=[]; users=[]; unread={}; view=null;
+    me=null; myProfile=null; servers=[]; users=[]; unread={}; view=null; recovering=false;
     if(viewChannel){ sb.removeChannel(viewChannel); viewChannel=null; }
     if(dmChannel){ sb.removeChannel(dmChannel); dmChannel=null; }
+    $("auth-password").value="";
+    setAuthMode("login");
     renderAuth();
     toast("Tu es déconnecté. Tu peux toujours entrer en invité dans le salon vocal.");
   }
 
-  function loadProfile(){
-    if(!me) return Promise.resolve();
-    return sb.from("profiles").select("*").eq("id",me.id).maybeSingle()
-      .then(function(res){
-        if(res.error) throw res.error;
-        // Pendant l'inscription, le profil peut venir d'être créé entre-temps.
-        if(!res.data && myProfile && me && myProfile.id===me.id){ renderAuth(); return; }
-        myProfile=res.data||null;
-        if(myProfile) profilesById[me.id]=myProfile;
-        renderAuth();
-        if(myProfile) return loadSocial();
-      });
-  }
-
   function renderAuth(){
     $("auth-loading").classList.add("hidden");
-    $("auth-forms").classList.toggle("hidden",!!me);
-    $("auth-complete").classList.toggle("hidden",!(me && !myProfile));
-    $("auth-me").classList.toggle("hidden",!(me && myProfile));
-    $("social-card").classList.toggle("hidden",!(me && myProfile));
+    $("auth-forms").classList.toggle("hidden",!!me || recovering);
+    $("auth-complete").classList.toggle("hidden",!(me && !myProfile && !recovering));
+    $("auth-recovery").classList.toggle("hidden",!recovering);
+    $("auth-me").classList.toggle("hidden",!(me && myProfile && !recovering));
+    $("social-card").classList.toggle("hidden",!(me && myProfile && !recovering));
     if(me && myProfile){
       $("me-avatar").outerHTML=avatarHtml(myProfile.username,myProfile.avatar).replace('class="avatar"','class="avatar" id="me-avatar"');
       $("me-name").textContent=myProfile.username;
@@ -2067,20 +2313,45 @@
 
   /* ---------- Démarrage ---------- */
   setAuthMode("login");
+  renderAuth();
+  $("auth-loading").classList.remove("hidden");
+  $("auth-forms").classList.add("hidden");
   sb.auth.getSession().then(function(res){
     var session=res.data && res.data.session;
     if(session && session.user){
-      me=session.user;
-      return loadProfile();
+      if(busy) return;
+      busy=true;
+      return afterAuth(session.user,{quiet:true})
+        .catch(function(err){
+          me=session.user; myProfile=null; renderAuth();
+          showBox("complete-error",friendlyError(err));
+        })
+        .then(function(){ busy=false; });
     }
     renderAuth();
   }).catch(function(){ renderAuth(); });
   sb.auth.onAuthStateChange(function(event,session){
+    if(event==="PASSWORD_RECOVERY"){
+      recovering=true;
+      if(session && session.user) me=session.user;
+      renderAuth();
+      setNotice("Choisis ton nouveau mot de passe ci-dessous.");
+      $("recovery-password").focus();
+      return;
+    }
     if(event==="SIGNED_OUT"){
       if(me) onSignedOut();
-    } else if(session && session.user && (!me || me.id!==session.user.id)){
-      me=session.user;
-      loadProfile().catch(function(){});
+      return;
+    }
+    // Pendant une inscription/connexion, afterAuth s'en occupe déjà :
+    // on ne traite ici que les sessions arrivées de l'extérieur
+    // (lien e-mail, autre onglet…).
+    if(busy) return;
+    if(session && session.user && (!me || me.id!==session.user.id)){
+      busy=true;
+      afterAuth(session.user,{quiet:true})
+        .catch(function(){})
+        .then(function(){ busy=false; });
     }
   });
 })();
