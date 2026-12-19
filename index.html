@@ -193,6 +193,75 @@
   .share-card:fullscreen{display:flex;flex-direction:column;background:#000}
   .share-card:fullscreen video{flex:1 1 auto;aspect-ratio:auto;min-height:0}
 
+  /* Comptes, serveurs, MP */
+  .section-title{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}
+  .section-sub{color:var(--muted);margin:0 0 16px;line-height:1.45;font-size:.96rem}
+  .stack{display:grid;gap:18px;margin-bottom:18px}
+  input[type="email"],input[type="password"],textarea{
+    width:100%;font:inherit;font-size:1.05rem;color:var(--ink);
+    background:var(--card2);border:2px solid var(--line);border-radius:14px;
+    padding:13px 15px;min-height:52px;outline:none;
+  }
+  textarea{min-height:76px;resize:vertical;line-height:1.45}
+  .tabs.three{grid-template-columns:repeat(3,1fr)}
+  .me-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .me-row .avatar{width:72px;height:72px;font-size:1.7rem}
+  .me-meta{flex:1 1 180px;min-width:0}
+  .me-name{font-size:1.3rem;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .me-bio{color:var(--muted);line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+  .me-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .edit-profile{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+  .inline-form,label.field span.inline-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0}
+  .inline-form input{flex:1 1 180px}
+  .inline-form .ghost-btn,.inline-form .send-btn{flex:0 0 auto}
+  .send-btn{
+    appearance:none;border:0;border-radius:14px;cursor:pointer;background:var(--accent);
+    color:var(--accent-ink);font:inherit;font-weight:800;padding:12px 20px;min-height:52px;
+  }
+  .send-btn:disabled{opacity:.55;cursor:wait}
+  .social-layout{display:grid;gap:16px}
+  @media(min-width:760px){.social-layout{grid-template-columns:264px minmax(0,1fr);align-items:start}}
+  .side-block{margin-bottom:18px}
+  .side-block:last-child{margin-bottom:0}
+  .side-title{font-weight:900;font-size:.92rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px}
+  .pick-list{display:grid;gap:6px;max-height:300px;overflow-y:auto;padding-right:2px}
+  .pick{
+    appearance:none;border:2px solid transparent;background:var(--card2);color:var(--ink);
+    border-radius:14px;font:inherit;font-weight:700;text-align:left;cursor:pointer;
+    padding:10px 12px;min-height:52px;display:flex;align-items:center;gap:11px;width:100%;
+  }
+  .pick[aria-current="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card2))}
+  .pick .avatar{width:38px;height:38px;font-size:1rem;border-width:2px;flex:0 0 auto}
+  .pick .pick-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pick .server-ico{
+    width:38px;height:38px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--cyan));color:#fff;font-weight:900;
+  }
+  .unread{
+    flex:0 0 auto;background:var(--bad);color:#fff;font-size:.75rem;font-weight:900;
+    border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px;
+  }
+  .empty-note{color:var(--muted);line-height:1.5;font-size:.95rem;margin:0}
+  .chat-pane{display:flex;flex-direction:column;min-height:420px}
+  .chat-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+  .chat-head .chat-title{font-size:1.15rem;font-weight:900;overflow-wrap:anywhere}
+  .chat-head .chat-sub{color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+  .chat-head .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .invite-code{font-weight:900;letter-spacing:.04em;color:var(--ink)}
+  .messages{flex:1 1 auto;overflow-y:auto;max-height:480px;display:flex;flex-direction:column;gap:14px;padding:4px 2px 12px}
+  .msg{display:flex;gap:11px;align-items:flex-start}
+  .msg .avatar{width:40px;height:40px;font-size:1rem;border-width:2px;flex:0 0 auto}
+  .msg-body{flex:1 1 auto;min-width:0}
+  .msg-meta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .msg-author{font-weight:900}
+  .msg-time{color:var(--muted);font-size:.8rem}
+  .msg-text{line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;margin-top:1px}
+  .msg.mine .msg-author{color:var(--accent)}
+  .composer{display:flex;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+  .composer textarea{flex:1 1 auto;min-height:52px;max-height:130px}
+  .members-line{color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+  .guest-note{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;line-height:1.5;color:var(--muted);margin-top:16px}
+  .guest-note strong{color:var(--ink)}
   .toast{
     position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:var(--ink);color:var(--bg);font-weight:700;border-radius:999px;
@@ -209,11 +278,157 @@
   <!-- Écran d'accueil -->
   <section id="home">
     <h1>Parle avec tes amis, <span class="neon">en vocal</span></h1>
-    <p class="lede">Un petit salon vocal rien que pour vous : jusqu'à <strong>5 personnes</strong>, sans compte,
-      avec <strong>partage d'écran</strong>.
-      Seuls ceux qui ont le lien de cette page <strong>et</strong> le code du salon peuvent entrer.</p>
+    <p class="lede">Crée ton <strong>compte avec mot de passe</strong> pour avoir ton profil, tes
+      <strong>serveurs</strong> et tes <strong>messages privés</strong> — ou entre en <strong>invité</strong>
+      juste pour le salon vocal (jusqu'à <strong>5 personnes</strong>, avec <strong>partage d'écran</strong>).</p>
 
-    <div class="card">
+    <div class="stack">
+      <!-- Compte / profil -->
+      <div class="card" id="auth-card">
+        <div id="auth-loading">
+          <h2 class="section-title">Ton compte</h2>
+          <p class="section-sub">On vérifie si tu es déjà connecté…</p>
+        </div>
+
+        <div id="auth-forms" class="hidden">
+          <h2 class="section-title">Ton compte</h2>
+          <p class="section-sub">Avec un compte, ton profil, tes serveurs et tes MP te suivent sur tous tes appareils.</p>
+          <div class="tabs" role="tablist" aria-label="Se connecter ou créer un compte">
+            <button type="button" id="tab-login" role="tab" aria-selected="true">Se connecter</button>
+            <button type="button" id="tab-signup" role="tab" aria-selected="false">Créer un compte</button>
+          </div>
+          <div id="auth-error" class="alert error hidden" role="alert"></div>
+          <label class="field hidden" id="signup-username-field">
+            <span>Ton pseudonyme <small>(2 à 24 caractères, il doit être unique)</small></span>
+            <input type="text" id="auth-username" maxlength="24" autocomplete="username" placeholder="Ex. : Nova, Pixel, Capitaine…" />
+          </label>
+          <label class="field">
+            <span>Adresse e-mail</span>
+            <input type="email" id="auth-email" autocomplete="email" placeholder="ton@email.fr" />
+          </label>
+          <label class="field">
+            <span>Mot de passe <small id="password-help"></small></span>
+            <input type="password" id="auth-password" autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <button type="button" class="big-btn" id="auth-btn"><span id="auth-btn-label">Se connecter</span></button>
+          <div class="guest-note">
+            <div><strong>Pas de compte ? Mode invité :</strong> descends jusqu'au salon vocal,
+            choisis un pseudo et entre le code du salon. Les serveurs et les MP demandent un compte.</div>
+          </div>
+        </div>
+
+        <div id="auth-complete" class="hidden">
+          <h2 class="section-title">Presque fini !</h2>
+          <p class="section-sub">Choisis le pseudonyme de ton profil pour terminer la création de ton compte.</p>
+          <div id="complete-error" class="alert error hidden" role="alert"></div>
+          <label class="field">
+            <span>Ton pseudonyme <small>(2 à 24 caractères, il doit être unique)</small></span>
+            <input type="text" id="complete-username" maxlength="24" autocomplete="username" placeholder="Ex. : Nova, Pixel, Capitaine…" />
+          </label>
+          <button type="button" class="big-btn" id="complete-btn"><span>Créer mon profil</span></button>
+          <p class="hint"><button type="button" class="link-btn" id="complete-logout">Se déconnecter</button></p>
+        </div>
+
+        <div id="auth-me" class="hidden">
+          <div class="me-row">
+            <div class="avatar" id="me-avatar" aria-hidden="true">?</div>
+            <div class="me-meta">
+              <div class="me-name" id="me-name">—</div>
+              <div class="me-bio" id="me-bio"></div>
+            </div>
+            <div class="me-actions">
+              <button type="button" class="ghost-btn" id="edit-profile-btn">Modifier mon profil</button>
+              <button type="button" class="ghost-btn" id="logout-btn">Se déconnecter</button>
+            </div>
+          </div>
+          <div class="edit-profile hidden" id="edit-profile">
+            <div id="profile-error" class="alert error hidden" role="alert"></div>
+            <div class="profile-row">
+              <div class="avatar-pick">
+                <div class="avatar" id="profile-avatar-preview" aria-hidden="true"><span>?</span></div>
+                <label for="profile-photo-input" title="Choisir une photo de profil" aria-label="Choisir une photo de profil">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </label>
+                <input type="file" id="profile-photo-input" accept="image/*" />
+              </div>
+              <div class="profile-help">
+                <strong>Ta photo de profil</strong>
+                Elle s'affiche sur ton profil, dans les serveurs, les MP et le salon vocal.
+                <br /><button type="button" class="link-btn hidden" id="profile-photo-remove">Retirer la photo</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>Pseudonyme <small>(2 à 24 caractères, unique)</small></span>
+              <input type="text" id="profile-username" maxlength="24" autocomplete="username" />
+            </label>
+            <label class="field">
+              <span>Bio <small>(quelques mots sur toi, facultatif)</small></span>
+              <textarea id="profile-bio" maxlength="160" placeholder="Ex. : Toujours partant pour une partie !"></textarea>
+            </label>
+            <button type="button" class="big-btn" id="profile-save-btn"><span>Enregistrer mon profil</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Serveurs et MP -->
+      <div class="card hidden" id="social-card">
+        <h2 class="section-title">Tes serveurs et tes MP</h2>
+        <p class="section-sub">Crée un serveur pour ton groupe, invite tes amis avec son code, ou écris en privé à quelqu'un.</p>
+        <div id="social-error" class="alert error hidden" role="alert"></div>
+        <div class="social-layout">
+          <div>
+            <div class="side-block">
+              <h3 class="side-title">Serveurs</h3>
+              <div class="pick-list" id="server-list"></div>
+              <label class="field" style="margin-top:14px">
+                <span>Créer un serveur</span>
+                <span class="inline-form">
+                  <input type="text" id="new-server-name" maxlength="40" placeholder="Nom du serveur" />
+                  <button type="button" class="send-btn" id="create-server-btn">Créer</button>
+                </span>
+              </label>
+              <label class="field" style="margin-bottom:0">
+                <span>Rejoindre avec un code d'invitation</span>
+                <span class="inline-form">
+                  <input type="text" id="join-server-code" maxlength="40" autocomplete="off" placeholder="Code du serveur" />
+                  <button type="button" class="send-btn" id="join-server-btn">Rejoindre</button>
+                </span>
+              </label>
+            </div>
+            <div class="side-block">
+              <h3 class="side-title">Messages privés</h3>
+              <label class="field" style="margin-bottom:10px">
+                <span class="hidden">Chercher un ami</span>
+                <input type="text" id="dm-search" placeholder="Chercher un ami…" aria-label="Chercher un ami" />
+              </label>
+              <div class="pick-list" id="dm-list"></div>
+            </div>
+          </div>
+          <div class="chat-pane" id="chat-pane">
+            <div class="chat-head">
+              <div class="chat-title" id="chat-title">Choisis un serveur ou un ami</div>
+              <div class="chat-sub" id="chat-sub">Tes conversations s'afficheront ici.</div>
+              <div class="members-line hidden" id="chat-members"></div>
+              <div class="row hidden" id="chat-actions">
+                <button type="button" class="ghost-btn" id="copy-server-invite">Copier le code d'invitation</button>
+                <button type="button" class="ghost-btn" id="go-voice-btn">Aller au salon vocal</button>
+              </div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite">
+              <p class="empty-note">Crée ton premier serveur à gauche, rejoins celui d'un ami avec son code d'invitation, ou touche le pseudo d'un ami pour lui écrire en privé.</p>
+            </div>
+            <div class="composer hidden" id="composer">
+              <textarea id="composer-input" maxlength="2000" placeholder="Écris ton message…" aria-label="Écris ton message"></textarea>
+              <button type="button" class="send-btn" id="composer-send">Envoyer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="voice-card">
+      <h2 class="section-title">Salon vocal</h2>
+      <p class="section-sub">Jusqu'à 5 personnes, avec partage d'écran. Seuls ceux qui ont le lien de cette page <strong>et</strong> le code du salon peuvent entrer — compte ou invité, tout le monde peut venir.</p>
       <div class="tabs" role="tablist" aria-label="Créer ou rejoindre un salon">
         <button type="button" id="tab-create" role="tab" aria-selected="true">Créer le salon</button>
         <button type="button" id="tab-join" role="tab" aria-selected="false">Rejoindre</button>
@@ -263,9 +478,9 @@
     </div>
 
     <div class="steps">
-      <div class="step"><span class="num">1</span><b>Un ami crée le salon</b>Il choisit son pseudo, sa photo, et ouvre le salon.</div>
-      <div class="step"><span class="num">2</span><b>Il partage le lien et le code</b>Il envoie le lien de cette page et le code du salon à ses amis.</div>
-      <div class="step"><span class="num">3</span><b>Tout le monde se parle</b>Jusqu'à 5 personnes, avec micro muet, sourdine et partage d'écran comme sur Discord.</div>
+      <div class="step"><span class="num">1</span><b>Crée ton compte</b>Un e-mail, un mot de passe, un pseudo et une photo : ton profil est prêt. Ou reste en invité pour le vocal.</div>
+      <div class="step"><span class="num">2</span><b>Serveurs et MP</b>Crée un serveur, invite tes amis avec son code, et écrivez-vous en privé.</div>
+      <div class="step"><span class="num">3</span><b>Tout le monde se parle</b>Dans le salon vocal : jusqu'à 5 personnes, micro muet, sourdine et partage d'écran comme sur Discord.</div>
     </div>
   </section>
 
@@ -326,9 +541,12 @@
 (function(){
   "use strict";
   var MAX_PEOPLE = 5;
-  // Code du salon choisi par l'utilisateur : 1805. Les identifiants de
-  // connexion en sont dérivés par hachage, et chaque participant doit
-  // prouver qu'il connaît ce code avant de recevoir l'audio ou un écran.
+  // Code du salon vocal choisi par l'utilisateur, conservé à sa demande
+  // explicite (il sait qu'il est lisible dans la page). Tout autre code
+  // est refusé. Les identifiants de connexion sont dérivés par hachage
+  // de ce code, et chaque participant doit prouver qu'il le connaît
+  // avant de recevoir l'audio ou un écran.
+  var ROOM_CODE = "1805";
   var roomPrefix = "";
   var myAuthProof = "";
 
@@ -491,8 +709,8 @@
     if(!myPseudo){ showError("Choisis un pseudonyme pour que tes amis te reconnaissent."); $("pseudo").focus(); return; }
     var code=$("code").value.trim();
     var norm=normalizeCode(code);
-    if(norm!=="1805"){
-      showError("Ce n'est pas le bon code du salon. Vérifie le code et réessaie.");
+    if(norm!==ROOM_CODE){
+      showError("Ce code n'est pas le bon. Entre le code du salon à 4 chiffres que vous avez choisi entre amis.");
       $("code").focus(); return;
     }
     myCode=code;
@@ -1189,8 +1407,682 @@
              "Invitation copiée ! Envoie-la à tes amis avec le lien de la page.");
   });
 
+  // Le compte Supabase (script ci-dessous) pré-remplit pseudo et photo du vocal.
+  window.__voiceSetProfile=function(pseudo,avatar){
+    if(pseudo) $("pseudo").value=String(pseudo).slice(0,20);
+    if(typeof avatar==="string") myAvatar=avatar;
+    renderAvatarPreview();
+    if(myAvatar) $("photo-remove").classList.remove("hidden");
+    else $("photo-remove").classList.add("hidden");
+  };
+  window.__voiceToast=toast;
+
   setMode("create");
   updateControls();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script>
+(function(){
+  "use strict";
+  var SUPABASE_URL="https://koqrfquoigozdwrhohon.supabase.co";
+  var SUPABASE_KEY="sb_publishable_k6gkEfmEaabTl-jLZRpRWQ_mrN7R3tl";
+  var $=function(id){ return document.getElementById(id); };
+  function esc(s){
+    return String(s||"").replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function initialOf(name){ return (String(name||"?").trim().charAt(0)||"?").toUpperCase(); }
+  function toast(msg){ if(window.__voiceToast) window.__voiceToast(msg); }
+  function validAvatar(a){
+    return typeof a==="string" && a.length<300000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a);
+  }
+  function avatarHtml(name,avatar){
+    if(validAvatar(avatar)) return '<div class="avatar"><img alt="" src="'+esc(avatar)+'" /></div>';
+    return '<div class="avatar">'+esc(initialOf(name))+'</div>';
+  }
+  function showBox(id,msg){
+    var e=$(id);
+    if(!msg){ e.classList.add("hidden"); e.textContent=""; return; }
+    e.textContent=msg; e.classList.remove("hidden");
+  }
+  function friendlyError(err){
+    var m=(err && err.message) ? String(err.message) : "";
+    if(/invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect. Vérifie et réessaie.";
+    if(/user already registered|already been registered/i.test(m)) return "Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.";
+    if(/password/i.test(m) && /least|short|characters/i.test(m)) return "Ton mot de passe est trop court : 6 caractères minimum.";
+    if(/invalid email|unable to validate email/i.test(m)) return "Cette adresse e-mail ne semble pas valide.";
+    if(/duplicate|unique/i.test(m)) return "Ce pseudonyme est déjà pris. Choisis-en un autre.";
+    if(/fetch|network/i.test(m)) return "La connexion au service de comptes a échoué. Vérifie ton internet et réessaie.";
+    return "Quelque chose n'a pas marché. Réessaie dans un instant.";
+  }
+  function validUsername(u){ return /^[\p{L}\p{N}_.\- ]{2,24}$/u.test(u); }
+
+  if(typeof supabase==="undefined" || !supabase.createClient){
+    $("auth-loading").innerHTML='<h2 class="section-title">Ton compte</h2><p class="section-sub">Le service de comptes n\'a pas pu se charger. Tu peux quand même entrer en invité dans le salon vocal ci-dessous, ou recharger la page.</p>';
+    return;
+  }
+  var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+  var authMode="login"; // "login" | "signup"
+  var me=null;          // utilisateur auth
+  var myProfile=null;   // ligne profiles
+  var servers=[];       // serveurs dont je suis membre
+  var users=[];         // profils des autres
+  var profilesById={};  // cache id -> profil
+  var unread={};        // userId -> nombre de MP non lus
+  var view=null;        // {type:"server",id,name,invite_code} | {type:"dm",id,username,avatar,bio}
+  var viewChannel=null, dmChannel=null;
+  var shownMsgIds={};
+  var draftAvatar=null; // photo en cours d'édition (data URL, "" ou null = inchangée)
+  var busy=false;
+
+  /* ---------- Onglets connexion / inscription ---------- */
+  function setAuthMode(m){
+    authMode=m;
+    $("tab-login").setAttribute("aria-selected",m==="login"?"true":"false");
+    $("tab-signup").setAttribute("aria-selected",m==="signup"?"true":"false");
+    $("signup-username-field").classList.toggle("hidden",m!=="signup");
+    $("auth-btn-label").textContent=m==="signup"?"Créer mon compte":"Se connecter";
+    $("password-help").textContent=m==="signup"?"(6 caractères minimum)":"";
+    $("auth-password").setAttribute("autocomplete",m==="signup"?"new-password":"current-password");
+    showBox("auth-error","");
+  }
+  $("tab-login").addEventListener("click",function(){ setAuthMode("login"); });
+  $("tab-signup").addEventListener("click",function(){ setAuthMode("signup"); });
+
+  function setBusy(on,label){
+    busy=on;
+    $("auth-btn").disabled=on;
+    if(label) $("auth-btn-label").textContent=label;
+    else setAuthMode(authMode);
+  }
+
+  $("auth-btn").addEventListener("click",function(){
+    if(busy) return;
+    var email=$("auth-email").value.trim();
+    var password=$("auth-password").value;
+    var username=$("auth-username").value.trim();
+    showBox("auth-error","");
+    if(!email || email.indexOf("@")<1){ showBox("auth-error","Entre ton adresse e-mail."); $("auth-email").focus(); return; }
+    if(!password){ showBox("auth-error","Entre ton mot de passe."); $("auth-password").focus(); return; }
+    if(authMode==="signup"){
+      if(!validUsername(username)){
+        showBox("auth-error","Choisis un pseudonyme de 2 à 24 caractères (lettres, chiffres, tirets, points ou espaces).");
+        $("auth-username").focus(); return;
+      }
+      if(password.length<6){ showBox("auth-error","Ton mot de passe est trop court : 6 caractères minimum."); $("auth-password").focus(); return; }
+      setBusy(true,"Création du compte…");
+      sb.from("profiles").select("id").eq("username",username).maybeSingle()
+        .then(function(res){
+          if(res.data) throw new Error("duplicate username");
+          return sb.auth.signUp({email:email,password:password});
+        })
+        .then(function(res){
+          if(res.error) throw res.error;
+          if(!res.data.session){
+            // Ne devrait pas arriver (confirmation e-mail désactivée), mais on reste honnête.
+            setBusy(false);
+            showBox("auth-error","Compte créé ! Vérifie ta boîte e-mail pour le confirmer, puis connecte-toi.");
+            setAuthMode("login");
+            return null;
+          }
+          me=res.data.session.user;
+          return createProfile(username);
+        })
+        .then(function(){
+          setBusy(false);
+          if(me && myProfile) toast("Bienvenue, "+myProfile.username+" ! Ton compte est prêt.");
+        })
+        .catch(function(err){
+          setBusy(false);
+          showBox("auth-error",friendlyError(err));
+        });
+    } else {
+      setBusy(true,"Connexion…");
+      sb.auth.signInWithPassword({email:email,password:password})
+        .then(function(res){
+          if(res.error) throw res.error;
+          me=res.data.user;
+          return loadProfile();
+        })
+        .then(function(){ setBusy(false); })
+        .catch(function(err){
+          setBusy(false);
+          showBox("auth-error",friendlyError(err));
+        });
+    }
+  });
+  ["auth-email","auth-password","auth-username"].forEach(function(id){
+    $(id).addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"){ ev.preventDefault(); $("auth-btn").click(); }
+    });
+  });
+
+  function createProfile(username){
+    return sb.from("profiles").insert({id:me.id,username:username,avatar:null,bio:""})
+      .select().single()
+      .then(function(res){
+        if(res.error) throw res.error;
+        myProfile=res.data;
+        profilesById[me.id]=myProfile;
+        renderAuth();
+        return loadSocial();
+      });
+  }
+
+  $("complete-btn").addEventListener("click",function(){
+    var username=$("complete-username").value.trim();
+    showBox("complete-error","");
+    if(!validUsername(username)){
+      showBox("complete-error","Choisis un pseudonyme de 2 à 24 caractères (lettres, chiffres, tirets, points ou espaces).");
+      return;
+    }
+    $("complete-btn").disabled=true;
+    createProfile(username)
+      .then(function(){ $("complete-btn").disabled=false; toast("Profil créé, bienvenue "+username+" !"); })
+      .catch(function(err){
+        $("complete-btn").disabled=false;
+        showBox("complete-error",friendlyError(err));
+      });
+  });
+
+  function logout(){
+    sb.auth.signOut().then(function(){ onSignedOut(); });
+  }
+  $("logout-btn").addEventListener("click",logout);
+  $("complete-logout").addEventListener("click",logout);
+
+  function onSignedOut(){
+    me=null; myProfile=null; servers=[]; users=[]; unread={}; view=null;
+    if(viewChannel){ sb.removeChannel(viewChannel); viewChannel=null; }
+    if(dmChannel){ sb.removeChannel(dmChannel); dmChannel=null; }
+    renderAuth();
+    toast("Tu es déconnecté. Tu peux toujours entrer en invité dans le salon vocal.");
+  }
+
+  function loadProfile(){
+    if(!me) return Promise.resolve();
+    return sb.from("profiles").select("*").eq("id",me.id).maybeSingle()
+      .then(function(res){
+        if(res.error) throw res.error;
+        // Pendant l'inscription, le profil peut venir d'être créé entre-temps.
+        if(!res.data && myProfile && me && myProfile.id===me.id){ renderAuth(); return; }
+        myProfile=res.data||null;
+        if(myProfile) profilesById[me.id]=myProfile;
+        renderAuth();
+        if(myProfile) return loadSocial();
+      });
+  }
+
+  function renderAuth(){
+    $("auth-loading").classList.add("hidden");
+    $("auth-forms").classList.toggle("hidden",!!me);
+    $("auth-complete").classList.toggle("hidden",!(me && !myProfile));
+    $("auth-me").classList.toggle("hidden",!(me && myProfile));
+    $("social-card").classList.toggle("hidden",!(me && myProfile));
+    if(me && myProfile){
+      $("me-avatar").outerHTML=avatarHtml(myProfile.username,myProfile.avatar).replace('class="avatar"','class="avatar" id="me-avatar"');
+      $("me-name").textContent=myProfile.username;
+      $("me-bio").textContent=myProfile.bio||"";
+      if(window.__voiceSetProfile){
+        window.__voiceSetProfile(myProfile.username,validAvatar(myProfile.avatar)?myProfile.avatar:"");
+      }
+    }
+  }
+
+  /* ---------- Modifier mon profil ---------- */
+  $("edit-profile-btn").addEventListener("click",function(){
+    var box=$("edit-profile");
+    var opening=box.classList.contains("hidden");
+    box.classList.toggle("hidden",!opening);
+    if(opening && myProfile){
+      draftAvatar=null;
+      $("profile-username").value=myProfile.username;
+      $("profile-bio").value=myProfile.bio||"";
+      renderProfileAvatarPreview(validAvatar(myProfile.avatar)?myProfile.avatar:"");
+      showBox("profile-error","");
+    }
+  });
+  function renderProfileAvatarPreview(avatar){
+    var box=$("profile-avatar-preview");
+    if(avatar) box.innerHTML='<img alt="" src="'+esc(avatar)+'" />';
+    else box.innerHTML="<span>"+esc(initialOf($("profile-username").value||(myProfile&&myProfile.username)))+"</span>";
+    $("profile-photo-remove").classList.toggle("hidden",!avatar);
+  }
+  $("profile-photo-input").addEventListener("change",function(){
+    var file=this.files && this.files[0];
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ showBox("profile-error","Ce fichier n'est pas une image. Choisis une photo."); return; }
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      var size=256,canvas=document.createElement("canvas");
+      canvas.width=size; canvas.height=size;
+      var ctx=canvas.getContext("2d");
+      var side=Math.min(img.naturalWidth,img.naturalHeight);
+      ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
+      URL.revokeObjectURL(url);
+      draftAvatar=canvas.toDataURL("image/jpeg",0.82);
+      renderProfileAvatarPreview(draftAvatar);
+      showBox("profile-error","");
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); showBox("profile-error","Impossible de lire cette photo. Essaie-en une autre."); };
+    img.src=url;
+  });
+  $("profile-photo-remove").addEventListener("click",function(){
+    draftAvatar=""; $("profile-photo-input").value="";
+    renderProfileAvatarPreview("");
+  });
+  $("profile-save-btn").addEventListener("click",function(){
+    if(!me || !myProfile) return;
+    var username=$("profile-username").value.trim();
+    var bio=$("profile-bio").value.trim().slice(0,160);
+    showBox("profile-error","");
+    if(!validUsername(username)){
+      showBox("profile-error","Choisis un pseudonyme de 2 à 24 caractères (lettres, chiffres, tirets, points ou espaces).");
+      return;
+    }
+    var patch={username:username,bio:bio};
+    if(draftAvatar!==null) patch.avatar=draftAvatar||null;
+    $("profile-save-btn").disabled=true;
+    sb.from("profiles").update(patch).eq("id",me.id).select().single()
+      .then(function(res){
+        $("profile-save-btn").disabled=false;
+        if(res.error) throw res.error;
+        myProfile=res.data;
+        profilesById[me.id]=myProfile;
+        $("edit-profile").classList.add("hidden");
+        renderAuth(); renderDmList(); renderMessagesAuthors();
+        toast("Profil enregistré !");
+      })
+      .catch(function(err){
+        $("profile-save-btn").disabled=false;
+        showBox("profile-error",friendlyError(err));
+      });
+  });
+
+  /* ---------- Serveurs et amis ---------- */
+  function loadSocial(){
+    return Promise.all([loadServers(),loadUsers(),loadUnread()])
+      .then(function(){
+        subscribeDmNotifications();
+      })
+      .catch(function(err){ showBox("social-error",friendlyError(err)); });
+  }
+  function loadServers(){
+    return sb.from("servers").select("id,name,invite_code,owner_id,created_at")
+      .order("created_at",{ascending:true})
+      .then(function(res){
+        if(res.error) throw res.error;
+        servers=res.data||[];
+        renderServerList();
+      });
+  }
+  function loadUsers(){
+    return sb.from("profiles").select("id,username,avatar,bio")
+      .neq("id",me.id).order("username",{ascending:true}).limit(100)
+      .then(function(res){
+        if(res.error) throw res.error;
+        users=res.data||[];
+        users.forEach(function(u){ profilesById[u.id]=u; });
+        renderDmList();
+      });
+  }
+  function loadUnread(){
+    return sb.from("direct_messages").select("sender_id")
+      .eq("recipient_id",me.id).is("read_at",null).limit(500)
+      .then(function(res){
+        unread={};
+        if(res.error) return;
+        (res.data||[]).forEach(function(r){ unread[r.sender_id]=(unread[r.sender_id]||0)+1; });
+        renderDmList();
+      });
+  }
+  function renderServerList(){
+    var box=$("server-list");
+    if(!servers.length){
+      box.innerHTML='<p class="empty-note">Aucun serveur pour l\'instant. Crée le tien ci-dessous ou rejoins celui d\'un ami avec son code.</p>';
+      return;
+    }
+    box.innerHTML=servers.map(function(s){
+      var current=view && view.type==="server" && view.id===s.id;
+      return '<button type="button" class="pick" data-server="'+esc(s.id)+'" aria-current="'+(current?"true":"false")+'">'
+        +'<span class="server-ico">'+esc(initialOf(s.name))+'</span>'
+        +'<span class="pick-name">'+esc(s.name)+'</span></button>';
+    }).join("");
+  }
+  function renderDmList(){
+    var box=$("dm-list");
+    var q=$("dm-search").value.trim().toLowerCase();
+    var list=users.filter(function(u){ return !q || u.username.toLowerCase().indexOf(q)>-1; });
+    if(!users.length){
+      box.innerHTML='<p class="empty-note">Personne d\'autre n\'a encore de compte. Invite tes amis à en créer un !</p>';
+      return;
+    }
+    if(!list.length){
+      box.innerHTML='<p class="empty-note">Aucun ami avec ce pseudo.</p>';
+      return;
+    }
+    box.innerHTML=list.map(function(u){
+      var current=view && view.type==="dm" && view.id===u.id;
+      var n=unread[u.id]||0;
+      return '<button type="button" class="pick" data-dm="'+esc(u.id)+'" aria-current="'+(current?"true":"false")+'">'
+        +avatarHtml(u.username,u.avatar)
+        +'<span class="pick-name">'+esc(u.username)+'</span>'
+        +(n?'<span class="unread" aria-label="'+n+' messages non lus">'+n+'</span>':"")
+        +'</button>';
+    }).join("");
+  }
+  $("dm-search").addEventListener("input",renderDmList);
+  $("server-list").addEventListener("click",function(ev){
+    var btn=ev.target.closest ? ev.target.closest("[data-server]") : null;
+    if(!btn) return;
+    var s=servers.filter(function(x){ return x.id===btn.getAttribute("data-server"); })[0];
+    if(s) openServer(s);
+  });
+  $("dm-list").addEventListener("click",function(ev){
+    var btn=ev.target.closest ? ev.target.closest("[data-dm]") : null;
+    if(!btn) return;
+    var u=users.filter(function(x){ return x.id===btn.getAttribute("data-dm"); })[0];
+    if(u) openDm(u);
+  });
+
+  $("create-server-btn").addEventListener("click",function(){
+    var name=$("new-server-name").value.trim();
+    showBox("social-error","");
+    if(name.length<2 || name.length>40){
+      showBox("social-error","Donne un nom à ton serveur (2 à 40 caractères).");
+      $("new-server-name").focus(); return;
+    }
+    $("create-server-btn").disabled=true;
+    sb.rpc("create_server",{p_name:name})
+      .then(function(res){
+        $("create-server-btn").disabled=false;
+        if(res.error) throw res.error;
+        var row=Array.isArray(res.data)?res.data[0]:res.data;
+        $("new-server-name").value="";
+        return loadServers().then(function(){
+          var s=servers.filter(function(x){ return row && x.id===row.id; })[0]
+            || (row?{id:row.id,name:row.name,invite_code:row.invite_code}:null);
+          if(s) openServer(s);
+          toast("Serveur « "+name+" » créé ! Partage son code d'invitation avec tes amis.");
+        });
+      })
+      .catch(function(err){
+        $("create-server-btn").disabled=false;
+        showBox("social-error",friendlyError(err));
+      });
+  });
+  $("join-server-btn").addEventListener("click",function(){
+    var code=$("join-server-code").value.trim();
+    showBox("social-error","");
+    if(!code){ showBox("social-error","Entre le code d'invitation du serveur."); $("join-server-code").focus(); return; }
+    $("join-server-btn").disabled=true;
+    sb.rpc("join_server",{p_invite_code:code})
+      .then(function(res){
+        $("join-server-btn").disabled=false;
+        if(res.error) throw res.error;
+        var row=Array.isArray(res.data)?res.data[0]:res.data;
+        if(!row) throw new Error("not found");
+        $("join-server-code").value="";
+        return loadServers().then(function(){
+          var s=servers.filter(function(x){ return x.id===row.id; })[0]
+            || {id:row.id,name:row.name,invite_code:row.invite_code};
+          openServer(s);
+          toast("Tu as rejoint le serveur « "+s.name+" » !");
+        });
+      })
+      .catch(function(err){
+        $("join-server-btn").disabled=false;
+        var m=err&&err.message?String(err.message):"";
+        showBox("social-error",/not found|introuvable|invalid/i.test(m)
+          ? "Ce code d'invitation ne correspond à aucun serveur. Vérifie-le et réessaie."
+          : friendlyError(err));
+      });
+  });
+
+  /* ---------- Conversations ---------- */
+  function profileOf(id){
+    return profilesById[id] || {id:id,username:"Ami",avatar:null,bio:""};
+  }
+  function ensureProfiles(ids){
+    var missing=ids.filter(function(id){ return id && !profilesById[id]; });
+    if(!missing.length) return Promise.resolve();
+    return sb.from("profiles").select("id,username,avatar,bio").in("id",missing)
+      .then(function(res){
+        (res.data||[]).forEach(function(u){ profilesById[u.id]=u; });
+      })
+      .catch(function(){});
+  }
+  function fmtTime(iso){
+    var d=new Date(iso), now=new Date();
+    var hm=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+    if(d.toDateString()===now.toDateString()) return "aujourd'hui à "+hm;
+    return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" à "+hm;
+  }
+  function messageHtml(m){
+    var author=profileOf(m.sender_id);
+    var mine=me && m.sender_id===me.id;
+    return '<div class="msg'+(mine?" mine":"")+'" data-msg="'+esc(m.id)+'">'
+      +avatarHtml(author.username,author.avatar)
+      +'<div class="msg-body"><div class="msg-meta">'
+      +'<span class="msg-author">'+esc(mine?"Toi":author.username)+'</span>'
+      +'<span class="msg-time">'+esc(fmtTime(m.created_at))+'</span></div>'
+      +'<div class="msg-text">'+esc(m.content)+'</div></div></div>';
+  }
+  var currentMessages=[];
+  function renderMessages(){
+    var box=$("messages");
+    if(!currentMessages.length){
+      box.innerHTML='<p class="empty-note">Aucun message pour l\'instant. Écris le premier !</p>';
+      return;
+    }
+    box.innerHTML=currentMessages.map(messageHtml).join("");
+    box.scrollTop=box.scrollHeight;
+  }
+  function renderMessagesAuthors(){ if(view) renderMessages(); }
+  function appendMessage(m){
+    if(!m || shownMsgIds[m.id]) return;
+    shownMsgIds[m.id]=true;
+    currentMessages.push(m);
+    ensureProfiles([m.sender_id]).then(renderMessages);
+  }
+  function setChatHead(title,sub){
+    $("chat-title").textContent=title;
+    $("chat-sub").textContent=sub;
+    $("composer").classList.remove("hidden");
+  }
+  function resetConversation(){
+    currentMessages=[]; shownMsgIds={};
+    $("messages").innerHTML='<p class="empty-note">Chargement des messages…</p>';
+    if(viewChannel){ sb.removeChannel(viewChannel); viewChannel=null; }
+  }
+  function openServer(s){
+    view={type:"server",id:s.id,name:s.name,invite_code:s.invite_code};
+    renderServerList(); renderDmList();
+    resetConversation();
+    setChatHead(s.name,"Code d'invitation : "+s.invite_code+" — donne-le à tes amis pour qu'ils rejoignent ce serveur.");
+    $("chat-actions").classList.remove("hidden");
+    loadMembers(s.id);
+    sb.from("server_messages").select("*").eq("server_id",s.id)
+      .order("created_at",{ascending:true}).limit(200)
+      .then(function(res){
+        if(!view || view.type!=="server" || view.id!==s.id) return;
+        if(res.error) throw res.error;
+        currentMessages=res.data||[];
+        currentMessages.forEach(function(m){ shownMsgIds[m.id]=true; });
+        return ensureProfiles(currentMessages.map(function(m){ return m.sender_id; }));
+      })
+      .then(function(){
+        if(view && view.type==="server" && view.id===s.id) renderMessages();
+      })
+      .catch(function(err){ showBox("social-error",friendlyError(err)); });
+    viewChannel=sb.channel("server-"+s.id)
+      .on("postgres_changes",
+        {event:"INSERT",schema:"public",table:"server_messages",filter:"server_id=eq."+s.id},
+        function(payload){
+          if(view && view.type==="server" && view.id===s.id) appendMessage(payload.new);
+        })
+      .subscribe();
+    $("composer-input").focus();
+  }
+  function loadMembers(serverId){
+    var line=$("chat-members");
+    line.classList.add("hidden"); line.textContent="";
+    sb.from("server_members").select("user_id,role").eq("server_id",serverId)
+      .then(function(res){
+        if(res.error || !res.data) return;
+        var ids=res.data.map(function(r){ return r.user_id; });
+        return ensureProfiles(ids).then(function(){
+          if(!view || view.type!=="server" || view.id!==serverId) return;
+          var names=res.data.map(function(r){
+            var p=profileOf(r.user_id);
+            return (me && r.user_id===me.id ? "Toi" : p.username)+(r.role==="owner"?" (créateur)":"");
+          });
+          line.textContent="Membres ("+names.length+") : "+names.join(", ");
+          line.classList.remove("hidden");
+        });
+      })
+      .catch(function(){});
+  }
+  function openDm(u){
+    view={type:"dm",id:u.id,username:u.username};
+    renderServerList(); renderDmList();
+    resetConversation();
+    setChatHead(u.username,u.bio?u.bio:"Message privé — seuls vous deux voyez cette conversation.");
+    $("chat-actions").classList.add("hidden");
+    $("chat-members").classList.add("hidden");
+    unread[u.id]=0; renderDmList();
+    sb.from("direct_messages").select("*")
+      .or("and(sender_id.eq."+me.id+",recipient_id.eq."+u.id+"),and(sender_id.eq."+u.id+",recipient_id.eq."+me.id+")")
+      .order("created_at",{ascending:true}).limit(200)
+      .then(function(res){
+        if(!view || view.type!=="dm" || view.id!==u.id) return;
+        if(res.error) throw res.error;
+        currentMessages=res.data||[];
+        currentMessages.forEach(function(m){ shownMsgIds[m.id]=true; });
+        renderMessages();
+        markRead(u.id);
+      })
+      .catch(function(err){ showBox("social-error",friendlyError(err)); });
+    viewChannel=sb.channel("dm-"+me.id+"-"+u.id)
+      .on("postgres_changes",
+        {event:"INSERT",schema:"public",table:"direct_messages",filter:"recipient_id=eq."+me.id},
+        function(payload){
+          if(payload.new.sender_id===u.id && view && view.type==="dm" && view.id===u.id){
+            appendMessage(payload.new);
+            markRead(u.id);
+          }
+        })
+      .on("postgres_changes",
+        {event:"INSERT",schema:"public",table:"direct_messages",filter:"sender_id=eq."+me.id},
+        function(payload){
+          if(payload.new.recipient_id===u.id && view && view.type==="dm" && view.id===u.id){
+            appendMessage(payload.new);
+          }
+        })
+      .subscribe();
+    $("composer-input").focus();
+  }
+  function markRead(otherId){
+    sb.from("direct_messages").update({read_at:new Date().toISOString()})
+      .eq("sender_id",otherId).eq("recipient_id",me.id).is("read_at",null)
+      .then(function(){},function(){});
+  }
+  function subscribeDmNotifications(){
+    if(dmChannel || !me) return;
+    dmChannel=sb.channel("dm-notifs-"+me.id)
+      .on("postgres_changes",
+        {event:"INSERT",schema:"public",table:"direct_messages",filter:"recipient_id=eq."+me.id},
+        function(payload){
+          var from=payload.new.sender_id;
+          if(view && view.type==="dm" && view.id===from) return;
+          unread[from]=(unread[from]||0)+1;
+          if(!profilesById[from]){
+            ensureProfiles([from]).then(function(){
+              var u=profileOf(from);
+              if(!users.some(function(x){ return x.id===from; })){ users.push(u); }
+              renderDmList();
+              toast("Nouveau MP de "+u.username);
+            });
+          } else {
+            renderDmList();
+            toast("Nouveau MP de "+profileOf(from).username);
+          }
+        })
+      .subscribe();
+  }
+
+  function sendMessage(){
+    if(!view || !me) return;
+    var input=$("composer-input");
+    var content=input.value.trim();
+    if(!content) return;
+    if(content.length>2000){ showBox("social-error","Ton message est trop long (2000 caractères maximum)."); return; }
+    showBox("social-error","");
+    $("composer-send").disabled=true;
+    var query = view.type==="server"
+      ? sb.from("server_messages").insert({server_id:view.id,sender_id:me.id,content:content}).select().single()
+      : sb.from("direct_messages").insert({sender_id:me.id,recipient_id:view.id,content:content}).select().single();
+    query.then(function(res){
+        $("composer-send").disabled=false;
+        if(res.error) throw res.error;
+        input.value="";
+        appendMessage(res.data);
+        input.focus();
+      })
+      .catch(function(err){
+        $("composer-send").disabled=false;
+        showBox("social-error",friendlyError(err));
+      });
+  }
+  $("composer-send").addEventListener("click",sendMessage);
+  $("composer-input").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter" && !ev.shiftKey){ ev.preventDefault(); sendMessage(); }
+  });
+
+  $("copy-server-invite").addEventListener("click",function(){
+    if(!view || view.type!=="server") return;
+    var text="Rejoins mon serveur « "+view.name+" » ! Crée ton compte sur la page du salon, puis entre ce code d'invitation : "+view.invite_code;
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("Invitation copiée ! Envoie-la à tes amis avec le lien de la page."); }
+      catch(e){ toast("Copie impossible ici : note le code à la main : "+view.invite_code); }
+      ta.remove();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast("Invitation copiée ! Envoie-la à tes amis avec le lien de la page.");
+      },fallback);
+    } else fallback();
+  });
+  $("go-voice-btn").addEventListener("click",function(){
+    $("voice-card").scrollIntoView({behavior:"smooth",block:"start"});
+    toast("Entre le code du salon vocal pour parler avec tes amis.");
+  });
+
+  /* ---------- Démarrage ---------- */
+  setAuthMode("login");
+  sb.auth.getSession().then(function(res){
+    var session=res.data && res.data.session;
+    if(session && session.user){
+      me=session.user;
+      return loadProfile();
+    }
+    renderAuth();
+  }).catch(function(){ renderAuth(); });
+  sb.auth.onAuthStateChange(function(event,session){
+    if(event==="SIGNED_OUT"){
+      if(me) onSignedOut();
+    } else if(session && session.user && (!me || me.id!==session.user.id)){
+      me=session.user;
+      loadProfile().catch(function(){});
+    }
+  });
 })();
 </script>
 </body>
