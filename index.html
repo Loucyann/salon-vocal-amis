@@ -337,6 +337,18 @@
   #dino-canvas{width:100%;height:auto;display:block;background:linear-gradient(180deg,#021207,#000);border:1px solid var(--line);border-radius:16px;touch-action:none}
   .dino-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
   .dino-score{font-weight:950;font-size:1.15rem;margin-right:auto;color:var(--ring)}
+  /* Musique SoundCloud */
+  .music-row{display:flex;gap:10px;flex-wrap:wrap}
+  .music-row input{flex:1 1 220px;width:auto;min-width:0}
+  .music-player{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .music-player iframe{display:block;width:100%;border:0}
+  .music-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .music-actions a.ghost-btn{text-decoration:none}
+  .music-favs-title{margin-top:20px}
+  .fav-row{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+  .fav-row[aria-current="true"]{border-color:var(--accent)}
+  .fav-name{flex:1 1 auto;min-width:0;font-weight:700;overflow-wrap:anywhere}
+  .fav-name small{display:block;color:var(--muted);font-weight:500;font-size:.85rem;overflow-wrap:anywhere}
   @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 </head>
@@ -351,6 +363,7 @@
         <strong>invité</strong> juste pour le salon vocal (jusqu'à <strong>5 personnes</strong>, avec <strong>partage d'écran</strong>).</p>
       <div class="head-actions">
         <button type="button" class="ghost-btn" id="settings-btn" aria-expanded="false">⚙ Paramètres</button>
+        <button type="button" class="ghost-btn" id="music-btn">🎵 SoundCloud</button>
       </div>
     </header>
 
@@ -751,6 +764,28 @@
     </div>
     <p class="hint" id="call-hint">Envoie le lien de cette page et le code à tes amis pour qu'ils te rejoignent.</p>
   </section>
+
+  <!-- Musique SoundCloud : hors des écrans accueil/appel, donc utilisable
+       aussi pendant un appel vocal -->
+  <div class="card" id="music-card" style="margin-top:18px">
+    <h2 class="section-title" id="music-title">🎵 Musique — SoundCloud</h2>
+    <p class="section-sub" id="music-sub">Colle un lien SoundCloud (un titre, une playlist ou un profil) et écoute-le ici, même pendant un appel vocal. Tes écoutes récentes restent sur cet appareil.</p>
+    <div id="music-error" class="alert error hidden" role="alert"></div>
+    <form id="music-form" class="music-row">
+      <input type="text" id="music-url" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="Colle un lien SoundCloud… (ex. https://soundcloud.com/artiste/titre)"
+             aria-label="Lien SoundCloud" />
+      <button type="submit" class="send-btn" id="music-play-btn">Écouter</button>
+    </form>
+    <div id="music-player" class="music-player hidden"></div>
+    <div class="music-actions hidden" id="music-actions">
+      <a class="ghost-btn" id="music-open" href="https://soundcloud.com" target="_blank" rel="noopener noreferrer">Ouvrir sur SoundCloud</a>
+      <button type="button" class="ghost-btn" id="music-stop-btn">⏹ Arrêter</button>
+    </div>
+    <h3 class="side-title music-favs-title" id="music-favs-title">🎧 Écoutés récemment</h3>
+    <div id="music-favs"></div>
+    <p class="empty-note" id="music-favs-empty">Rien pour l'instant : colle un lien SoundCloud ci-dessus, il restera ici pour le relancer plus tard.</p>
+  </div>
 </main>
 <div class="overlay hidden" id="ban-overlay" role="alertdialog" aria-labelledby="ban-title">
   <div class="ban-card">
@@ -1778,7 +1813,15 @@
     ["#dm-title","Messages privés","Direct messages"],
     ["#create-server-label","Créer un serveur","Create a server"],
     ["#join-server-label","Rejoindre avec un code d'invitation","Join with an invite code"],
-    ["#add-friend-label","Ajouter un ami avec son identifiant","Add a friend with their ID"]
+    ["#add-friend-label","Ajouter un ami avec son identifiant","Add a friend with their ID"],
+    ["#music-btn","🎵 SoundCloud","🎵 SoundCloud"],
+    ["#music-title","🎵 Musique — SoundCloud","🎵 Music — SoundCloud"],
+    ["#music-sub","Colle un lien SoundCloud (un titre, une playlist ou un profil) et écoute-le ici, même pendant un appel vocal. Tes écoutes récentes restent sur cet appareil.","Paste a SoundCloud link (a track, a playlist or a profile) and listen to it here, even during a voice call. Your recent listens stay on this device."],
+    ["#music-play-btn","Écouter","Play"],
+    ["#music-open","Ouvrir sur SoundCloud","Open on SoundCloud"],
+    ["#music-stop-btn","⏹ Arrêter","⏹ Stop"],
+    ["#music-favs-title","🎧 Écoutés récemment","🎧 Recently played"],
+    ["#music-favs-empty","Rien pour l'instant : colle un lien SoundCloud ci-dessus, il restera ici pour le relancer plus tard.","Nothing yet: paste a SoundCloud link above and it will stay here so you can play it again later."]
   ];
   var I18N_HTML=[
     ["#lede",
@@ -1792,7 +1835,8 @@
     ["#dm-search","Chercher parmi tes amis…","Search your friends…"],
     ["#composer-input","Écris ton message…","Write your message…"],
     ["#new-server-name","Nom du serveur","Server name"],
-    ["#join-server-code","Code du serveur","Server code"]
+    ["#join-server-code","Code du serveur","Server code"],
+    ["#music-url","Colle un lien SoundCloud… (ex. https://soundcloud.com/artiste/titre)","Paste a SoundCloud link… (e.g. https://soundcloud.com/artist/track)"]
   ];
   function applyLanguage(){
     var en=settings.lang==="en";
@@ -1817,6 +1861,7 @@
       goLabel.textContent=en?(join?"Join the call":"Open the room"):(join?"Rejoindre l'appel":"Ouvrir le salon");
     }
     updateDinoScore();
+    renderMusicFavs();
   }
 
   /* ----- Thèmes ----- */
@@ -2004,6 +2049,158 @@
   });
   document.addEventListener("keyup",function(ev){
     if(ev.key==="ArrowDown"&&dino) dino.duck=false;
+  });
+
+  /* ----- Musique : lecteur SoundCloud officiel intégré ----- */
+  var musicFavs=[];      // [{url,label}] écoutes récentes, sur cet appareil
+  var musicCurrent="";   // URL en cours de lecture
+  try{
+    var savedFavs=JSON.parse(localStorage.getItem("greed-soundcloud-favs")||"[]");
+    if(Array.isArray(savedFavs)){
+      musicFavs=savedFavs.filter(function(f){
+        return f && typeof f.url==="string" && parseSoundCloud(f.url)===f.url;
+      }).slice(0,30);
+    }
+  }catch(e){}
+  function musicT(fr,en){ return settings.lang==="en"?en:fr; }
+  function saveMusicFavs(){
+    try{ localStorage.setItem("greed-soundcloud-favs",JSON.stringify(musicFavs)); }catch(e){}
+  }
+  // Ne garde que les vrais liens SoundCloud (titre, playlist, profil…).
+  // Renvoie l'URL propre, ou null si ce n'est pas un lien SoundCloud.
+  function parseSoundCloud(raw){
+    var s=String(raw||"").trim();
+    if(!s) return null;
+    // Code d'intégration collé tel quel : on récupère l'URL du lecteur.
+    var embed=s.match(/w\.soundcloud\.com\/player\/\?url=([^&"'\s]+)/i);
+    if(embed){
+      try{ s=decodeURIComponent(embed[1]); }catch(e){ return null; }
+    }else{
+      var link=s.match(/https?:\/\/[^\s"'<>]+/i);
+      if(link) s=link[0];
+    }
+    if(!/^https?:\/\//i.test(s)) s="https://"+s;
+    var u;
+    try{ u=new URL(s); }catch(e){ return null; }
+    var host=u.hostname.toLowerCase();
+    if(host!=="soundcloud.com" && host!=="www.soundcloud.com" &&
+       host!=="m.soundcloud.com" && host!=="on.soundcloud.com" &&
+       host!=="api.soundcloud.com") return null;
+    if(!u.pathname || u.pathname==="/") return null; // accueil : rien à lire
+    u.protocol="https:";
+    u.hash="";
+    return u.toString();
+  }
+  function musicLabel(url){
+    var parts=[];
+    try{
+      if(new URL(url).hostname==="api.soundcloud.com") return "🎵 SoundCloud";
+      parts=new URL(url).pathname.split("/").filter(Boolean).map(function(p){
+        try{ return decodeURIComponent(p); }catch(e){ return p; }
+      });
+    }catch(e){}
+    var playlist=parts.indexOf("sets")!==-1;
+    parts=parts.filter(function(p){ return p!=="sets"; });
+    var label=parts.map(function(p){ return p.replace(/[-_]+/g," "); }).join(" / ");
+    if(!label) label=url;
+    return (playlist?"📃 ":"🎵 ")+label;
+  }
+  function showMusicError(msg){
+    var e=$("music-error");
+    e.textContent=msg;
+    e.classList.remove("hidden");
+  }
+  function playMusic(url){
+    musicCurrent=url;
+    $("music-error").classList.add("hidden");
+    var playlist=/\/sets\//.test(url);
+    var src="https://w.soundcloud.com/player/?url="+encodeURIComponent(url)
+      +"&color="+encodeURIComponent(settings.accent||"#22c55e")
+      +"&auto_play=true&hide_related=true&show_comments=false"
+      +"&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+    var box=$("music-player");
+    box.innerHTML="";
+    var frame=document.createElement("iframe");
+    frame.src=src;
+    frame.height=playlist?300:166;
+    frame.title="SoundCloud";
+    frame.setAttribute("allow","autoplay");
+    frame.setAttribute("scrolling","no");
+    frame.setAttribute("frameborder","no");
+    box.appendChild(frame);
+    box.classList.remove("hidden");
+    $("music-actions").classList.remove("hidden");
+    $("music-open").href=url;
+    // Écoute récente : en tête de liste, sans doublon.
+    musicFavs=musicFavs.filter(function(f){ return f.url!==url; });
+    musicFavs.unshift({url:url,label:musicLabel(url)});
+    musicFavs=musicFavs.slice(0,30);
+    saveMusicFavs();
+    renderMusicFavs();
+  }
+  function stopMusic(){
+    musicCurrent="";
+    var box=$("music-player");
+    box.innerHTML="";
+    box.classList.add("hidden");
+    $("music-actions").classList.add("hidden");
+    renderMusicFavs();
+  }
+  function renderMusicFavs(){
+    var list=$("music-favs");
+    if(!list || !Array.isArray(musicFavs)) return;
+    list.innerHTML="";
+    $("music-favs-empty").classList.toggle("hidden",musicFavs.length>0);
+    musicFavs.forEach(function(fav){
+      var row=document.createElement("div");
+      row.className="fav-row";
+      if(fav.url===musicCurrent) row.setAttribute("aria-current","true");
+      var name=document.createElement("div");
+      name.className="fav-name";
+      name.textContent=fav.label||musicLabel(fav.url);
+      var small=document.createElement("small");
+      small.textContent=fav.url;
+      name.appendChild(small);
+      var play=document.createElement("button");
+      play.type="button";
+      play.className="mini-btn";
+      play.textContent=musicT("Écouter","Play");
+      play.addEventListener("click",function(){
+        $("music-url").value=fav.url;
+        playMusic(fav.url);
+        $("music-card").scrollIntoView({behavior:"smooth",block:"nearest"});
+      });
+      var remove=document.createElement("button");
+      remove.type="button";
+      remove.className="mini-btn refuse";
+      remove.textContent=musicT("Retirer","Remove");
+      remove.addEventListener("click",function(){
+        musicFavs=musicFavs.filter(function(f){ return f.url!==fav.url; });
+        saveMusicFavs();
+        renderMusicFavs();
+      });
+      row.appendChild(name);
+      row.appendChild(play);
+      row.appendChild(remove);
+      list.appendChild(row);
+    });
+  }
+  $("music-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var url=parseSoundCloud($("music-url").value);
+    if(!url){
+      showMusicError(musicT(
+        "Ce lien n'est pas un lien SoundCloud. Colle un lien qui commence par soundcloud.com (un titre, une playlist ou un profil).",
+        "That is not a SoundCloud link. Paste a link starting with soundcloud.com (a track, a playlist or a profile)."));
+      return;
+    }
+    $("music-url").value=url;
+    playMusic(url);
+  });
+  $("music-stop-btn").addEventListener("click",stopMusic);
+  $("music-btn").addEventListener("click",function(){
+    $("music-card").scrollIntoView({behavior:"smooth",block:"start"});
+    $("music-url").focus({preventScroll:true});
   });
 
   applyTheme();
